@@ -197,11 +197,13 @@
 
         let txt = '';
 
+        console.log(equip)
+
         for(let j = 0; j < equip.componentes.length; j++){
             txt += `
                 <div class="opt">
                     <p id="p" data-id="${equip.id}">${equip.componentes[j].nome_comp}:</p>
-                    <input type="text" placeholder="Ex: 70" value="${equip.componentes[j].limite == null ? 0 : equip.componentes[j].limite}" id="${equip.componentes[j].nome_comp}InLimite" data-id="${equip.componentes[j].id}">
+                    <input type="text" placeholder="Ex: 70" value="${equip.componentes[j].limite_maximo == null ? 0 : parseInt(equip.componentes[j].limite_maximo)}" id="${equip.componentes[j].nome_comp}InLimite" data-id="${equip.componentes[j].id}">
                     <input type="checkbox" class="check" ${equip.componentes[j].situacao == 'ativo' ? 'checked' : ''} id="${equip.componentes[j].nome_comp}Check">
                 </div>
                 `;
