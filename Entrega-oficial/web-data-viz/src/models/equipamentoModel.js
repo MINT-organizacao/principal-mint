@@ -18,12 +18,6 @@ function buscarCompPorNome(nome){
     return database.executar(instrucaoSql);
 }
 
-function cadatrarEquipComp(fkComp, fkEquip){
-    let instrucaoSql = `INSERT INTO equip_comp (fk_equipamento, fk_componente) VALUE (${fkEquip}, ${fkComp})`
-
-    return database.executar(instrucaoSql)
-}
-
 function atualizar(fk_empresa, mac_address, nome_equipamento){
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function atualizar():", fk_empresa, mac_address, nome_equipamento);
 
@@ -54,18 +48,14 @@ function listar(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
-function bucarCompPorId(id){
-    var instrucaoSql = `SELECT * FROM componente_monitorado WHERE id = ${id}`;
-    
-    return database.executar(instrucaoSql);
-}
-
 function buscarCompPorEquip(id){
-    var instrucaoSql = `SELECT c.id, c.nome_comp, e.limite_maximo FROM equip_comp e JOIN componente_monitorado c ON c.id = e.fk_componente WHERE e.fk_equipamento = ${id};
+    var instrucaoSql = `SELECT c.id, c.nome_comp, e.limite_maximo, e.situacao FROM equip_comp e JOIN componente_monitorado c ON c.id = e.fk_componente WHERE e.fk_equipamento = ${id};
 `;
 
     return database.executar(instrucaoSql);
 }
+
+
 
 function deletar(fk_empresa, mac_address){
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function deletar():", fk_empresa, mac_address, );
@@ -82,23 +72,30 @@ function deletar(fk_empresa, mac_address){
 
 function getKpis(fk_empresa){
     var instrucaoSql =`
-        SELECT
-	(SELECT COUNT(*) FROM equipamento WHERE fk_empresa = ${fk_empresa}) as total,
-	(SELECT COUNT(ec.fk_equipamento) FROM equipamento e 
-		JOIN equip_comp ec
-			ON e.id = ec.fk_equipamento
-		WHERE situacao = 'ativo' AND e.fk_empresa = ${fk_empresa}) as ativos,
-	(SELECT COUNT(ec.fk_equipamento) FROM equipamento e 
-		JOIN equip_comp ec
-			ON e.id = ec.fk_equipamento
-		WHERE situacao = 'inativo' AND e.fk_empresa = ${fk_empresa}) as inativos;
+    SELECT
+	    (SELECT COUNT(*) FROM equipamento WHERE fk_empresa = 2) as total,
+	    (SELECT COUNT(DISTINCT ec.fk_equipamento) FROM equipamento e 
+		    JOIN equip_comp ec
+			    ON e.id = ec.fk_equipamento
+		    WHERE situacao = 'ativo' AND e.fk_empresa = 2) as ativos,
+	    (SELECT COUNT(*) FROM equipamento e WHERE e.fk_empresa = 2
+        AND NOT EXISTS(
+		    SELECT 1 FROM equip_comp ec 
+            WHERE ec.fk_equipamento = e.id
+            AND ec.situacao = 'ativo'
+        )) as inativos;
     `
 
     return database.executar(instrucaoSql);
 }
 
-function getAllComponentes(){
-    let instrucaoSql = `SELECT id, nome_comp FROM componente_monitorado;`;
+function updateEquipComp(fk_equipamento, fk_componente, limite, situacao){
+    var instrucaoSql = `
+        UPDATE equip_comp 
+        SET limite_maximo = ${limite}, situacao = '${situacao}'
+        WHERE fk_equipamento = ${fk_equipamento}
+        AND fk_componente = ${fk_componente}
+    `;
 
     return database.executar(instrucaoSql);
 }
@@ -132,10 +129,8 @@ module.exports = {
     listar,
     deletar,
     buscarCompPorNome,
-    cadatrarEquipComp,
     buscarCompPorEquip,
-    bucarCompPorId,
     getKpis,
-    getAllComponentes,
-    createManyEquipComp
+    createManyEquipComp,
+    updateEquipComp
 }

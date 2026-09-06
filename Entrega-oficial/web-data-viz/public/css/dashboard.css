@@ -463,58 +463,64 @@
         box-shadow: 0 0 0 2px #83252553;
     }
 
-    .modal .wrapper .form .componentes{
+    .modal .wrapper .form .componentes {
+        width: 250px;
+
         display: flex;
-        align-items: center;
-        justify-content: center;
         flex-direction: column;
+
         gap: 1vh;
-        width: 100%;
     }
 
-    .modal .wrapper .form .componentes p{
+    .modal .wrapper .form .componentes .opt {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+
+        justify-content: space-around;
+
+        gap: 1vh;
+    }
+
+    .modal .wrapper .form .componentes .opt p {
+        margin: 0;
+
+        flex: 1;
+
+        font-size: 1.8vh;
         color: #ffffff80;
     }
 
-    .modal .wrapper .form .componentes .choice{
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        width: 100%;
+    .modal .wrapper .form .componentes .opt input{
+        width: 80px;
         height: 4vh;
-        gap: 1vh;
-    }
 
-    .modal .wrapper .form .componentes .choice .btns{
-        display: flex;
-        width: 30%;
-        height: 100%;
-        gap: 0.5vh;
-    }
+        box-sizing: border-box;
 
-    .modal .wrapper .form .componentes .choice select{
-        padding: 0 1vh;
-        height: 100%;
-        border-radius: 0.7vh;
+        padding: 1vh;
+
+        border-radius: 1vh;
         border: 1px solid #ffffff20;
+
         background-color: #161f29;
         color: #fff;
+    }
+
+    .modal .wrapper .form .componentes .opt input:focus {
         outline: none;
+
+        border-color: #EF4444;
+        box-shadow: 0 0 0 2px #83252553;
     }
 
-    .modal .wrapper .form .componentes .choice input{
-        width: 30%;
-    }
+    .modal .wrapper .form .componentes .opt input[type="checkbox"] {
+        width: 2vh;
+        height: 2vh;
 
-    .modal .wrapper .form .componentes .choice .btns button{
-        width: 50%;
-        height: 100%;
-        border-radius: 0.7vh;
-        border: none;
-        color: #fff;
-        font-weight: bold;
+        accent-color: #EF4444;
+
         cursor: pointer;
-        transition: all 200ms ease;
     }
 
     .modal .wrapper .form .inputs button{

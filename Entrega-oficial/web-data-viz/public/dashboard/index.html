@@ -71,6 +71,15 @@
 
     <div class="modal" id="create">
         <div class="wrapper" id="createWrapper">            
+            <i class="ph ph-x" onclick="closeModal('create')"></i>
+            <div class="form">
+                <p style="text-align: center; font-weight: bold;">Preencha todos<br>os campos</p>
+                <div class="inputs">
+                    <input type="text" placeholder="Apelido" id="addApelidoIn">
+                    <input type="text" placeholder="Mac Adress" id="addMacAddressIn">
+                    <button onclick="create()">Enviar</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -95,8 +104,6 @@
 </body>
 </html>
 <script>
-    let uptComponentes = [];
-    let addComponentes = [];
     let equipamentos = [];
 
     // verifica se está logado
@@ -122,8 +129,6 @@
     }
 
     function openCreate(){
-        mountCreate();
-
         let div = document.getElementById('create')
         div.style.display = "flex";
     }
@@ -184,14 +189,22 @@
         let equip = {};
 
         for(let i = 0; i < equipamentos.length; i++){
-            if(equipamentos[i].id == id) equip = equipamentos[i]; break;
+            if(equipamentos[i].id == id){
+                equip = equipamentos[i];
+                break;
+            };
         }
 
         let txt = '';
 
         for(let j = 0; j < equip.componentes.length; j++){
-            txt += `${equip.componentes[j].nome_comp}: ${parseInt(equip.componentes[j].limite_maximo)} <br>`;
-            uptComponentes.push(equip.componentes[j]);
+            txt += `
+                <div class="opt">
+                    <p id="p" data-id="${equip.id}">${equip.componentes[j].nome_comp}:</p>
+                    <input type="text" placeholder="Ex: 70" value="${equip.componentes[j].limite == null ? 0 : equip.componentes[j].limite}" id="${equip.componentes[j].nome_comp}InLimite" data-id="${equip.componentes[j].id}">
+                    <input type="checkbox" class="check" ${equip.componentes[j].situacao == 'ativo' ? 'checked' : ''} id="${equip.componentes[j].nome_comp}Check">
+                </div>
+                `;
         }
 
         let html = `
@@ -202,19 +215,7 @@
                     <input type="text" placeholder="Apelido" value="${equip.nome_equipamento}" id="uptInNome">
                     <input type="text" placeholder="Mac Adress" value="${equip.mac_address}" id="uptInMac">
                     <div class="componentes">
-                        <p style="font-size: 1.5vh;">Selecione os componentes</p>
-                        <div class="choice">
-                            <select id="uptSel">
-                                <option value="CPU">CPU</option>
-                                <option value="RAM">RAM</option>
-                                <option value="Disco">Disco</option>
-                            </select>
-                            <div class="btns">
-                                <button onclick="addComponente('upt')">+</button>
-                                <button onclick="rmComponente('upt')">-</button>
-                            </div>    
-                        </div>
-                        <p id="uptComponent" style="color: #fff;">${txt}</p>
+                        ${txt}
                     </div>
                     <button onclick="update()">Editar</button>
                 </div>
@@ -224,47 +225,7 @@
         uptWrapper.innerHTML = html;
     }
 
-    async function mountCreate(){
-        let response = await fetch('/equipamento/getAllComponentes');
-        let data = await response.json();
-
-        let opt = ""
-
-        for(let i = 0; i < data.length; i++){
-            opt += `<option value="${data[i].id}" data-nome="${data[i].nome_comp}">${data[i].nome_comp}</option>`
-        }
-        
-
-        let html = `
-            <i class="ph ph-x" onclick="closeModal('create')"></i>
-            <div class="form">
-                <p style="text-align: center; font-weight: bold;">Preencha todos<br>os campos</p>
-                <div class="inputs">
-                    <input type="text" placeholder="Apelido" id="addApelidoIn">
-                    <input type="text" placeholder="Mac Adress" id="addMacAddressIn">
-                    <div class="componentes">
-                        <p style="font-size: 1.5vh;">Selecione os componentes</p>
-                        <div class="choice">
-                            <select id="addSel">
-                                ${opt}
-                            </select>
-                            <input type="text" id="addLim" placeholder="Ex: 70">
-                            <div class="btns">
-                                <button onclick="addComponente('add')">+</button>
-                                <button onclick="rmComponente('add')">-</button>
-                            </div>
-                        </div>
-                        <p id="addComponent" style="color: #fff;"></p>
-                    </div>
-                    <button onclick="create()">Enviar</button>
-                </div>
-            </div>
-        `
-        
-        createWrapper.innerHTML = html;
-    }
-    
-    // 
+    //  
 
    function mountList() {
         const itensContainer = document.getElementById("itens");
@@ -275,7 +236,9 @@
             
             if (equipamentos[i].componentes) {
                 for (let j = 0; j < equipamentos[i].componentes.length; j++) {
-                    txt += equipamentos[i].componentes[j].nome_comp + " ";
+                    if(equipamentos[i].componentes[j].situacao == 'ativo'){
+                        txt += equipamentos[i].componentes[j].nome_comp + " ";
+                    }
                 }
             }
 
@@ -350,42 +313,55 @@
                 })
             })
 
-            let data = await res.json();
-
-            await fetch('/equipamento/createManyEquipComp', {
-                method: 'POST',
-                headers: {
-                    "Content-type":"application/json",
-                },
-                body:JSON.stringify({
-                    comps: addComponentes,
-                    fk_equipamento: data.insertId
-                })
-            })
-
             await location.reload();
+            addApelidoIn.value = ""
+            addMacAddressIn.value = ""
+
         } catch (error) {
             console.log(error);
         }
     }
 
     async function update() {
+        let comps = equipamentos[0].componentes
+
         try {
-            let res = await fetch('/', {
+            let res = await fetch('/equipamento/atualizar', {
                 method: "PUT",
                 headers: {
                     "Content-type":"application/json"
                 },
-                body: {
+                body:JSON.stringify({
                     nome: uptInNome.value,
-                    mac_address: uptInMac,
+                    mac_address: uptInMac.value,
                     fk_empresa: sessionStorage.getItem("ID_EMPRESA")
-                }
+                })
             })
 
-            let data = await res.json()
+            let p = document.getElementById('p');
 
-            
+            for(let i = 0; i < comps.length; i++){
+                let lim = document.getElementById(`${comps[i].nome_comp}InLimite`);
+                let check = document.getElementById(`${comps[i].nome_comp}Check`).checked ? "ativo" : "inativo";
+
+
+                await fetch('/equipamento/updateEquipComp', {
+                    method: "PUT",
+                    headers: {
+                        "Content-type":"application/json"
+                    },
+                    body:JSON.stringify({
+                        fk_equipamento:p.dataset.id,
+                        fk_componente: lim.dataset.id,
+                        limite: lim.value,
+                        situacao: check
+                    })
+                })
+
+            }
+
+            location.reload();
+
 
         } catch (err) {
             console.log(err)

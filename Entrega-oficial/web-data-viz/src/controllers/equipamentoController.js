@@ -123,18 +123,6 @@ function buscarCompPorEquip(req, res){
     })
 }
 
-function bucarCompPorId(req, res){
-    let id = req.params.id;
-
-    equipamentoModel.bucarCompPorId(id)
-        .then(response => {
-            res.json(response).status(200);
-        })
-        .catch(err => {
-            res.send(err).status(500);
-        })
-}
-
 function deletar(req, res) {
      // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
     var mac_address = req.body.mac_address;
@@ -176,14 +164,19 @@ function getKpis(req, res){
     })
 }
 
-function getAllComponentes(req, res){
-    equipamentoModel.getAllComponentes()
+function updateEquipComp(req, res){
+    let fk_equipamento = req.body.fk_equipamento;
+    let fk_componente = req.body.fk_componente;
+    let limite = req.body.limite;
+    let situacao = req.body.situacao;
+
+    equipamentoModel.updateEquipComp(fk_equipamento, fk_componente, limite, situacao)
     .then(response => {
         res.json(response).status(200);
     })
     .catch(err => {
         console.log(err);
-        res.send(err).status(500);
+        res.send(err).status(500)
     })
 }
 
@@ -209,8 +202,7 @@ module.exports = {
     cadastrarEquipComp,
     buscarCompPorNome,
     buscarCompPorEquip,
-    bucarCompPorId,
     getKpis,
-    getAllComponentes,
-    createManyEquipComp
+    createManyEquipComp,
+    updateEquipComp
 }
