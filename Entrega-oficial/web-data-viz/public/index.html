@@ -1,268 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>MINT</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
-</head>
+    <link rel="stylesheet" href="css/index.css" />
 
-<body>
+    <link
+      rel="shortcut icon"
+      href="assets/img/favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
 
+  <body>
     <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
 
-        <img src="./assets/img/logo-horizontal.png" class="logo-md">
-        <img src="./assets/img/logo.png" class="logo-sm">
+    <img src="./assets/img/logo-horizontal.png" class="logo-md" />
+    <img src="./assets/img/logo.png" class="logo-sm" />
 
-        <div class="btn-header">
-            <button onclick="cadastro()">Solicitar Demonstração</button>
-        </div>
 
-    </header>
+    <nav class="nav-menu">      
+        <ul>
+            <li><a href="#nav-beneficios">SOLUÇÃO</a></li>
+            <li><a href="#nav-publico">PÚBLICO</a></li>
+            <li><a href="#nav-sobrenos">SOBRE NÓS</a></li>
+        </ul>
+    </nav>
+    
+    <div class="btn-header">
+        <button><a href="login.html">LOGIN</a></button>
+    </div>
+</header>
 
 
     <main>
+      <div class="banner">
+        <div class="main">
+          <div class="main-badge">
+            <p>Monitoramento Inteligente</p>
+          </div>
 
-        <div class="banner">
+          <div class="main-title">
+            <p>
+              Monitoramento para Consoles de
+              <span>Raio-X</span>
+            </p>
+          </div>
 
-            <div class="main">
+          <div class="main-subtitle">
+            <p>
+              O MINT monitora em tempo real a saúde dos hardwares de Raio-X,
+              prevenindo falhas, reduzindo paradas e aumentando a confiança dos
+              fabricantes de seus equipamentos.
+            </p>
+          </div>
 
-                <div class="main-badge">
-                    <p>Monitoramento inteligente</p>
-                </div>
+          <div class="main-btns">
+            <button class="btn-1"><a href="#nav-beneficios">SAIBA MAIS</a></button>
 
-                <div class="main-title">
-                    <p>
-                        Monitoramento inteligente para consoles de máquinas de
-                        <span>Raio-X</span>
-                    </p>
-                </div>
-
-                <div class="main-subtitle">
-                    <p>
-                        O MINT monitora em tempo real a saúde dos hardwares de
-                        Raio-X, prevenindo falhas, reduzindo paradas e aumentando
-                        a confiança dos fabricantes de seus equipamentos.
-                    </p>
-                </div>
-
-                <div class="main-btns">
-                    <button class="btn-1" onclick="cadastro()">
-                        Solicitar Demonstração
-                    </button>
-
-                    <button class="btn-2">
+            <!-- <button class="btn-2">
                         Saiba mais
-                    </button>
-                </div>
+                    </button> -->
+          </div>
+        </div>
+      </div>
 
+      <div id="nav-beneficios" class="beneficios">
+        <div class="titulo-beneficios">
+          <span>SOLUÇÃO</span>
+          <h2>
+            Monitoramento que trabalha<br />
+            a favor do seu equipamento
+          </h2>
+        </div>
+        <div class="lista-beneficios">
+          <div class="beneficio">
+            <div class="icone-beneficio">
+              <img src="./assets/img/monitor.png" alt="" />
             </div>
+            <strong> Monitoramento 24/7 </strong>
+            <p>
+              Acompanhe em tempo real CPU, GPU, memória, disco, armazenamento e muito mais.
+            </p>
+          </div>
+          <div class="beneficio">
+            <div class="icone-beneficio">
+              <img src="./assets/img/alert.png" alt="" />
+            </div>
+            <strong> Alertas Inteligentes </strong>
+            <p>
+              Receba alertas automáticos preventivos sobre anomalias de
+              falhas antes que elas aconteçam.
+            </p>
+          </div>
+          <div class="beneficio">
+            <div class="icone-beneficio">
+              <img src="./assets/img/analytics.png" alt="" />
+            </div>
+            <strong> Relatórios e Insights </strong>
+            <p>
+              Dashboards e relatórios para uma gestão orientada por
+              dados, ajudando na tomada de decisão.
+            </p>
+          </div>
+          <div class="beneficio">
+            <div class="icone-beneficio">
+              <img src="./assets/img/cfg.png" alt="" />
+            </div>
+            <strong> Manutenção Preditiva </strong>
+            <p>
+              Identifique sinais de desgaste e antecipe problemas antes que eles
+              causem paradas inesperadas.
+            </p>
+          </div>
+        </div>
+      </div>
 
+      <div id="nav-publico" class="equipamento">
+        <div class="imagem-sistema">
+          <img
+            id="img-sistema"
+            src="./assets/img/sistema.png"
+            alt="Sistema de monitoramento MINT"
+          />
         </div>
 
-        <div class="beneficios">
-            <div class="titulo-beneficios"> <span>BENEFÍCIOS</span>
-                <h2> Monitoramento que trabalha<br> a favor do seu equipamento </h2>
+        <div class="conteudo-sistema">
+          <div class="parte-cima">
+            <span id="titulo-sistema"> FEITO PARA FABRICANTES </span>
+
+            <h1 class="title-principal">
+              Mais controle, mais confiança, mais valor para seus clientes.
+            </h1>
+
+            <div class="descricao-sistema">
+              Com o MINT, fabricantes de equipamentos de Raio-X oferecem um
+              diferencial competitivo: visibilidade total da infraestrutura dos
+              consoles instalados em campo.
             </div>
-            <div class="lista-beneficios">
-                <div class="beneficio">
-                    <div class="icone-beneficio"> <img src="./assets/img/monitor.png" alt=""> </div> <strong>
-                        Monitoramento 24/7 </strong>
-                    <p> Acompanhe em tempo real CPU, GPU, memória, disco, temperatura, ventoinhas e muito mais. </p>
-                </div>
-                <div class="beneficio">
-                    <div class="icone-beneficio"> <img src="./assets/img/alert.png" alt=""> </div> <strong> Alertas
-                        Inteligentes </strong>
-                    <p> Receba alertas automáticos preventivos sobre anomalias e riscos de falhas antes que elas
-                        aconteçam. </p>
-                </div>
-                <div class="beneficio">
-                    <div class="icone-beneficio"> <img src="./assets/img/remote.png" alt=""> </div> <strong> Acesso
-                        Remoto </strong>
-                    <p> Acesse dashboards e relatórios de qualquer lugar de maneira simples, segura e prática. </p>
-                </div>
-                <div class="beneficio">
-                    <div class="icone-beneficio"> <img src="./assets/img/analytics.png" alt=""> </div> <strong>
-                        Relatórios e Insights </strong>
-                    <p> Dashboards completos e relatórios para uma gestão orientada por dados. </p>
-                </div>
-                <div class="beneficio">
-                    <div class="icone-beneficio"> <img src="./assets/img/cfg.png" alt=""> </div> <strong> Manutenção Preditiva </strong>
-                    <p> Identifique sinais de desgaste e antecipe problemas antes que eles causem paradas inesperadas.
-                    </p>
-                </div>
-            </div>
-        </div>
+          </div>
 
-
-        <div class="equipamento">
-
-            <div class="imagem-sistema">
-
-                <img id="img-sistema" src="./assets/img/sistema.png" alt="Sistema de monitoramento MINT">
-
-            </div>
-
-
-            <div class="conteudo-sistema">
-
-                <div class="parte-cima">
-
-                    <span id="titulo-sistema">
-                        FEITO PARA FABRICANTES
-                    </span>
-
-                    <h1 class="title-principal">
-                        Mais controle, mais confiança, mais valor para seus clientes.
-                    </h1>
-
-                    <div class="descricao-sistema">
-                        Com o MINT, fabricantes de equipamentos de Raio-X oferecem
-                        um diferencial competitivo: visibilidade total da infraestrutura
-                        dos consoles instalados em campo.
-                    </div>
-
-                </div>
-
-
-                <div class="parte-baixo">
-
-                    <span>
-                        <img src="./assets/img/verify.png" alt="">
-                        Reduza chamadas de suporte e visitas técnicas
-                    </span>
-
-                    <span>
-                        <img src="./assets/img/verify.png" alt="">
-                        Antecipe falhas e evite paradas inesperadas
-                    </span>
-
-                    <span>
-                        <img src="./assets/img/verify.png" alt="">
-                        Aumente a vida útil dos equipamentos
-                    </span>
-
-                    <span>
-                        <img src="./assets/img/verify.png" alt="">
-                        Fortaleça o relacionamento com seus clientes
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="confiabilidade">
-
-            <div class="texto-confiabilidade">
-
-                <h2>
-                    Transforme dados em confiabilidade<br>
-                    Transforme monitoramento em valor
-                </h2>
-
-                <p>
-                    O MINT é a solução completa para o monitoramento de
-                    hardwares de consoles de máquinas de Raio-X.
-                </p>
-
-                <button onclick="cadastro()">
-                    Solicitar Demonstração
-                    <span>⌄</span>
-                </button>
-
-            </div>
-
-
-            <div class="metricas">
-
-                <div class="metrica">
-
-                    <img src="./assets/img/confiable.png" alt="Confiabilidade">
-
-                    <strong>99,2%</strong>
-
-                    <span>
-                        Uptime médio<br>
-                        dos equipamentos
-                    </span>
-
-                </div>
-
-
-                <div class="metrica">
-
-                    <img src="./assets/img/clock.png" alt="Tempo">
-
-                    <strong>99,2%</strong>
-
-                    <span>
-                        Uptime médio<br>
-                        dos equipamentos
-                    </span>
-
-                </div>
-
-
-                <div class="metrica">
-
-                    <img src="./assets/img/coins.png" alt="Economia">
-
-                    <strong>99,2%</strong>
-
-                    <span>
-                        Uptime médio<br>
-                        dos equipamentos
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </main>
-
-
-    <footer class="footer">
-
-        <div class="logo-footer">
-
-            <img src="./assets/img/logo.png" alt="MINT">
-
+          <div class="parte-baixo">
             <span>
-                Monitoring & Infrastructure<br>
-                Technology
+              <img src="./assets/img/verify.png" alt="" />
+              Reduza chamadas de suporte e visitas técnicas
             </span>
 
+            <span>
+              <img src="./assets/img/verify.png" alt="" />
+              Antecipe falhas e evite paradas inesperadas
+            </span>
+
+            <span>
+              <img src="./assets/img/verify.png" alt="" />
+              Aumente a vida útil dos equipamentos
+            </span>
+
+            <span>
+              <img src="./assets/img/verify.png" alt="" />
+              Fortaleça o relacionamento com seus clientes
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div id="nav-sobrenos" class="confiabilidade">
+        
+        <div class="texto-confiabilidade">
+        <div class="titulo-confiabilidade">
+          <span>SOBRE NÓS</span>
         </div>
 
+          <h2>
+            Transforme dados em confiabilidade<br />
+            Transforme monitoramento em valor
+          </h2>
 
-        <div class="contato-footer">
+          <p>
+            Conheça os pilares que guiam a nossa empresa e direcionam o nosso compromisso com o futuro.
+          </p>
 
-            <strong>Fale com a gente</strong>
-
-            <span>✉ suporte@gmail.com</span>
-
-            <span>☎ (11) 5555-5555</span>
-
+          <!-- <button onclick="cadastro()">
+            Solicitar Demonstração
+            <span>⌄</span>
+          </button> -->
         </div>
 
+        <div class="metricas">
+          <div class="metrica">
+            <img src="./assets/img/confiable.png" alt="Confiabilidade" />
+
+            <strong>missão</strong>
+
+            <span>
+              Prevenir falhas em Raio-X
+            </span>
+          </div>
+
+          <div class="metrica">
+             <img src="./assets/img/confiable.png" alt="Confiabilidade" />
+
+            <strong>visão</strong>
+
+            <span>
+             Ser a plataforma de referência tecnológica
+            </span>
+          </div>
+
+          <div class="metrica">
+            <img src="./assets/img/coins.png" alt="Economia" />
+
+            <strong>valores</strong>
+
+            <span>
+              Confiabilidade absoluta para o fabricante
+            </span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="logo-footer">
+        <img src="./assets/img/logo.png" alt="MINT" />
+
+        <span>
+          Monitoring & Infrastructure<br />
+          Technology
+        </span>
+      </div>
+
+      <div class="contato-footer">
+        <strong>Fale Conosco</strong>
+        <span>✉ mint@gmail.com</span>   
+        <span>☎ (11) 5555-5555</span>
+      </div>
     </footer>
-
-</body>
-
+  </body>
 </html>
-<script>
-    function cadastro(){
-        setTimeout(function () {
-            window.location = "../auth/cadastro.html";
-        }, 1000);
-    };
-</script>
+
+<!-- <script>
+  function cadastro() {
+    setTimeout(function () {
+      window.location = "./public/cadastroNovo.html";
+    }, 1000);
+  }
+</script> -->

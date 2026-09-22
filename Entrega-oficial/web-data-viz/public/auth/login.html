@@ -7,15 +7,35 @@
 
     <title>MINT</title>
 
-    <link rel="stylesheet" href="../css/login.css">
-    <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/login.css">
+ <link
+      rel="shortcut icon"
+      href="assets/img/favicon.ico"
+      type="image/x-icon"
+    />
 </head>
 
 <body>
-    <header class="header">
-        <img src="../assets/img/logo-horizontal.png" alt="logo" class="logo-horizontal">
-        <img src="../assets/img/logo.png" alt="logo" class="logo">
-    </header>
+     <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="./assets/img/logo-horizontal.png" class="logo-md" />
+    <img src="./assets/img/logo.png" class="logo-sm" />
+
+
+    <nav class="nav-menu">      
+        <ul>
+            <li><a href="index.html">SOLUÇÃO</a></li>
+            <li><a href="index.html">PÚBLICO</a></li>
+            <li><a href="index.html">SOBRE NÓS</a></li>
+        </ul>
+    </nav>
+    
+    <div class="btn-header">
+        <button><a href="cadastro.html">CADASTRE-SE</a></button>
+    </div>
+</header>
 
 
     <div class="login">
@@ -25,24 +45,24 @@
             </div>
         </div>
         <div class="titulo-login">
-            <h1>Bem-Vindo <span>de volta!</span></h1>
+            <h1>Bem-Vindo <span>de Volta!</span></h1>
             <p>Acesse sua conta para continuar
-                monitorando seus equipamentos.</p>
+                monitorando seus equipamentos</p>
         </div>
             
         <div class="formulario">
             <div class="campo">
                 <span>Email<i class="fa-solid fa-user"></i></span>
-                <input placeholder="Usuário" type="email" id="ipt_email">
+                <input placeholder="email@gamil.com" type="email" id="ipt_email">
             </div>
             <div class="campo">
                 <span>Senha<i class="fa-solid fa-lock"></i></span>
-                <input placeholder="*******" type="password" id="ipt_senha">
+                <input placeholder="********" type="password" id="ipt_senha">
             </div>
 
-            <div class="esqueceu">
+            <!-- <div class="esqueceu">
                 <a class="link" href="#">Esqueceu sua senha?</a>
-            </div>    
+            </div>     -->
             <button onclick="entrar()" class="botao" type="submit">
                 Entrar
             </button>
@@ -50,13 +70,11 @@
                 <span>ou</span>
             </div>
 
-            <button class="google" type="button">
+            <!-- <button class="google" type="button">
                 <span class="google-letra">G</span>
                 Entrar com o Google
-            </button>
+            </button> -->
         </div>
-
-        <br>
         <div class="criar-conta">
             <p>Ainda não tem  uma conta? <a class="link" href="./cadastro.html">Cadastre-se</a></p>
         </div>
