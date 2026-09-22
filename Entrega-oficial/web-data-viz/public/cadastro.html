@@ -85,7 +85,7 @@
         <div class="criar-conta">
             <p>Já tem  uma conta? <a class="link" href="./login.html">Entrar</a></p>
         </div>
-
+        <div id="div_mensagem"></div>
     </div>
 
 
@@ -123,10 +123,10 @@
                 div_mensagem.innerHTML = "⚠️ As senhas não coincidem.";
                 return false;
             }
-            else {
-                div_mensagem.style.color = "white";
-                div_mensagem.innerHTML = `✅ Cadastro realizado! ${nome}!`;
-            }
+            // else {
+            //     div_mensagem.style.color = "white";
+            //     div_mensagem.innerHTML = `✅ Cadastro realizado! ${nome}!`;
+            // }
             fetch("/usuarios/cadastrar", {
                 method: "POST",
                 headers: {
@@ -138,6 +138,7 @@
                     nomeServer: nome,
                     emailServer: email,
                     senhaServer: senha,
+                    fkEmpresaServer: 1
                 }),
             })
                 .then(function (resposta) {
