@@ -25,6 +25,7 @@
       <ul>
         <li><a href="#nav-beneficios">SOLUÇÃO</a></li>
         <li><a href="#nav-publico">PÚBLICO</a></li>
+        <li><a href="#nav-contato">FALE CONOSCO</a></li>
         <li><a href="#nav-sobrenos">SOBRE NÓS</a></li>
       </ul>
     </nav>
@@ -161,6 +162,61 @@
         </div>
       </div>
     </div>
+
+
+    <div id="nav-contato"></div>
+    <div class="fale-conosco">
+
+      <div class="texto-fale-conosco">
+        <div class="titulo-fale-conosco">
+          <span>FALE CONOSCO</span>
+        </div>
+
+        <h2>
+          Entre em contato conosco
+        </h2>
+
+        <p>
+          Preencha os campos ao lado e nossa equipe da MINT entrará em contato com você.
+        </p>
+      </div>
+
+      <div class="formulario">
+        <form>
+          <div class="parte-cima-form">
+            <div class="input">
+              <label for="nome" class="form-label small fw-semibold text-secondary">Digite seu nome completo:</label>
+              <input type="text" class="form-control" id="nome" placeholder="João Silva">
+               <div id="div1" class="corDiv"></div>
+            </div>
+            <div class="input">
+              <label for="empresa" class="form-label small fw-semibold text-secondary">Digite o nome da sua
+                empresa:</label>
+              <input type="text" class="form-control" id="empresa" placeholder="RadarTech">
+               <div id="div2" class="corDiv"></div>
+            </div>
+          </div>
+
+          <div class="parte-baixo-form">
+            <div class="input">
+              <label for="email" class="form-label small fw-semibold text-secondary">Digite seu email:</label>
+              <input type="email" class="form-control" id="email" placeholder="nome@exemplo.com">
+               <div id="div3" class="corDiv"></div>
+            </div>
+            <div class="input">
+              <label for="telefone" class="form-label small fw-semibold text-secondary">Digite seu telefone:</label>
+              <input type="tel" inputmode="numeric" class="form-control" id="telefone" placeholder="(11) 99999-9999"
+                maxlength="15">
+               <div id="div4" class="corDiv"></div>
+            </div>
+          </div>
+        </form>
+         <button onclick="entrarContato()" class="bnt-fale-conosco" type="button">ENTRAR EM
+              CONTATO</button>
+      </div>
+
+    </div>
+
     <div id="nav-sobrenos"></div>
     <div class="confiabilidade">
 
@@ -238,10 +294,48 @@
 
 </html>
 
-<!-- <script>
-  function cadastro() {
-    setTimeout(function () {
-      window.location = "./public/cadastroNovo.html";
-    }, 1000);
-  }
-</script> -->
+
+  <script>
+    function entrarContato() {
+      div1.innerHTML = "";
+      div2.innerHTML = "";
+      div3.innerHTML = "";
+      div4.innerHTML = "";
+
+    let nome1 = nome.value;
+    let empresa1 = empresa.value
+    let email1 = email.value;
+    let telefone1 = telefone.value;
+
+    let b = true;
+
+    if (nome1.trim().length < 3) {
+        div1.innerHTML = "Por favor, digite seu nome completo."
+        b = false;
+    }
+
+    if (empresa1.trim() === '') {
+        div2.innerHTML = "Por favor, digite o nome da sua empresa." 
+        b = false;
+    }
+
+    let emailVal = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailVal.test(email1)) {
+        div3.innerHTML = "Por favor, insira um email válido."
+        b = false;
+    }
+
+    let telN = telefone1.replace(/\D/g, '');
+    if (telN.length < 10) {
+        div4.innerHTML = "Por favor, insira um telefone válido com DDD." 
+        b = false;
+    }
+
+
+    if(b == true) {
+    alert('Formulário enviado com sucesso!');
+    }
+    
+}
+
+    </script>
