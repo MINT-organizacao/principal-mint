@@ -46,7 +46,7 @@ li a {
     color: #b3b3b3;
     font-size: 15px;
     text-decoration: none;
-     margin: 20px;
+    margin: 20px;
 }
 
 .header .logo-md {
@@ -57,16 +57,16 @@ li a {
     display: none;
 }
 
-  #check-nav-menu {
-        display: none;
-    }
+#check-nav-menu {
+    display: none;
+}
 
-      .btn-menu {
-        display: none;
-        color: white;
-        font-size: 25px;
-        cursor: pointer;
-    }
+.btn-menu {
+    display: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
 
 
 .header .btn-header {
@@ -160,7 +160,7 @@ button a {
 }
 
 .main .main-btns .btn-1 {
-     width: 200px;
+    width: 200px;
     background: #ef4444;
     border: 1px solid #ef4444;
     color: white;
@@ -171,23 +171,6 @@ button a {
     background-color: #1f0202;
     border-color: red;
 }
-
-/* .main .main-btns .btn-2 {
-    width: 234px;
-
-    background-color: transparent;
-
-    border: 1px solid white;
-
-    color: white;
-}
-
-.main .main-btns .btn-2:hover {
-    background-color: white;
-
-    color: black;
-} */
-
 
 .beneficios {
     width: 85%;
@@ -355,8 +338,6 @@ button a {
     max-width: 1200px;
     margin: 100px auto 0;
     padding: 40px;
-    background-color: #10161d;
-    border: 1px solid #242a32;
     border-radius: 15px;
     display: flex;
     align-items: center;
@@ -389,28 +370,6 @@ button a {
     font-size: 14px;
     line-height: 1.4;
     font-weight: 400;
-}
-
-.texto-confiabilidade button {
-    width: 180px;
-    padding: 12px;
-    background-color: #ef4444;
-    border: none;
-    border-radius: 6px;
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.texto-confiabilidade button:hover {
-    background-color: #1f0202;
-}
-
-.texto-confiabilidade button span {
-    margin-left: 5px;
-
-    color: white;
 }
 
 .metricas {
@@ -452,6 +411,108 @@ button a {
     font-size: 12px;
     text-align: center;
     line-height: 1.3;
+}
+
+
+.fale-conosco {
+    width: 85%;
+    max-width: 1200px;
+    margin: 100px auto 0;
+    padding: 40px;
+    background-color: #10161d;
+    border: 1px solid #242a32;
+    border-radius: 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.titulo-fale-conosco {
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.texto-fale-conosco {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.texto-fale-conosco h2 {
+    color: white;
+    font-size: 24px;
+    line-height: 1.15;
+}
+
+.texto-fale-conosco p {
+    max-width: 400px;
+    color: #8b9299;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+}
+
+.parte-cima-form {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+}
+
+.parte-baixo-form {
+    display: flex;
+    flex-direction: row;
+}
+
+.input {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+}
+
+label {
+    color: #8b9299;
+    font-size: 13px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+input {
+    padding: 10px;
+    border-radius: 5px;
+    height: 30px;
+    width: 300px;
+    background-color: #d4d8dc;
+    border-style: none;
+}
+
+.bnt-fale-conosco {
+    width: 170px;
+    padding: 10px;
+    background-color: #ef4444;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 470px;
+    margin-top: 20px;
+}
+
+.corDiv {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
 .footer {
@@ -580,10 +641,10 @@ button a {
         width: 100%;
         min-height: 750px;
         padding: 40px 40px;
-       background: linear-gradient(90deg,
-            #0b0f14 35%,
-            #0b0f14 30%,
-            rgba(47, 47, 47, 0) 100%);
+        background: linear-gradient(90deg,
+                #0b0f14 35%,
+                #0b0f14 30%,
+                rgba(47, 47, 47, 0) 100%);
     }
 
     .main .main-badge p {
@@ -701,6 +762,72 @@ button a {
         min-height: 100px;
     }
 
+    /* ================= FALE-CONOSCO ================= */
+
+    .fale-conosco {
+        width: 90%;
+        margin-top: 70px;
+        padding: 30px;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .texto-fale-conosco {
+        width: 100%;
+    }
+
+    .texto-fale-conosco p {
+        max-width: 100%;
+    }
+
+    .metricas {
+        width: 100%;
+    }
+
+    .metrica {
+        min-height: 100px;
+    }
+
+
+    .input {
+        display: flex;
+        flex-direction: column;
+        margin: 10px;
+
+    }
+
+    label {
+        color: #8b9299;
+        font-size: 13px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 5px;
+        height: 30px;
+        width: 300px;
+        background-color: #d4d8dc;
+        border-style: none;
+    }
+
+    .bnt-fale-conosco {
+        width: 170px;
+        padding: 10px;
+        background-color: #ef4444;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-left: 240px;
+        margin-top: 20px;
+    }
+
     /* ================= FOOTER ================= */
 
     .footer {
@@ -716,19 +843,19 @@ button a {
 
 /* ================= CELULAR ================= */
 
-@media (max-width: 650px) {
+@media (max-width: 805px) {
     /* ================= HEADER ================= */
 
     .header {
         padding: 0px 25px 0px 25px;
     }
 
-     .header .logo-sm {
+    .header .logo-sm {
         display: block;
         width: 20%;
         height: 15%;
     }
-   
+
     .header .title {
         left: 45px;
         width: 70px;
@@ -754,7 +881,7 @@ button a {
         padding-top: 10px;
         padding-left: 10px;
         width: 100%;
-        height: 18%;
+        height: 23%;
         background: rgb(6, 6, 10) 100%;
         z-index: 999;
         opacity: 0;
@@ -775,7 +902,7 @@ button a {
         color: #b3b3b3;
         text-decoration: none;
         font-size: 15px;
-    
+
     }
 
     #check-nav-menu:checked~.nav-menu {
@@ -800,10 +927,10 @@ button a {
     .main {
         min-height: 600px;
         padding: 40px 30px;
-       background: linear-gradient(90deg,
-            #0b0f14 35%,
-            #0b0f14 30%,
-            rgba(47, 47, 47, 0) 100%);  
+        background: linear-gradient(90deg,
+                #0b0f14 35%,
+                #0b0f14 30%,
+                rgba(47, 47, 47, 0) 100%);
 
     }
 
@@ -896,6 +1023,90 @@ button a {
         font-size: 13px;
     }
 
+    /* ================= FALE-CONOSCO ================= */
+
+    .fale-conosco {
+        width: 90%;
+        margin-top: 70px;
+        padding: 30px;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+
+    }
+
+    .parte-cima-form {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+
+    .parte-baixo-form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .texto-fale-conosco {
+        width: 100%;
+    }
+
+    .texto-fale-conosco p {
+        max-width: 100%;
+    }
+
+    .metricas {
+        width: 100%;
+    }
+
+    .metrica {
+        min-height: 100px;
+    }
+
+
+    .input {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .formulario {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 70%;
+    }
+
+    label {
+        color: #8b9299;
+        font-size: 13px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 5px;
+        height: 30px;
+        background-color: #d4d8dc;
+        border-style: none;
+    }
+
+    .bnt-fale-conosco {
+        width: 170px;
+        padding: 10px;
+        background-color: #ef4444;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        margin-left: 10px;
+    }
+
+
     /* ================= CONFIABILIDADE ================= */
 
     .confiabilidade {
@@ -987,5 +1198,4 @@ button a {
         font-weight: 400;
         text-align: right;
     }
-
 }
