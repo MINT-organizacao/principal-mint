@@ -7,6 +7,7 @@
 
     <title>MINT</title>
 
+    <!-- <script src="./js/sessao.js"></script> -->
     <link rel="stylesheet" href="css/cadastro.css">
     <link
       rel="shortcut icon"
@@ -70,6 +71,7 @@
             <!-- <div class="esqueceu">
                 <a class="link" href="#">Esqueceu sua senha?</a>
             </div>     -->
+            <div id="div_mensagem"></div>
             <button onclick="cadastrar()" class="botao" type="submit">
                 Cadastrar
             </button>
@@ -85,7 +87,7 @@
         <div class="criar-conta">
             <p>Já tem  uma conta? <a class="link" href="./login.html">Entrar</a></p>
         </div>
-        <div id="div_mensagem"></div>
+
     </div>
 
 
@@ -100,29 +102,100 @@
             let email = email_input.value;
             let senha = senha_input.value;
             let Confirmar = ConfirmarSenha_input.value
+            
 
             div_mensagem.innerHTML = "";
 
             if (nome.trim() == "" || email.trim() == "" || senha.trim() == '' || Confirmar.trim() == '') {
-                div_mensagem.style.color = "white";
+                div_mensagem.style.color = "red";
                 div_mensagem.innerHTML = "⚠️ Preencha todos os campos para continuar!";
                 return false;
             }
-            if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
-                div_mensagem.style.color = "white";
-                div_mensagem.innerHTML = "⚠️ Por favor, insira um e-mail válido.";
-                return false;
-            }
+            //if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+            //    div_mensagem.style.color = "white";
+            //    div_mensagem.innerHTML = "⚠️ Por favor, insira um e-mail válido.";
+            //    return false;
+            //}
             if (senha.length < 6) {
                 div_mensagem.style.color = "white";
                 div_mensagem.innerHTML = "⚠️ A senha deve ter pelo menos 6 caracteres.";
                 return false;
             }
-            if (Confirmar != senha) {
-                div_mensagem.style.color = "white";
-                div_mensagem.innerHTML = "⚠️ As senhas não coincidem.";
-                return false;
+            // a senha deve conter 1 de cada variável
+
+            // expressões regulares
+            var letrasMaiusculas = /[A-Z]/;
+            var letrasMinusculas = /[a-z]/; 
+            var numeros = /[0-9]/;
+            var caracteresEspeciais = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+
+            // método test - confere se o senha é compatível com o padrão
+
+            if(!letrasMaiusculas.test(senha)) {
+            alert("Senha não contém letras maiúsculas")
+            // cardErro.style.display = "block";
+            // mensagem_erro.innerHTML =
+            // "(Senha não contém letras maisculas)";
+            //  finalizarAguardar();
+            return false;
+
+            } else if (!letrasMinusculas.test(senha)) {
+            alert("Senha não contém letras minúsculas")
+            // cardErro.style.display = "block";
+            // mensagem_erro.innerHTML =
+            // "(Senha não contém letras minusculas)";
+            //  finalizarAguardar();
+            return false;
+
+            } else if (!numeros.test(senha)) {
+            alert("Senha não contém números")
+            // cardErro.style.display = "block";
+            // mensagem_erro.innerHTML =
+            // "(Senha não contém números)";
+            // finalizarAguardar();
+            return false;
+
+            } else if (!caracteresEspeciais.test(senha)) {
+            alert("Senha não contém caracteres especiais")
+            // cardErro.style.display = "block";
+            // mensagem_erro.innerHTML =
+            // "(Senha não contém caracteres especiais)";
+            // finalizarAguardar();
+            return false;
+
+            } else {
+            // setInterval(sumirMensagem, 5000);
             }
+
+            // Confirmação de senha incorreta
+            if (senha != Confirmar) {
+            alert("Confirmação de senha incorreta")
+            // cardErro.style.display = "block";
+            // mensagem_erro.innerHTML =
+            // "(Confirmação de senha incorreta)";
+
+            // finalizarAguardar();
+            return false;
+            } else {
+            // setInterval(sumirMensagem, 5000);
+            }
+
+            // Validando a estrutura do email
+            // ^ inicio da string  ... + @ ... + . ...
+            var regex_formato_email = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+            if(!regex_formato_email.test(email) || email.length > 50 || email.length < 5) {
+
+            alert("Formato de e-mail inválido")
+            // cardErro.style.display = "block";
+            // mensagem_erro.innerHTML =
+            // "(Formato de e-mail inválido)";
+            // finalizarAguardar();
+            return false;
+            } else {
+            // setInterval(sumirMensagem, 5000);
+            }
+
             // else {
             //     div_mensagem.style.color = "white";
             //     div_mensagem.innerHTML = `✅ Cadastro realizado! ${nome}!`;
@@ -137,8 +210,8 @@
                     // Agora vá para o arquivo routes/usuario.js
                     nomeServer: nome,
                     emailServer: email,
-                    senhaServer: senha,
-                    fkEmpresaServer: 1
+                    senhaServer: senha
+                    
                 }),
             })
                 .then(function (resposta) {
@@ -152,7 +225,7 @@
                             "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
 
                         setTimeout(() => {
-                            window.location.href = "./login.html";
+                            window.location.href = "./login.html ";
                         }, "1000");
 
                         limparFormulario();

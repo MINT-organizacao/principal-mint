@@ -40,7 +40,7 @@ function atualizarEquipComp(fk_equipamento, fk_componente, limite){
 
 function listar(fkEmpresa) {
     console.log("function listar():");
-    var instrucaoSql = `SELECT id,fk_empresa,mac_address,nome_equipamento FROM equipamento WHERE fk_empresa = ${fkEmpresa};
+    var instrucaoSql = `SELECT id,fk_empresa,mac_address,nome FROM equipamento WHERE fk_empresa = ${fkEmpresa};
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
