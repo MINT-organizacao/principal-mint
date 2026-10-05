@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar usuário</title>
+  <link rel="stylesheet" href="../css/cadastro.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+     <link
+      rel="shortcut icon"
+      href="../assets/img/favicon.ico"
+      type="image/x-icon"
+    />
+  <script src="js/sessao.js"></script>
+
+</head>
+
+<body>
+
+   <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+
+    <nav class="nav-menu">      
+        <ul>
+            <li><a href="index.html">GERAL</a></li>
+            <li><a href="index.html">CADASTRAR USUÁRIO</a></li>
+            <li><a href="index.html" onclick="sair()">SAIR</a></li>
+        </ul>
+    </nav>
+    
+</header>
+
+  <div id="sidebar">
+    <div>
+      <div class="logoSide">
+         <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+          <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href=""> 
+          <li>Geral</li>
+        </a>
+        <a href="../dashboard/cadastrar.html">
+          <li class="ativo">Cadastrar Usuário</li>
+        </a>
+      </ul>
+    </div>
+    <div id="sair">
+      <img src="../assets/img/sair.png" class="icon sair material-symbols-outlined">
+      <span class="link" onclick="sair()"> Sair</span>
+    </div>
+  </div>
+  <div>
+    <div id="formulario" class="container">
+      <h1>Cadastrar Usuário</h1>
+      <p class="subtitulo">Cadastre, atualize ou remova usuários</p>
+
+      <div id="campos">
+
+        <div class="bloco-input-unico">
+          <div class="icone-texto">
+            <img src="../assets/img/person.png" class="icon material-symbols-outlined">
+            <p>Nome Completo *</p>
+          </div>
+          <input id="ipt_nome" class="input" type="text" placeholder="Digite o nome completo">
+          <div id="div_nome" class="errado"></div>
+        </div>
+
+          <div class="bloco-input-unico">
+            <div class="icone-texto">
+              <img src="../assets/img/email.png" class="icon material-symbols-outlined">
+              <p>E-mail Corporativo *</p>
+            </div>
+            <input id="ipt_email" class="input" type="email" placeholder="Seu@email.com">
+            <div id="div_email" class="errado"></div>
+          </div>
+
+        <div class="bloco-input-unico">
+          <div class="icone-texto">
+            <img src="../assets/img/cargo.png" class="icon material-symbols-outlined">
+            <p>Cargo *</p>
+          </div>
+          <select id="ipt_cargo" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="Gestor">Gestor</option>
+            <option value="Tecnico">Técnico</option>
+          </select>
+
+        </div>
+
+        <div class="container-lado-a-lado">
+          <div class="bloco-input-unico">
+            <div class="icone-texto">
+              <img src="../assets/img/senha.png" class="icon material-symbols-outlined">
+              <p>Senha *</p>
+            </div>
+            <input id="ipt_senha" class="input" type="password" placeholder="Digite a senha">
+            <div id="div_senha" class="errado"></div>
+          </div>
+
+          <div class="bloco-input-unico">
+            <div class="icone-texto">
+              <img src="../assets/img/senha.png" class="icon material-symbols-outlined">
+              <p>Confirmar Senha *</p>
+            </div>
+            <input id="ipt_confirmarSenha" class="input" type="password" placeholder="Digite a senha novamente">
+            <div id="div_confirma" class="errado"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="div_informacao">
+        <p>Informações importantes:</p>
+        <ul class="info-lista">
+          <li>› Todos os campos são obrigatórios</li>
+          <li>› A senha deve conter no mínimo 8 caracteres.</li>
+          <li>› A senha deve incluir: letras maiúsculas, letras minúsculas, números e caracteres especiais (ex: @, #, $)</li>
+          
+        </ul>
+      </div>
+
+      <div id="botoes">
+        <button class="button cadastro" onclick="cadastrar()"><img src="../assets/img/person-add.png"
+            class="material-symbols-outlined">Cadatrar</button>
+        <button class="button atualizar" onclick="atualizar('popup-atualizar')"><img src="../assets/img/editar.png"
+            class="material-symbols-outlined">Atualizar</button>
+        <button class="button deletar" onclick="remover('popup-remover')"><img src="../assets/img/deletar.png"
+            class="material-symbols-outlined">Remover</button>  
+ </div>
+
+  <div id="mensagem_erro"></div>
+
+        <div id="div_erros_login"></div>
+
+        <div id="div_aguardar"></div>
+
+        <div id="cardErro"></div>
+
+  </div>
+
+ <div id="popup-atualizar" class="popup-oculto">
+  <div class="conteudo">
+     <h1>Atualizar Usuário</h1>
+      <p class="subtitulo">Selecione o nome do usuário e o cargo que deseja atualizar</p>
+
+         <div class="icone-texto">
+            <img src="../assets/img/person.png" class="icon material-symbols-outlined">
+            <p>Usuário</p>
+          </div>
+          <select id="ipt_nome" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value=""></option>
+             <option value=""></option>
+          </select>
+          <div class="icone-texto">
+            <img src="../assets/img/cargo.png" class="icon material-symbols-outlined">
+            <p>Cargo</p>
+          </div>
+          <select id="ipt_cargo" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="Gestor">Gestor</option>
+            <option value="Tecnico">Técnico</option>
+          </select>
+        <div id="botoes-popup">
+        <button class="button-popup confirmar" onclick="confirmarAtualizacao()">Atualizar</button>
+        <button class = "button-popup fechar" onclick="fecharPopup('popup-atualizar')">Fechar</button>
+        </div>
+        </div>
+</div>
+
+<div id="popup-remover" class="popup-oculto">
+  <div class="conteudo">
+     <h1>Remover Usuário</h1>
+      <p class="subtitulo">Selecione o nome do usuário que deseja remover</p>
+
+         <div class="icone-texto">
+            <img src="../assets/img/person.png" class="icon material-symbols-outlined">
+            <p>Usuário</p>
+          </div>
+          <select id="ipt_nome" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value=""></option>
+             <option value=""></option>
+          </select>
+
+        <div id="botoes-popup">
+        <button class="button-popup confirmar" onclick="confirmarRemocao()">Remover</button>
+        <button class = "button-popup fechar" onclick="fecharPopup('popup-remover')">Fechar</button>
+        </div>
+        </div>
+</div>
+
+</body>
+
+</html>
+
+<script>
+
+function cadastrar(){
+
+}
+
+  function atualizar(popup_atualizar) {
+    
+      const popup = document.getElementById(popup_atualizar);
+      
+      popup.style.display = 'flex';
+  }
+
+  function confirmarAtualizacao(){
+
+  }
+
+  function fecharPopup(popup_atualizar){
+    const popup = document.getElementById(popup_atualizar);
+      
+      popup.style.display = 'none';
+  }
+
+
+  function remover(popup_remover) {
+    
+      const popup = document.getElementById(popup_remover);
+      
+      popup.style.display = 'flex';
+  }
+
+  function confirmarRemocao(){
+
+  }
+
+  function fecharPopup(popup_remover){
+    const popup = document.getElementById(popup_remover);
+      
+      popup.style.display = 'none';
+  }
+
+function sair(){
+  window.location = "../login.html"
+  
+}
+
+</script>
