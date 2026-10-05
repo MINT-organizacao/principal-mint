@@ -5,6 +5,7 @@
     box-sizing: border-box;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     scroll-behavior: smooth;
+    scrollbar-width: none;
 }
 
 body {
@@ -420,7 +421,6 @@ button a {
     margin: 100px auto 0;
     padding: 40px;
     background-color: #10161d;
-    border: 1px solid #242a32;
     border-radius: 15px;
     border-radius: 15px;
     display: flex;
