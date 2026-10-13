@@ -1,8 +1,8 @@
 var database = require("../database/config")
 
-function buscarEmpresaPorCodigo(codigo_ativacao) {
-    let instrucaoSql = `select * from empresa where codigo_ativacao = '${codigo_ativacao}'`
-    
+function buscarEmpresaPorCodigo(id) {
+    let instrucaoSql = `select * from empresa where id = ${id};`
+        
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
