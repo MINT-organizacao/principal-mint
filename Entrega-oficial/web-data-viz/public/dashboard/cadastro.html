@@ -8,44 +8,40 @@
   <link rel="stylesheet" href="../css/cadastro.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-     <link
-      rel="shortcut icon"
-      href="../assets/img/favicon.ico"
-      type="image/x-icon"
-    />
+  <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon" />
   <script src="js/sessao.js"></script>
 
 </head>
 
 <body>
 
-   <header class="header">
+  <header class="header">
     <input type="checkbox" id="check-nav-menu">
     <label for="check-nav-menu" class="btn-menu">☰</label>
 
     <img src="../assets/img/logo-horizontal.png" class="logo-md" />
 
 
-    <nav class="nav-menu">      
-        <ul>
-            <li><a href="index.html">GERAL</a></li>
-            <li><a href="index.html">CADASTRAR USUÁRIO</a></li>
-            <li><a href="index.html" onclick="sair()">SAIR</a></li>
-        </ul>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html">GERAL</a></li>
+        <li><a href="index.html">CADASTRAR USUÁRIO</a></li>
+        <li><a href="index.html" onclick="sair()">SAIR</a></li>
+      </ul>
     </nav>
-    
-</header>
+
+  </header>
 
   <div id="sidebar">
     <div>
       <div class="logoSide">
-         <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
 
-          <p>Monitoring & Infrastructure Technology</p>
+        <p>Monitoring & Infrastructure Technology</p>
         <div class="linha"></div>
       </div>
       <ul class="menu">
-        <a href=""> 
+        <a href="">
           <li>Geral</li>
         </a>
         <a href="../dashboard/cadastrar.html">
@@ -62,9 +58,10 @@
     <div id="formulario" class="container">
       <h1>Cadastrar Usuário</h1>
       <p class="subtitulo">Cadastre, atualize ou remova usuários</p>
-
+      <div id="div_mensagemErro">
+      </div>
       <div id="campos">
-
+        <div id="div_mensagemErroNome"></div>
         <div class="bloco-input-unico">
           <div class="icone-texto">
             <img src="../assets/img/person.png" class="icon material-symbols-outlined">
@@ -74,28 +71,32 @@
           <div id="div_nome" class="errado"></div>
         </div>
 
-          <div class="bloco-input-unico">
-            <div class="icone-texto">
-              <img src="../assets/img/email.png" class="icon material-symbols-outlined">
-              <p>E-mail Corporativo *</p>
-            </div>
-            <input id="ipt_email" class="input" type="email" placeholder="Seu@email.com">
-            <div id="div_email" class="errado"></div>
+        <div id="div_mensagemErroEmail"></div>
+        <div class="bloco-input-unico">
+          <div class="icone-texto">
+            <img src="../assets/img/email.png" class="icon material-symbols-outlined">
+            <p>E-mail Corporativo *</p>
           </div>
+          <input id="ipt_email" class="input" type="email" placeholder="Seu@email.com">
+          <div id="div_email" class="errado"></div>
+        </div>
 
+        <div id="div_mensagemErroCargo"></div>
         <div class="bloco-input-unico">
           <div class="icone-texto">
             <img src="../assets/img/cargo.png" class="icon material-symbols-outlined">
             <p>Cargo *</p>
           </div>
           <select id="ipt_cargo" required>
-            <option  class="placeholder" value="" hidden></option>
+            <option class="placeholder" value="" hidden></option>
             <option value="Gestor">Gestor</option>
             <option value="Tecnico">Técnico</option>
           </select>
 
         </div>
 
+        <div id="div_mensagemErroSenha"></div>
+        <div id="div_mensagemErroConfirmarSenha"></div>
         <div class="container-lado-a-lado">
           <div class="bloco-input-unico">
             <div class="icone-texto">
@@ -116,6 +117,7 @@
           </div>
         </div>
 
+
       </div>
 
       <div id="div_informacao">
@@ -123,8 +125,9 @@
         <ul class="info-lista">
           <li>› Todos os campos são obrigatórios</li>
           <li>› A senha deve conter no mínimo 8 caracteres.</li>
-          <li>› A senha deve incluir: letras maiúsculas, letras minúsculas, números e caracteres especiais (ex: @, #, $)</li>
-          
+          <li>› A senha deve incluir: letras maiúsculas, letras minúsculas, números e caracteres especiais (ex: @, #, $)
+          </li>
+
         </ul>
       </div>
 
@@ -134,119 +137,300 @@
         <button class="button atualizar" onclick="atualizar('popup-atualizar')"><img src="../assets/img/editar.png"
             class="material-symbols-outlined">Atualizar</button>
         <button class="button deletar" onclick="remover('popup-remover')"><img src="../assets/img/deletar.png"
-            class="material-symbols-outlined">Remover</button>  
- </div>
+            class="material-symbols-outlined">Remover</button>
+      </div>
 
-  <div id="mensagem_erro"></div>
+      <div id="mensagem_erro"></div>
 
-        <div id="div_erros_login"></div>
+      <div id="div_erros_login"></div>
 
-        <div id="div_aguardar"></div>
+      <div id="div_aguardar"></div>
 
-        <div id="cardErro"></div>
+      <div id="cardErro"></div>
 
-  </div>
+    </div>
 
- <div id="popup-atualizar" class="popup-oculto">
-  <div class="conteudo">
-     <h1>Atualizar Usuário</h1>
-      <p class="subtitulo">Selecione o nome do usuário e o cargo que deseja atualizar</p>
+    <div id="popup-atualizar" class="popup-oculto">
+      <div class="conteudo">
+        <h1>Atualizar Usuário</h1>
+        <p class="subtitulo">Selecione o nome do usuário e o cargo que deseja atualizar</p>
 
-         <div class="icone-texto">
-            <img src="../assets/img/person.png" class="icon material-symbols-outlined">
-            <p>Usuário</p>
-          </div>
-          <select id="ipt_nome" required>
-            <option  class="placeholder" value="" hidden></option>
-            <option value=""></option>
-             <option value=""></option>
-          </select>
-          <div class="icone-texto">
-            <img src="../assets/img/cargo.png" class="icon material-symbols-outlined">
-            <p>Cargo</p>
-          </div>
-          <select id="ipt_cargo" required>
-            <option  class="placeholder" value="" hidden></option>
-            <option value="Gestor">Gestor</option>
-            <option value="Tecnico">Técnico</option>
-          </select>
+        <div class="icone-texto">
+          <img src="../assets/img/person.png" class="icon material-symbols-outlined">
+          <p>Usuário</p>
+        </div>
+        <select id="ipt_nomeAtualizar" required>
+          <option class="placeholder" value="" hidden></option>
+          
+        </select>
+        <div class="icone-texto">
+          <img src="../assets/img/cargo.png" class="icon material-symbols-outlined">
+          <p>Cargo</p>
+        </div>
+        <select id="ipt_cargoAtualizar" required>
+          <option class="placeholder" value="" hidden></option>
+          <option value="Gestor">Gestor</option>
+          <option value="Tecnico">Técnico</option>
+        </select>
         <div id="botoes-popup">
-        <button class="button-popup confirmar" onclick="confirmarAtualizacao()">Atualizar</button>
-        <button class = "button-popup fechar" onclick="fecharPopup('popup-atualizar')">Fechar</button>
+          <button class="button-popup confirmar" onclick="confirmarAtualizacao()">Atualizar</button>
+          <button class="button-popup fechar" onclick="fecharPopup('popup-atualizar')">Fechar</button>
         </div>
-        </div>
-</div>
+      </div>
+    </div>
 
-<div id="popup-remover" class="popup-oculto">
-  <div class="conteudo">
-     <h1>Remover Usuário</h1>
-      <p class="subtitulo">Selecione o nome do usuário que deseja remover</p>
+    <div id="popup-remover" class="popup-oculto">
+      <div class="conteudo">
+        <h1>Remover Usuário</h1>
+        <p class="subtitulo">Selecione o nome do usuário que deseja remover</p>
 
-         <div class="icone-texto">
-            <img src="../assets/img/person.png" class="icon material-symbols-outlined">
-            <p>Usuário</p>
-          </div>
-          <select id="ipt_nome" required>
-            <option  class="placeholder" value="" hidden></option>
-            <option value=""></option>
-             <option value=""></option>
-          </select>
+        <div class="icone-texto">
+          <img src="../assets/img/person.png" class="icon material-symbols-outlined">
+          <p>Usuário</p>
+        </div>
+        <select id="ipt_nomeExcluir" required>
+          <option class="placeholder" value="" hidden></option>
+        </select>
 
-        <div id="botoes-popup">
-        <button class="button-popup confirmar" onclick="confirmarRemocao()">Remover</button>
-        <button class = "button-popup fechar" onclick="fecharPopup('popup-remover')">Fechar</button>
+        <div id="botoes-popup" >
+          <button class="button-popup confirmar" onclick="confirmarRemocao()">Remover</button>
+          <button class="button-popup fechar" onclick="fecharPopup('popup-remover')">Fechar</button>
         </div>
-        </div>
-</div>
+      </div>
+    </div>
 
 </body>
 
 </html>
 
 <script>
+  let nomeUsuario = sessionStorage.NOME_USUARIO
+  let emailUsuario = sessionStorage.EMAIL_USUARIO
+  let idEmpresaUsuario = sessionStorage.ID_EMPRESA
+  let idUsuario = sessionStorage.ID_USUARIO
+  var listaUsuariosCadastrados = [];
+  var usuarioId = {};
 
-function cadastrar(){
 
-}
+  function cadastrar() {
+    let nome = ipt_nome.value;
+    let email = ipt_email.value;
+    let senha = ipt_senha.value;
+    let confirmarSenha = ipt_confirmarSenha.value;
+    let cargo = ipt_cargo.value;
+    let continuar = true;
+    if (nome.trim() == "" || email.trim() == "" || senha == "" || cargo == "" || confirmarSenha == "") {
+      div_mensagemErro.style.color = "orange"
+      div_mensagemErro.style.margin = "20px"
+      div_mensagemErro.innerHTML = "<h3>⚠️ Preencha todos os campos para continuar!</h3>";
+      continuar = false;
+    } else{
+      continuar = true;
+      div_mensagemErro.innerHTML = ""
+    }
+    
+    var letrasMaiusculas = /[A-Z]/;
+    var letrasMinusculas = /[a-z]/; 
+    var numeros = /[0-9]/;
+    var caracteresEspeciais = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+    if (senha.length < 8) {
+      continuar = false;
+      div_mensagemErroSenha.style.color = "orange";
+      div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve ter pelo menos 8 caracteres</h5>";
+    } else if (!letrasMaiusculas.test(senha)){
+      continuar = false;
+      div_mensagemErroSenha.style.color = "orange";
+      div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter letras maiúsculas</h5>";
+    } else if (!letrasMinusculas.test(senha)){
+      continuar = false;
+      div_mensagemErroSenha.style.color = "orange";
+      div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter letras minúsculas</h5>";
+    } else if (!numeros.test(senha)){
+      continuar = false;
+      div_mensagemErroSenha.style.color = "orange";
+      div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter números</h5>";
+    } else if (!caracteresEspeciais.test(senha)){
+      continuar = false;
+      div_mensagemErroSenha.style.color = "orange";
+      div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter caracteres especiais</h5>";
+    } else{
+      continuar = true;
+      div_mensagemErroSenha.innerHTML = ""
+    }
+
+    if(senha != confirmarSenha){
+      continuar = false;
+      div_mensagemErroConfirmarSenha.style.color = "orange";
+      div_mensagemErroConfirmarSenha.innerHTML = "<h5>⚠️ Confirmação de senha incorreta</h5>";
+    } else{
+      continuar = true;
+      div_mensagemErroConfirmarSenha.innerHTML = ""
+    }
+
+    var regex_formato_email = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+    if(!regex_formato_email.test(email)){
+      continuar = false;
+      div_mensagemErroEmail.style.color = "orange";
+      // div_mensagemErroEmail.style.margin = "0 0 15px 0"
+      div_mensagemErroEmail.innerHTML = "<h5>⚠️ Formato de email inválido</h5>";
+    } else {
+      continuar = true;
+      div_mensagemErroEmail.innerHTML = ""
+    }
+    if(continuar == false){
+      return false;
+    }
+    fetch("/usuarios/cadastrar", {
+      method: 'POST',
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        nomeServer: nome,
+        emailServer: email,
+        senhaServer: senha,
+        fkEmpresaServer: idEmpresaUsuario,
+        cargoServer: cargo
+      }),
+    })
+    .then(function (resposta) {
+      console.log("resposta: ", resposta);
+      if(resposta.ok) {
+        div_mensagemErro.style.color = "green"
+        div_mensagemErro.innerHTML = "<h3>Cadastro realizado com sucesso</h3>"
+        buscarUsuarios(idEmpresaUsuario, idUsuario)
+      } else {
+          throw "Houve um erro ao tentar realizar o cadastro!";
+      }
+    })
+    .catch(function (resposta) {
+      console.log("Caiu no catch do cadastrar")
+      console.log(`#ERRO: ${resposta}`);
+    });
+    return false;
+  }
+
+  function exibirUsuariosCadastrados(usuarios){
+    var selectAtualizar = document.getElementById("ipt_nomeAtualizar");
+    var selectExcluir = document.getElementById("ipt_nomeExcluir")
+    
+    var opcoesHTML = `<option value="" selected disabled>Escolha um membro</option>`
+    usuarios.forEach(usuario => {
+      // console.log(usuario.id, usuario.nome)
+      opcoesHTML += `<option value="${usuario.id}">${usuario.nome} | ${usuario.cargo}</option>`
+      // console.log(opcoesHTML)
+    });
+    selectExcluir.innerHTML = opcoesHTML;
+    selectAtualizar.innerHTML = opcoesHTML;
+  }
+
+  function buscarUsuarios(fkEmpresa, idUsuario) {
+    fetch(`/usuarios/buscarUsuarios/${fkEmpresa}/${idUsuario}`, {
+    method:"GET"
+    })
+    .then(resposta=>resposta.json())
+    .then(json=>{
+      exibirUsuariosCadastrados(json);
+      console.log(json);
+    })
+    .catch(function (resposta) {
+      console.log(`#ERRO: ${resposta}`);
+    })
+  }
+
+
 
   function atualizar(popup_atualizar) {
-    
-      const popup = document.getElementById(popup_atualizar);
-      
-      popup.style.display = 'flex';
-  }
 
-  function confirmarAtualizacao(){
-
-  }
-
-  function fecharPopup(popup_atualizar){
     const popup = document.getElementById(popup_atualizar);
-      
-      popup.style.display = 'none';
+
+    popup.style.display = 'flex';
+    
+  }
+
+  function confirmarAtualizacao() {
+    let id = document.getElementById("ipt_nomeAtualizar").value;
+    let cargo = document.getElementById("ipt_cargoAtualizar").value;
+    console.log(id, cargo)
+    fetch("/usuarios/atualizar", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        idServer: id,
+        cargoServer: cargo
+      })
+    }).then(function (resposta) {
+      if(resposta.ok) {
+        alert("Usuário atualizado!")
+        buscarUsuarios(idEmpresaUsuario, idUsuario)
+      } else if(resposta.status == 404) {
+        window.alert("Deu 404!");
+      } else {
+        throw ("Houve um erro ao tentar atualizar! Código da resposta: " +resposta.status);
+      }
+    }).catch(function (resposta) {
+      console.log(`#ERRO: ${resposta}`);
+    });
+  }
+
+  function fecharPopup(popup_atualizar) {
+    const popup = document.getElementById(popup_atualizar);
+
+    popup.style.display = 'none';
   }
 
 
   function remover(popup_remover) {
-    
-      const popup = document.getElementById(popup_remover);
-      
-      popup.style.display = 'flex';
-  }
 
-  function confirmarRemocao(){
-
-  }
-
-  function fecharPopup(popup_remover){
     const popup = document.getElementById(popup_remover);
-      
-      popup.style.display = 'none';
+
+    popup.style.display = 'flex';
   }
 
-function sair(){
-  window.location = "../login.html"
-  
-}
+  function confirmarRemocao() {
+    let id = document.getElementById("ipt_nomeExcluir").value;
+    fetch("/usuarios/remover", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        idUsuario: id,
+      })
+    }).then(function (resposta) {
+      if(resposta.ok) {
+        alert("Usuário removido!")
+        buscarUsuarios(idEmpresaUsuario, idUsuario)
+      } else if (reposta.status == 404) {
+        window.alert("Deu 404!");
+      } else {
+        throw ("Houve um erro ao tentar remover usuário! Código da resposta: " + resposta.status);
+      }
+      // buscarUsuarios(idEmpresaUsuario, idUsuario);
+    }).catch(function (resposta) {
+      console.log(`#ERRO: ${reposta}`);
+    });
+  }
+
+  function fecharPopup(popup_remover) {
+    const popup = document.getElementById(popup_remover);
+
+    popup.style.display = 'none';
+  }
+
+  function sair() {
+    sessionStorage.NOME_USUARIO = ""
+    sessionStorage.EMAIL_USUARIO = ""
+    sessionStorage.ID_EMPRESA = ""
+    sessionStorage.ID_USUARIO = ""
+    window.location = "../login.html"
+
+  }
+  window.onload = function () {
+    buscarUsuarios(idEmpresaUsuario, idUsuario);
+  }
 
 </script>
