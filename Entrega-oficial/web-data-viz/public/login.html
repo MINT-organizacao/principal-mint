@@ -57,8 +57,7 @@
                 <div class="icone-texto">
                 <img src="./assets/img/email.png" class="icon material-symbols-outlined">
                 <span>Email<i class="fa-solid fa-user"></i></span>
-                </div>
-                <input placeholder="email@gamil.com" type="email" id="ipt_email">
+                <input placeholder="email@gmail.com" type="email" id="ipt_email">
             </div>
             <div class="campo">
                     <div class="icone-texto">
@@ -71,6 +70,7 @@
             <!-- <div class="esqueceu">
                 <a class="link" href="#">Esqueceu sua senha?</a>
             </div>     -->
+            <div id="div_mensagem"></div>
             <button onclick="entrar()" class="botao" type="submit">
                 Entrar
             </button>
@@ -90,8 +90,10 @@
         var senhaVar = ipt_senha.value;
 
         if (emailVar == "" || senhaVar == "") {
-            cardErro.style.display = "block"
-            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            // cardErro.style.display = "block"
+            // mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            div_mensagem.style.color = "#FFC83D";
+            div_mensagem.innerHTML = "⚠️ Preencha todos os campos para continuar!";
             finalizarAguardar();
             return false;
         }
@@ -127,6 +129,7 @@
             } else {
 
                 console.log("Houve um erro ao tentar realizar o login!");
+                alert("Credenciais inválidas.")
 
                 resposta.text().then(texto => {
                     console.error(texto);
