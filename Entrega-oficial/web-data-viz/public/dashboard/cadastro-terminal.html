@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar usuário</title>
+  <link rel="stylesheet" href="../css/cadastro-terminal.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+     <link
+      rel="shortcut icon"
+      href="../assets/img/favicon.ico"
+      type="image/x-icon"
+    />
+  <script src="js/sessao.js"></script>
+
+</head>
+
+<body>
+
+   <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+
+    <nav class="nav-menu">      
+        <ul>
+            <li><a href="../dashboard/dashboard.html">DASHBOARD</a></li>
+            <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
+             <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
+            <li><a href="index.html" onclick="sair()">SAIR</a></li>
+        </ul>
+    </nav>
+    
+</header>
+
+  <div id="sidebar">
+    <div>
+      <div class="logoSide">
+         <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+          <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href="../dashboard/dashboard.html"> 
+          <li>Dashboard</li>
+        </a>
+        <a href="../dashboard/cadastro.html">
+          <li >Cadastrar Usuário</li>
+        </a>
+         <a href="../dashboard/cadastro-terminal.html">
+          <li class="ativo">Cadastrar Terminal</li>
+        </a>
+      </ul>
+    </div>
+    <div id="sair">
+      <img src="../assets/img/sair.png" class="icon sair material-symbols-outlined">
+      <span class="link" onclick="sair()"> Sair</span>
+    </div>
+  </div>
+    <div id="formulario" class="container">
+      <h1>Cadastrar Terminal</h1>
+      <p class="subtitulo">Cadastre, atualize ou remova terminais</p>
+
+      <div id="campos">
+
+        <div class="bloco-input-unico">
+          <div class="icone-texto">
+            <img src="../assets/img/mac.png" class="icon material-symbols-outlined">
+            <p>Mac address*</p>
+          </div>
+          <input id="mac_address" class="input" type="text" placeholder="00:1A:2B:3C:4D:5E">
+          <div id="div_nome" class="errado"></div>
+        </div>
+
+        <div class="bloco-input-unico">
+          <div class="icone-texto">
+            <img src="../assets/img/empresa.png" class="icon material-symbols-outlined">
+            <p>Empresa *</p>
+          </div>
+          <select id="fk_empresa" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="VMI Medical">VMI Medical</option>
+            <option value="Empresa B">Empresa B</option>
+          </select>
+
+        </div>
+
+        <div class="bloco-input-unico">
+          <div class="icone-texto">
+            <img src="../assets/img/hospital.png" class="icon material-symbols-outlined">
+            <p>Hospital *</p>
+          </div>
+          <select id="fk_hospital" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="Hospital A">Hospital A</option>
+            <option value="Hospital B">Hospital B</option>
+            <option value="Hospital C">Hospital C</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <div id="botoes">
+        <button class="button cadastro" onclick="cadastrar()"><img src="../assets/img/add-terminal.png"
+            class="material-symbols-outlined">Cadatrar</button>
+        <button class="button atualizar" onclick="atualizar('popup-atualizar')"><img src="../assets/img/editar.png"
+            class="material-symbols-outlined">Atualizar</button>
+        <button class="button deletar" onclick="remover('popup-remover')"><img src="../assets/img/deletar.png"
+            class="material-symbols-outlined">Remover</button>  
+ </div>
+
+  <div id="mensagem_erro"></div>
+
+        <div id="div_erros_login"></div>
+
+        <div id="div_aguardar"></div>
+
+        <div id="cardErro"></div>
+
+  </div>
+
+ <div id="popup-atualizar" class="popup-oculto">
+  <div class="conteudo">
+     <h1>Atualizar Terminal</h1>
+      <p class="subtitulo">Selecione o terminal e a que deseja atualizar</p>
+      <div class="icone-texto">
+            <img src="../assets/img/terminal-ve.png" class="icon material-symbols-outlined">
+            <p>Terminal</p>
+          </div>
+      <select id="id" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="027">Terminal 027</option>
+            <option value="112">Terminal 112</option>
+          </select>
+         <div class="icone-texto">
+            <img src="../assets/img/empresa.png" class="icon material-symbols-outlined">
+            <p>Empresa</p>
+          </div>
+         <select id="fk_empresa" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="VMI Medical">VMI Medical</option>
+            <option value="Empresa B">Empresa B</option>
+          </select>
+
+        <div id="botoes-popup">
+        <button class="button-popup confirmar" onclick="confirmarAtualizacao()">Atualizar</button>
+        <button class = "button-popup fechar" onclick="fecharPopup('popup-atualizar')">Fechar</button>
+        </div>
+        </div>
+</div>
+
+<div id="popup-remover" class="popup-oculto">
+  <div class="conteudo">
+     <h1>Remover Usuário</h1>
+      <p class="subtitulo">Selecione o nome do usuário que deseja remover</p>
+
+        <div class="icone-texto">
+            <img src="../assets/img/terminal-vermelho.png" class="icon material-symbols-outlined">
+            <p>Terminal</p>
+          </div>
+      <select id="id" required>
+            <option  class="placeholder" value="" hidden></option>
+            <option value="027">Terminal 027</option>
+            <option value="112">Terminal 112</option>
+          </select>
+
+        <div id="botoes-popup">
+        <button class="button-popup confirmar" onclick="confirmarRemocao()">Remover</button>
+        <button class = "button-popup fechar" onclick="fecharPopup('popup-remover')">Fechar</button>
+        </div>
+        </div>
+</div>
+
+</body>
+
+</html>
+
+<script>
+
+    function cadastrar(mac_address, fk_empresa, fk_hospital) {
+
+        fetch("/equipamento/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                mac_address: mac_address,
+                fk_empresa: fk_empresa,
+                fk_hospital: fk_hospital
+            })
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                alert("Cadastro realizado")
+            } else {
+                resposta.text().then(texto => {
+                    console.error(texto);
+                });
+            }
+        }).catch(function (erro) {
+            console.log(erro);
+        })
+        return false;
+    }
+
+    function listar() {
+        fetch("/equipamento/listar", {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((equipamentos) => {
+                    listaEquipamentos = []
+                    equipamentos.forEach((equipamento) => {
+                        listaEquipamentos.push(equipamento);
+                    });
+                    console.log(listaEquipamentos)
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function deletar(id) {
+        fetch(`/equipamento/deletar/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                alert("Equipamento deletado")
+            } else if (resposta.status == 404) {
+                window.alert("Deu 404!");
+            } else {
+                throw ("Houve um erro ao tentar deletar o equipamento! Código da resposta: " + resposta.status);
+            }
+        }).catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+        });
+    }
+
+
+function cadastrar(){
+
+}
+
+  function atualizar(popup_atualizar) {
+    
+      const popup = document.getElementById(popup_atualizar);
+      
+      popup.style.display = 'flex';
+  }
+
+  function confirmarAtualizacao(){
+
+  }
+
+  function fecharPopup(popup_atualizar){
+    const popup = document.getElementById(popup_atualizar);
+      
+      popup.style.display = 'none';
+  }
+
+
+  function remover(popup_remover) {
+    
+      const popup = document.getElementById(popup_remover);
+      
+      popup.style.display = 'flex';
+  }
+
+  function confirmarRemocao(){
+
+  }
+
+  function fecharPopup(popup_remover){
+    const popup = document.getElementById(popup_remover);
+      
+      popup.style.display = 'none';
+  }
+
+function sair(){
+  window.location = "../login.html"
+  
+}
+
+</script>
