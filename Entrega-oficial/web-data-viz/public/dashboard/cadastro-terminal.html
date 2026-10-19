@@ -64,7 +64,7 @@
   </div>
     <div id="formulario" class="container">
       <h1>Cadastrar Terminal</h1>
-      <p class="subtitulo">Cadastre, atualize ou remova terminais</p>
+      <p class="subtitulo">Cadastre ou remova terminais</p>
 
       <div id="campos">
 
@@ -84,8 +84,6 @@
           </div>
           <select id="fk_empresa" required>
             <option  class="placeholder" value="" hidden></option>
-            <option value="VMI Medical">VMI Medical</option>
-            <option value="Empresa B">Empresa B</option>
           </select>
 
         </div>
@@ -97,9 +95,6 @@
           </div>
           <select id="fk_hospital" required>
             <option  class="placeholder" value="" hidden></option>
-            <option value="Hospital A">Hospital A</option>
-            <option value="Hospital B">Hospital B</option>
-            <option value="Hospital C">Hospital C</option>
           </select>
 
         </div>
@@ -109,8 +104,6 @@
       <div id="botoes">
         <button class="button cadastro" onclick="cadastrar()"><img src="../assets/img/add-terminal.png"
             class="material-symbols-outlined">Cadatrar</button>
-        <button class="button atualizar" onclick="atualizar('popup-atualizar')"><img src="../assets/img/editar.png"
-            class="material-symbols-outlined">Atualizar</button>
         <button class="button deletar" onclick="remover('popup-remover')"><img src="../assets/img/deletar.png"
             class="material-symbols-outlined">Remover</button>  
  </div>
@@ -124,36 +117,6 @@
         <div id="cardErro"></div>
 
   </div>
-
- <div id="popup-atualizar" class="popup-oculto">
-  <div class="conteudo">
-     <h1>Atualizar Terminal</h1>
-      <p class="subtitulo">Selecione o terminal e a que deseja atualizar</p>
-      <div class="icone-texto">
-            <img src="../assets/img/terminal-ve.png" class="icon material-symbols-outlined">
-            <p>Terminal</p>
-          </div>
-      <select id="id" required>
-            <option  class="placeholder" value="" hidden></option>
-            <option value="027">Terminal 027</option>
-            <option value="112">Terminal 112</option>
-          </select>
-         <div class="icone-texto">
-            <img src="../assets/img/empresa.png" class="icon material-symbols-outlined">
-            <p>Empresa</p>
-          </div>
-         <select id="fk_empresa" required>
-            <option  class="placeholder" value="" hidden></option>
-            <option value="VMI Medical">VMI Medical</option>
-            <option value="Empresa B">Empresa B</option>
-          </select>
-
-        <div id="botoes-popup">
-        <button class="button-popup confirmar" onclick="confirmarAtualizacao()">Atualizar</button>
-        <button class = "button-popup fechar" onclick="fecharPopup('popup-atualizar')">Fechar</button>
-        </div>
-        </div>
-</div>
 
 <div id="popup-remover" class="popup-oculto">
   <div class="conteudo">
@@ -171,7 +134,7 @@
           </select>
 
         <div id="botoes-popup">
-        <button class="button-popup confirmar" onclick="confirmarRemocao()">Remover</button>
+        <button class="button-popup confirmar" onclick="deletar()">Remover</button>
         <button class = "button-popup fechar" onclick="fecharPopup('popup-remover')">Fechar</button>
         </div>
         </div>
@@ -246,44 +209,11 @@
         });
     }
 
-
-function cadastrar(){
-
-}
-
-  function atualizar(popup_atualizar) {
-    
-      const popup = document.getElementById(popup_atualizar);
-      
-      popup.style.display = 'flex';
-  }
-
-  function confirmarAtualizacao(){
-
-  }
-
-  function fecharPopup(popup_atualizar){
-    const popup = document.getElementById(popup_atualizar);
-      
-      popup.style.display = 'none';
-  }
-
-
   function remover(popup_remover) {
     
       const popup = document.getElementById(popup_remover);
       
       popup.style.display = 'flex';
-  }
-
-  function confirmarRemocao(){
-
-  }
-
-  function fecharPopup(popup_remover){
-    const popup = document.getElementById(popup_remover);
-      
-      popup.style.display = 'none';
   }
 
 function sair(){
