@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar usuário</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon" />
+  <script src="js/sessao.js"></script>
+
+</head>
+
+<body>
+
+  <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="dashboard.html">DASHBOARD</a></li>
+        <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
+        <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
+        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <div id="sidebar">
+    <div>
+      <div class="logoSide">
+        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+        <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href="">
+          <li class="ativo">Dashboard</li>
+        </a>
+        <a href="../dashboard/cadastro.html">
+          <li>Cadastrar Usuário</li>
+        </a>
+        <a href="../dashboard/cadastro-terminal.html">
+          <li>Cadastrar Terminal</li>
+        </a>
+      </ul>
+    </div>
+    <div id="sair">
+      <img src="../assets/img/sair.png" class="icon sair material-symbols-outlined">
+      <span class="link" onclick="sair()"> Sair</span>
+    </div>
+  </div>
+
+    <div id="campo" class="container">
+      <!-- <div class="alerta">
+        <img src="../assets/img/alerta.png" alt="">
+        <p>1 TERMINAL INATIVO</p>
+        <img src="../assets/img/alerta.png" alt="">
+      </div> -->
+      <div class="kpis">
+        
+        <div class="kpi">
+          <img class="icon-kpi-componente" src="../assets/img/monitoramento.png" alt="">
+          <div class="texto">
+            <h4>Componente</h4>
+            <h6>RAM</h6>
+            <p>com mais problema</p>
+          </div>
+        </div>
+        <div class="kpi">
+          <img class="icon-kpi-prejuizo" src="../assets/img/money.png" alt="">
+          <div class="texto">
+            <h4>Gasto atual</h4>
+            <h6>3.000,00</h6>
+            <p>em manutenção</p>
+          </div>
+        </div>
+        <div class="kpi-terminal">
+          <img class="icon-kpi-terminal" src="../assets/img/terminal.png" alt="">
+          <div class="texto">
+            <h4>Terminais</h4>
+            <h6>5 de 6</h6>
+            <p>online</p>
+          </div>
+        </div>
+      </div>
+      <div class="blocos">
+        <div class="bloco-filtrar">
+          <div class="info-e-filtro">
+            <div class="titulo-subtitulo">
+              <h5>Terminal por Hospital</h5>
+              <p>Filtre o hospital e terminal que deseja ver</p>
+            </div>
+            <div class="filtros">
+
+              <select name="" id="filtrar_hospital">
+                <option value="" hidden selected>Hospital</option>
+                <option value="todos">Todos</option>
+                <option value="A">Hospital A</option>
+                <option value="B">Hospital B</option>
+                <option value="C">Hospital C</option>
+              </select>
+
+              <select name="" id="filtrar_terminal" disabled>
+                <option value="" hidden selected>Terminal</option>
+                <option value="todos">Todos</option>
+                <option value="006" data-hospital="A">006</option>
+                <option value="027" data-hospital="B">027</option>
+                <option value="031" data-hospital="C">031</option>
+                <option value="038" data-hospital="C">038</option>
+                <option value="112" data-hospital="A">112</option>
+                <option value="134" data-hospital="B">134</option>
+              </select>
+            </div>
+          </div>
+          <div class="hospitais">
+            <div class="hospital" data-hospital="A">
+              <div class="info-hospital">
+                <h5>Hospital A</h5>
+                <p>Termial 112 - REDE</p>
+                <p>Termial 006 - RAM</p>
+              </div>
+              <div class="status atencao"></div>
+            </div>
+            <div class="hospital" data-hospital="B">
+              <div class="info-hospital">
+                <h5>Hospital B</h5>
+                <p>Terminal 027 - DISCO</p>
+              </div>
+              <div class="status atencao"></div>
+            </div>
+            <div class="hospital" data-hospital="C">
+              <div class="info-hospital">
+                <h5>Hospital C</h5>
+                <p>2 de 2 terminais ativos</p>
+              </div>
+              <div class="status funcionando"></div>
+            </div>
+          </div>
+          <div class="grafico-container" id="graficoContainer">
+            <canvas id="graficoTerminal" ></canvas>
+          </div>
+        </div>
+
+        <div class="bloco-tabela">
+          <h5>Terminais com falhas</h5>
+          <div class="container-tabela">
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th>Terminal</th>
+                  <th>Hospital</th>
+                  <th>Componente</th>
+                  <!-- <th>SLA restante</th> -->
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>112</td>
+                  <td>Hospital A</td>
+                  <td>REDE</td>
+                  <!-- <td>00:40:00</td> -->
+                </tr>
+                <tr>
+                  <td>006</td>
+                  <td>Hospital A</td>
+                  <td>RAM </td>
+                  <!-- <td>00:50:00</td> -->
+                </tr>
+                <tr>
+                  <td>027</td>
+                  <td>Hospital B</td>
+                  <td>DISCO </td>
+                  <!-- <td>01:00:00</td> -->
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="blocos">
+        <div class="bloco-frequencia-falhas">
+          <h5>Frequência de falhas no mês</h5>
+          <canvas id="graficoMes" width="640" height="220"></canvas>
+        </div>
+        <div class="bloco-relatorio">
+          <h5>Relatório Atual</h5>
+          <div class="container-tabela">
+            <table class="tabela-estilizada-vertical">
+              <tbody>
+                <tr>
+                  <th>Total de falhas</th>
+                  <td>15</td>
+                </tr>
+                <tr>
+                  <th>Semana com mais falhas</th>
+                  <td>Semana  1</td>
+                </tr>
+                <tr>
+                  <th>Hospital mais afetado</th>
+                  <td>Hospital A</td>
+                </tr>
+                <tr>
+                  <th>Falhas de Ram</th>
+                  <td>6</td>
+                </tr>
+                <tr>
+                  <th>Falhas de Disco</th>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <th>Falhas de Rede</th>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <th>Falhas de CPU</th>
+                  <td>3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+</body>
+
+</html>
+
+<script>
+  const ctx = document.getElementById('graficoMes');
+
+  const graficoMes = new Chart(ctx, {
+    type: 'line', 
+    data: {
+      labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'], 
+      datasets: [{
+        label: 'Quantidade de Falhas',
+        backgroundColor: '#970000',
+        data: [6, 4, 2, 3],
+        borderColor: '#970000',
+        tension: 0.1,
+        fill: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+
+<script>
+
+  // Pegando os elementos do html pelo ID
+  const selectHospital = document.getElementById('filtrar_hospital');
+  const selectTerminal = document.getElementById('filtrar_terminal');
+  const listaHospitais = document.querySelectorAll('.hospital');
+  const listaTerminais = selectTerminal.querySelectorAll('option[data-hospital]');
+  const containerGrafico = document.getElementById('graficoContainer');
+
+  let grafico; 
+
+  // Esconde o gráfico ao carregar a página
+  containerGrafico.style.display = 'none';
+
+
+  // Quando eu mudo e escolho a opção de um HOSPITAL
+  selectHospital.addEventListener('change', function () {
+    const hospitalSelecionado = this.value;
+
+    // o código reseta o gráfico e o campo de terminais
+    containerGrafico.style.display = 'none';
+    selectTerminal.value = "";
+
+    // se escolher "Todos"
+    if (hospitalSelecionado === 'todos') {
+
+      // Mostra todos os hospitais
+      listaHospitais.forEach(h => h.style.display = 'flex');
+
+      // Desabilita a opção de terminais
+      selectTerminal.disabled = true;
+    }
+    // se escolher um hospital específico (A, B ou C)
+    else {
+      // ativa o select de terminais
+      selectTerminal.disabled = false;
+
+      // mostra só o hospital escolhido
+      listaHospitais.forEach(h => {
+        h.style.display = (h.getAttribute('data-hospital') === hospitalSelecionado) ? 'flex' : 'none';
+      });
+
+      // filtra os terminais mostrados no segundo select usando o data-hospital
+      listaTerminais.forEach(opt => {
+        if (opt.getAttribute('data-hospital') === hospitalSelecionado) {
+          opt.style.display = 'block';
+        } else {
+          opt.style.display = 'none';
+        }
+      });
+    }
+  });
+
+ 
+  // Quando eu mudo e escolho a opção de um TERMINAL
+  // ----------------------------------------------------
+  selectTerminal.addEventListener('change', function () {
+    const terminalSelecionado = this.value;
+
+    // se selecionar "todos" ou valor vazio, esconde o gráfico
+    if (!terminalSelecionado || terminalSelecionado === 'todos') {
+      containerGrafico.style.display = 'none';
+      return;
+    }
+
+    // Mostra a área do gráfico
+    containerGrafico.style.display = 'block';
+
+    // Gera dados simulados para o gŕafico
+    const dadosSimulados = [
+      Math.floor(Math.random() * 100), 
+      Math.floor(Math.random() * 100), 
+      Math.floor(Math.random() * 100), 
+      Math.floor(Math.random() * 100)  
+    ];
+
+    // Se já existir um gráfico desenhado, apaga o antigo antes de criar o novo
+    if (grafico) {
+      grafico.destroy();
+    }
+
+    // Criando o gráfico de barras
+    const ctx = document.getElementById('graficoTerminal');
+    grafico = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['CPU (%)', 'RAM (%)', 'Disco (%)', 'Rede (%)'],
+        datasets: [{
+          label: 'Uso de Recursos',
+          data: dadosSimulados,
+          backgroundColor: ['#9f1414', '#9f1414', '#9f1414', '#9f1414']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+  });
+</script>
