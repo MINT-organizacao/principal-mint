@@ -50,7 +50,8 @@ function cadastrar(req, res) {
     var nome = req.body.nomeServer;
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
-    var fkEmpresa = req.body.fkEmpresaServer
+    var fkEmpresa = req.body.fkEmpresaServer;
+    var cargo = req.body.cargoServer;
     
 
     // Faça as validações dos valores
@@ -60,15 +61,17 @@ function cadastrar(req, res) {
         res.status(400).send("Seu email está undefined!");
     } else if (senha == undefined) {
         res.status(400).send("Sua senha está undefined!");
-    }else if(fkEmpresa == undefined){
-        res.status(400).send("Seu código de ativação está undefined!");
+    } else if(fkEmpresa == undefined){
+        res.status(400).send("Sua fkEmpresa está undefined!");
+    } else if(cargo == undefined) {
+        res.status(400).send("Seu cargo está undefined!")
     } else {
 
         // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
         empresaModel.buscarEmpresaPorCodigo(fkEmpresa)
             .then(response => {
                 if(response.length == 1){
-                    usuarioModel.cadastrar(nome, email, senha, response[0].id)
+                    usuarioModel.cadastrar(nome, email, senha, response[0].id, cargo)
                     .then(function (resultado) {
                         res.json(resultado);
                     })
@@ -89,8 +92,65 @@ function cadastrar(req, res) {
             })
     }
 }
+function buscarUsuarios (req, res) {
+    var fkEmpresa = req.params.fkEmpresa;
+    var idUsuario = req.params.idGestor;
+
+    usuarioModel.buscarUsuarios(fkEmpresa, idUsuario).then(function (resultado) {
+        res.json(resultado);
+    }).catch(function (erro) {
+        console.log(erro);
+        console.log("\nHouve um erro ao buscar usuario", erro.sqlMessage);
+        res.status(500).json(erro.sqlMessage);
+    });
+
+}
+function atualizar (req, res) {
+    var id = req.body.idServer;
+    var cargoNovo = req.body.cargoServer;
+    console.log(id, cargoNovo)
+    usuarioModel.atualizar(id, cargoNovo)
+    .then(
+        function (resultado) {
+            res.json(resultado);
+        }
+    ).catch(
+        function (erro) {
+            console.log(erro);
+            console.log(
+                "\nHouve um erro ao atualizar usuario",
+                erro.sqlMessage
+            );
+            res.status(500).json(erro.sqlMessage);
+        }
+    );
+}
+
+function remover(req, res) {
+    var id = req.body.idUsuario;
+
+    usuarioModel.remover(id)
+    .then(
+        function (resultado) {
+            res.json(resultado);
+        }
+    ).catch(
+        function (erro) {
+            console.log(erro);
+            console.log(
+                "\nHouve um erro ao remover usuario",
+                erro.sqlMessage
+            );
+            res.status(500).json(erro.sqlMessage);
+        }
+    );
+}
+
 
 module.exports = {
     autenticar,
-    cadastrar
+    cadastrar,
+    buscarUsuarios,
+    atualizar,
+    remover
 }
