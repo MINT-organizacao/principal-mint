@@ -1,46 +1,20 @@
 var database = require("../database/config")
 
-function cadastrar(fk_empresa, mac_address, nome_equipamento){
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function cadastrar():", fk_empresa, mac_address, nome_equipamento);
+function cadastrar(fk_empresa, mac_address, fk_hospital){
+    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function cadastrar():", fk_empresa, mac_address, fk_hospital);
 
     var instrucaoSql = `
-    INSERT INTO equipamento (fk_empresa, mac_address, nome_equipamento) 
-    VALUES (${fk_empresa}, '${mac_address}', '${nome_equipamento}')`
+    INSERT INTO equipamento (fk_empresa, mac_address, fk_hospital) 
+    VALUES (${fk_empresa}, '${mac_address}', '${fk_hospital}')`
      console.log("Executando a instrução SQL: \n" + instrucaoSql);
 
     return database.executar(instrucaoSql);
     
 }
 
-function buscarCompPorNome(nome){
-    var instrucaoSql = `SELECT id FROM mintBD.componente_monitorado WHERE nome_comp = '${nome}';`;
-
-    return database.executar(instrucaoSql);
-}
-
-function atualizar(fk_empresa, mac_address, nome_equipamento){
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function atualizar():", fk_empresa, mac_address, nome_equipamento);
-
-    var instrucaoSql = `
-    UPDATE equipamento
-        SET nome_equipamento = '${nome_equipamento}'
-        WHERE fk_empresa = ${fk_empresa}
-        AND mac_address = '${mac_address}'`
-     console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql);
-
-}
-
-function atualizarEquipComp(fk_equipamento, fk_componente, limite){
-    var instrucaoSql = `
-        UPDATE equip_comp
-            SET 
-    `;
-}
-
-function listar(fkEmpresa) {
+function listar() {
     console.log("function listar():");
-    var instrucaoSql = `SELECT id,fk_empresa,mac_address,nome FROM equipamento WHERE fk_empresa = ${fkEmpresa};
+    var instrucaoSql = `SELECT * FROM equipamento;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -48,89 +22,21 @@ function listar(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
-function buscarCompPorEquip(id){
-    var instrucaoSql = `SELECT c.id, c.nome_comp, e.limite_maximo, e.situacao FROM equip_comp e JOIN componente_monitorado c ON c.id = e.fk_componente WHERE e.fk_equipamento = ${id};
-`;
 
-    return database.executar(instrucaoSql);
-}
-
-
-
-function deletar(fk_empresa, mac_address){
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function deletar():", fk_empresa, mac_address, );
+function deletar(id){
+    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function deletar():", id);
 
     var instrucaoSql = `
         DELETE FROM equipamento
-        WHERE mac_address = '${mac_address}'
-        AND fk_empresa = ${fk_empresa};
+        WHERE id = '${id}';
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 
 }
 
-function getKpis(fk_empresa){
-    var instrucaoSql =`
-    SELECT
-	    (SELECT COUNT(*) FROM equipamento WHERE fk_empresa = 2) as total,
-	    (SELECT COUNT(DISTINCT ec.fk_equipamento) FROM equipamento e 
-		    JOIN equip_comp ec
-			    ON e.id = ec.fk_equipamento
-		    WHERE situacao = 'ativo' AND e.fk_empresa = 2) as ativos,
-	    (SELECT COUNT(*) FROM equipamento e WHERE e.fk_empresa = 2
-        AND NOT EXISTS(
-		    SELECT 1 FROM equip_comp ec 
-            WHERE ec.fk_equipamento = e.id
-            AND ec.situacao = 'ativo'
-        )) as inativos;
-    `
-
-    return database.executar(instrucaoSql);
-}
-
-function updateEquipComp(fk_equipamento, fk_componente, limite, situacao){
-    var instrucaoSql = `
-        UPDATE equip_comp 
-        SET limite_maximo = ${limite}, situacao = '${situacao}'
-        WHERE fk_equipamento = ${fk_equipamento}
-        AND fk_componente = ${fk_componente}
-    `;
-
-    return database.executar(instrucaoSql);
-}
-
-function createManyEquipComp(fk_equipamento, comps){
-    let inserts = ""
-    
-    for(let i = 0; i < comps.length; i++){
-        if(i+1 == comps.length){
-            inserts += `(${comps[i].id}, ${fk_equipamento}, ${comps[i].limite});`
-            continue;
-        }
-
-        inserts += `(${comps[i].id}, ${fk_equipamento}, 80),`
-    }
-
-    let instrucaoSql = `INSERT INTO equip_comp (fk_componente, fk_equipamento, limite_maximo) VALUES ${inserts}`;
-
-    console.log(instrucaoSql);
-
-    return database.executar(instrucaoSql);
-}
-
-// ler tudo 
-// select que pega todos 
-//
-
 module.exports = {
     cadastrar,
-    atualizar,
     listar,
-    deletar,
-    buscarCompPorNome,
-    buscarCompPorEquip,
-    getKpis,
-    createManyEquipComp,
-    updateEquipComp
+    deletar
 }
