@@ -37,7 +37,8 @@ CREATE TABLE IF NOT EXISTS hospital (
     nome VARCHAR(45),
     fk_endereco INT NOT NULL,
     CONSTRAINT fk_hospital_endereco FOREIGN KEY (fk_endereco)
-        REFERENCES endereco(id)
+        REFERENCES endereco(id),
+    data_cadastro DATE DEFAULT(CURRENT_DATE)
 );
 
 
