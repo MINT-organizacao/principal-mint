@@ -568,7 +568,7 @@ input {
 
 /* ================= TABLET  ================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1600px) {
     .header {
         min-height: 65px;
         padding: 15px 30px 15px 30px;
