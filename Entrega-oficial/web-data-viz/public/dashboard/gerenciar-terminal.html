@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Terminais</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/gerenciar-terminal.css">
+  <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="../dashboard/dashboard.html">DASHBOARD</a></li>
+        <li><a href="../dashboard/gerenciar-terminal.html">GERENCIAR TERMINAIS</a></li>
+        <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
+        <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
+        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <div id="sidebar">
+    <div>
+      <div class="logoSide">
+        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+        <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href="../dashboard/dashboard.html">
+          <li>Dashboard</li>
+        </a>
+        <a href="../dashboard/gerenciar-terminal.html">
+          <li class="ativo">Gerenciar Terminais</li>
+        </a>
+        <a href="../dashboard/cadastro.html">
+          <li>Cadastrar Usuário</li>
+        </a>
+        <a href="../dashboard/cadastro-terminal.html">
+          <li>Cadastrar Terminal</li>
+        </a>
+      </ul>
+    </div>
+    <div class="perfil">
+      <img src="../assets/img/luiza.png" class="icon">
+      <div class="nome-cargo">
+        <h6>Luiza Macedo</h6>
+        <p>Téc. Manutenção</p>
+      </div>
+      <img src="../assets/img/sair.png" class="icon" onclick="sair()">
+    </div>
+    
+  </div>
+
+  <div id="campo" class="container dash">
+
+    <div class="dash-topo">
+      <div>
+        <div class="dash-tag">VISÃO TÉCNICA MICRO</div>
+        <h2>Olá, Luiza Macedo!</h2>
+      </div>
+      <div class="dash-acoes">
+        <div class="dash-btn"><div class="ponto vermelho"></div>Hospital São Donato</div>
+        <div class="dash-btn"><div class="ponto vermelho"></div>Terminal 006</div>
+      </div>
+    </div>
+
+    <div class="dash-kpis quatro">
+
+      <div class="dash-kpi">
+        <div class="dash-kpi-topo">
+          <h4>Status operacional</h4>
+          <div class="dash-kpi-icone vermelho"><img src="../assets/img/terminal.png" alt=""></div>
+        </div>
+        <div class="dash-kpi-valor">INOPERANTE <span class="vermelho">Crítico</span></div>
+        <div class="dash-kpi-desc">Sem arquivos chegando no bucket S3 há 10min e RAM com limite esvaído</div>
+        <div class="dash-kpi-barra vermelho"></div>
+      </div>
+
+      <div class="dash-kpi">
+        <div class="dash-kpi-topo">
+          <h4>Memória RAM</h4>
+          <div class="dash-kpi-icone vermelho"><img src="../assets/img/monitoramento.png" alt=""></div>
+        </div>
+        <div class="dash-kpi-valor">94% <span>15 / 16 gb</span></div>
+        <div class="dash-kpi-desc">Gargalo Crítico: Pico de consumo antes da queda de conectividade</div>
+        <div class="dash-kpi-barra vermelho"></div>
+      </div>
+
+      <div class="dash-kpi">
+        <div class="dash-kpi-topo">
+          <h4>Conectividade e Rede</h4>
+          <div class="dash-kpi-icone vermelho"><img src="../assets/img/conectividade.png" alt=""></div>
+        </div>
+        <div class="dash-kpi-valor">Off-line <span class="vermelho">sem internet</span></div>
+        <div class="dash-kpi-desc">Falha no envio de dados para o S3</div>
+        <div class="dash-kpi-barra vermelho"></div>
+      </div>
+
+      <div class="dash-kpi">
+        <div class="dash-kpi-topo">
+          <h4>Disco e CPU</h4>
+          <div class="dash-kpi-icone verde"><img src="../assets/img/componente_branco.png" alt=""></div>
+        </div>
+        <div class="dash-kpi-valor">75% DISCO <span class="verde">CPU 48%</span></div>
+        <div class="dash-kpi-desc">384GB de 512GB ocupados</div>
+        <div class="dash-kpi-barra verde"></div>
+      </div>
+
+    </div>
+
+    <div class="dash-linha">
+
+      <div class="dash-card">
+        <div class="dash-card-topo">
+          <div>
+            <h3>Consumo de Recursos</h3>
+            <p class="sub">Terminal 006 | Últimas 24h</p>
+          </div>
+          <div class="chips">
+            <button class="chip" data-i="0"><div class="ponto vermelho"></div>RAM</button>
+            <button class="chip" data-i="1"><div class="ponto azul"></div>CPU</button>
+            <button class="chip" data-i="2"><div class="ponto laranja"></div>DISCO</button>
+            <button class="chip" data-i="3"><div class="ponto roxo"></div>ERROS E/S</button>
+          </div>
+        </div>
+        <div class="dash-grafico">
+          <canvas id="graficoRecursos"></canvas>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h3>Diagnóstico para Campo</h3>
+        <p class="sub">Diagnóstico e plano de ação recomendado</p>
+
+        <div class="dash-lista">
+
+          <div class="diag-item">
+            <div class="diag-topo">
+              <h4>Memória RAM</h4>
+              <span class="diag-acao vermelho">TROCA URGENTE</span>
+            </div>
+            <p>Componente travado por estouro de capacidade. Substituição necessária: upgrade da RAM para 32gb</p>
+            <div class="diag-barra">
+              <div class="trilho"><div class="preenchimento vermelho" style="width: 94%"></div></div>
+              <span>94%</span>
+            </div>
+          </div>
+
+          <div class="diag-item">
+            <div class="diag-topo">
+              <h4>Conectividade</h4>
+              <span class="diag-acao vermelho">VERIFICAR STATUS</span>
+            </div>
+            <p>Terminal parou de responder ao Bucket S3 após travamento do SO devido a RAM</p>
+            <div class="diag-barra">
+              <div class="trilho"><div class="preenchimento vermelho" style="width: 0%"></div></div>
+              <span>0%</span>
+            </div>
+          </div>
+
+          <div class="diag-item">
+            <div class="diag-topo">
+              <h4>Armazenamento</h4>
+              <span class="diag-acao verde">LIMPEZA CACHE</span>
+            </div>
+            <p>128gb de espaço livre, recomenda-se limpeza de cache no disco</p>
+            <div class="diag-barra">
+              <div class="trilho"><div class="preenchimento verde" style="width: 75%"></div></div>
+              <span>75%</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dash-card">
+      <h3>Últimos alertas de anomalias</h3>
+      <p class="sub">Exceções registradas no Terminal 006</p>
+
+      <div class="logs">
+        <div class="log-item">
+          <span class="log-hora">2026-10-27 16:50:00</span>
+          <div class="log-info">
+            <strong>[WARN] RAM: 94.00%</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    Chart.defaults.color = '#7C7C8A';
+    Chart.defaults.font.size = 10;
+
+    const horas = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', 'Agora'];
+
+    // Função auxiliar para não repetir configuração das linhas
+    function linha(label, dados, cor, preencher, tracejado) {
+      return {
+        label: label,
+        data: dados,
+        borderColor: cor,
+        backgroundColor: 'rgba(151, 0, 0, 0.45)',
+        borderWidth: 2,
+        borderDash: tracejado ? [5, 5] : [],
+        tension: 0,
+        fill: preencher,
+        pointRadius: 3,
+        pointBackgroundColor: cor,
+        pointBorderColor: cor
+      };
+    }
+
+    const graficoRecursos = new Chart(document.getElementById('graficoRecursos'), {
+      type: 'line',
+      data: {
+        labels: horas,
+        datasets: [
+          linha('RAM',       [55, 60, 70, 88, 91, 92, 94], '#d10404', false,  false),
+          linha('CPU',       [22, 34, 38, 52, 45, 50, 48], '#4f5bff', false, false),
+          linha('DISCO',     [90, 90, 91, 91, 91, 91, 91], '#F59E0B', false, false),
+          linha('ERROS E/S', [0, 0, 0, 0, 0, 0, 0],        '#c026d3', false, true)
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.06)' } },
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { stepSize: 20, callback: v => v + '%' },
+            grid: { color: 'rgba(255,255,255,0.06)' }
+          }
+        }
+      }
+    });
+
+  </script>
+
+</body>
+
+</html>
