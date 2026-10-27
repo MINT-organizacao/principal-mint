@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.dash-btn .ponto {
+    margin-right: 10px;
+}
+
+/* ---------- KPIs (4 colunas) ---------- */
+.dash-kpis.quatro {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.dash-kpis.quatro .dash-kpi-topo h4 {
+    font-size: 12px;
+}
+
+.dash-kpis.quatro .dash-kpi-valor {
+    font-size: 32px;
+}
+
+.dash-kpis.quatro .dash-kpi-valor span.laranja {
+    color: #F59E0B;
+}
+
+.dash-kpi-icone.verde {
+    background-color: #10d9a0;
+}
+
+.dash-kpi-valor span.verde {
+    color: #10d9a0;
+}
+
+.dash-card {
+    padding: 22px;
+    gap: 6px;
+    min-width: 0;
+    height: auto;
+}
+
+/* ---------- GRÁFICO ---------- */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #2a2a30;
+    background-color: #1d1d22;
+    color: #e8e7e7;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chip.off {
+    opacity: 0.35;
+}
+
+.chip .ponto {
+    width: 8px;
+    height: 8px;
+}
+
+.ponto.laranja { background-color: #F59E0B; }
+
+/* ---------- DIAGNÓSTICO ---------- */
+.diag-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #26262b;
+    background: rgb(27, 27, 27) 100%;
+}
+
+.diag-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diag-topo h4 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.diag-acao {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.diag-acao.vermelho { color: #ff1a1a; }
+.diag-acao.verde    { color: #10d9a0; }
+
+.diag-item p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.diag-barra {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trilho {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background-color: #2a2a30;
+    overflow: hidden;
+}
+
+.trilho .preenchimento {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.preenchimento.vermelho { background-color: #ff1a1a; }
+.preenchimento.verde    { background-color: #10d9a0; }
+
+.diag-barra span {
+    font-size: 11px;
+    color: #7C7C8A;
+    min-width: 28px;
+    text-align: right;
+}
+
+/* ---------- LOGS DE ERRO ---------- */
+.logs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.log-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 3px solid #ff1a1a;
+    background: rgb(27, 27, 27) 100%;
+    color: #ff4d4d;
+}
+
+.log-hora {
+    font-size: 12px;
+    color: #7C7C8A;
+    font-weight: 500;
+}
+
+.log-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.log-info strong {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.log-tag {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    background-color: #3f0101;
+    color: #ff4d4d;
+    border: 1px solid #d10404;
+}
+
+@media (max-width: 1100px) {
+    .dash-kpis.quatro {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    .dash-kpis.quatro {
+        grid-template-columns: 1fr;
+    }
+
+    .log-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
