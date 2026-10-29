@@ -59,9 +59,23 @@
     </div>
   </div>
   <div>
-    <div id="formulario" class="container">
+    <div id="listaUsuarios" class="container">
+      <h1>Usuários</h1>
+      <p class="subtitulo">Cadastre, atualize ou remova usuários da sua empresa</p>
+
+      <div id="botoes">
+        <button class="button cadastro" onclick="abrirCadastro('popup-cadastrar')"><img
+            src="../assets/img/person-add.png" class="material-symbols-outlined">Cadastrar</button>
+      </div>
+
+      <div id="div_usuarios">
+      </div>
+    </div>
+
+    <div id="popup-cadastrar" class="popup-oculto">
+      <div class="conteudo">
       <h1>Cadastrar Usuário</h1>
-      <p class="subtitulo">Cadastre, atualize ou remova usuários</p>
+      <p class="subtitulo">Preencha os dados do novo usuário</p>
       <div id="div_mensagemErro">
       </div>
       <div id="campos">
@@ -135,13 +149,9 @@
         </ul>
       </div>
 
-      <div id="botoes">
-        <button class="button cadastro" onclick="cadastrar()"><img src="../assets/img/person-add.png"
-            class="material-symbols-outlined">Cadatrar</button>
-        <button class="button atualizar" onclick="atualizar('popup-atualizar')"><img src="../assets/img/editar.png"
-            class="material-symbols-outlined">Atualizar</button>
-        <button class="button deletar" onclick="remover('popup-remover')"><img src="../assets/img/deletar.png"
-            class="material-symbols-outlined">Remover</button>
+      <div id="botoes-popup">
+        <button class="button-popup confirmar" onclick="cadastrar()">Cadastrar</button>
+        <button class="button-popup fechar" onclick="fecharPopup('popup-cadastrar')">Fechar</button>
       </div>
 
       <div id="mensagem_erro"></div>
@@ -152,6 +162,7 @@
 
       <div id="cardErro"></div>
 
+      </div>
     </div>
 
     <div id="popup-atualizar" class="popup-oculto">
@@ -302,8 +313,9 @@
     .then(function (resposta) {
       console.log("resposta: ", resposta);
       if(resposta.ok) {
-        div_mensagemErro.style.color = "green"
-        div_mensagemErro.innerHTML = "<h3>Cadastro realizado com sucesso</h3>"
+        div_mensagemErro.innerHTML = ""
+        alert("Usuário cadastrado!")
+        fecharPopup('popup-cadastrar')
         buscarUsuarios(idEmpresaUsuario, idUsuario)
       } else {
           throw "Houve um erro ao tentar realizar o cadastro!";
@@ -328,6 +340,26 @@
     });
     selectExcluir.innerHTML = opcoesHTML;
     selectAtualizar.innerHTML = opcoesHTML;
+
+    var divUsuarios = document.getElementById("div_usuarios");
+
+    var usuariosHTML = ""
+    usuarios.forEach(usuario => {
+      usuariosHTML += `
+        <div class="usuario">
+          <img src="../assets/img/icon-perfil.png" class="foto">
+          <div class="dados">
+            <p class="nome">${usuario.nome}</p>
+            <p>${usuario.email}</p>
+            <p>${usuario.cargo}</p>
+          </div>
+          <div class="acoes">
+            <button class="button atualizar" onclick="atualizar('popup-atualizar', ${usuario.id})"><img src="../assets/img/editar.png" class="material-symbols-outlined">Atualizar</button>
+            <button class="button deletar" onclick="remover('popup-remover', ${usuario.id})"><img src="../assets/img/deletar.png" class="material-symbols-outlined">Remover</button>
+          </div>
+        </div>`
+    });
+    divUsuarios.innerHTML = usuariosHTML;
   }
 
   function buscarUsuarios(fkEmpresa, idUsuario) {
@@ -346,10 +378,18 @@
 
 
 
-  function atualizar(popup_atualizar) {
+  function abrirCadastro(popup_cadastrar) {
+
+    const popup = document.getElementById(popup_cadastrar);
+
+    popup.style.display = 'flex';
+  }
+
+  function atualizar(popup_atualizar, idEscolhido) {
 
     const popup = document.getElementById(popup_atualizar);
 
+    document.getElementById("ipt_nomeAtualizar").value = idEscolhido;
     popup.style.display = 'flex';
     
   }
@@ -388,10 +428,11 @@
   }
 
 
-  function remover(popup_remover) {
+  function remover(popup_remover, idEscolhido) {
 
     const popup = document.getElementById(popup_remover);
 
+    document.getElementById("ipt_nomeExcluir").value = idEscolhido;
     popup.style.display = 'flex';
   }
 

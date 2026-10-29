@@ -131,18 +131,76 @@ body {
     font-weight: 600;
 }
 
-/* CADASTRO */
-#formulario {
+/* LISTA DE USUÁRIOS */
+#listaUsuarios {
     background: rgb(12, 12, 12) 100%;
     border-radius: 20px;
-margin-left: 250px;
+    margin-left: 250px;
     padding: 40px 60px;
-    /* width: 100%; */
-    max-width: 650px;
-    /* padding: 35px; */
-  box-shadow: -2px 4px 21px 4px #000000;
-    height: 830px;
-   margin-top: 60px;
+    width: 900px;
+    box-shadow: -2px 4px 21px 4px #000000;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+.usuario {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    background: rgba(24, 24, 24, 0.493);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.foto {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dados {
+    flex: 1;
+}
+
+.usuario p {
+    font-size: 14px;
+    color: white;
+}
+
+.usuario .nome {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.acoes {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.usuario .button {
+    width: 130px;
+    padding: 8px;
+    font-size: 14px;
+    gap: 8px;
+}
+
+.usuario .button img {
+    width: 20px;
+    height: 20px;
+}
+
+/* POPUP DE CADASTRO */
+#popup-cadastrar .conteudo {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#popup-cadastrar .conteudo select {
+    margin-bottom: 0;
 }
 
 h1 {
@@ -526,18 +584,10 @@ a {
         display: none;
     }
 
-    #formulario {
-    background: rgb(12, 12, 12) 100%;
+#listaUsuarios {
+    margin-left: 0;
     border-radius: 12px;
-
-    padding: 40px 60px;
-    /* width: 100%; */
-    max-width: 650px;
-    /* padding: 35px; */
-    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
-    height: 830px;
-   margin-top: 60px;
-   margin-left: 0;
+    width: 700px;
 }
 
 
@@ -713,17 +763,23 @@ a {
         display: none;
     }
 
-    #formulario {
-    background: rgb(12, 12, 12) 100%;
-    border-radius: 12px;
+#listaUsuarios {
+    padding: 30px 20px;
+    width: 90vw;
+    margin: 30px;
+}
 
-    padding: 40px 60px;
-    max-width: 600px;
-    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
-    height: auto;
-   margin-top: 60px;
-   margin-bottom: 60px;
-   margin: 30px;
+.usuario {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acoes {
+    width: 100%;
+}
+
+.usuario .button {
+    flex: 1;
 }
 
 .container-lado-a-lado {
@@ -778,4 +834,37 @@ a {
     gap: 20px;
     transition: background 0.2s ease-in-out;
 }
+}
+
+/* ========================================
+   TESTE: LISTA COBRINDO O FUNDO
+   Para voltar ao estado anterior, apague
+   tudo daqui até o fim do arquivo.
+   ======================================== */
+
+body > div:not(#sidebar) {
+    flex: 1;
+    margin-left: 260px;
+}
+
+#listaUsuarios {
+    margin: 0;
+    width: auto;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 1200px) {
+
+    body > div:not(#sidebar) {
+        flex: none;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    #listaUsuarios {
+        width: auto;
+        margin: 0;
+    }
 }
