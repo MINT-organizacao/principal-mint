@@ -1,0 +1,64 @@
+<script>
+    function cadastrar(fk_equipamento, fk_componente, limite) {
+
+        fetch("/equipComps/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fk_equipamento: fk_equipamento,
+                fk_componente: fk_componente,
+                limite: limite
+            })
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                alert("Cadastro realizado")
+            } else {
+                resposta.text().then(texto => {
+                    console.error(texto);
+                });
+            }
+        }).catch(function (erro) {
+            console.log(erro);
+        })
+        return false;
+    }
+
+    function listar() {
+        fetch("/equipComps/listar", {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((equipComps) => {
+                    listaEquipComps = []
+                    equipComps.forEach((equipComp) => {
+                        listaEquipComps.push(equipComp);
+                    });
+                    console.log(listaEquipComps)
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function deletar(id) {
+        fetch(`/equipComps/deletar/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                alert("equipComps deletado")
+            } else if (resposta.status == 404) {
+                window.alert("Deu 404!");
+            } else {
+                throw ("Houve um erro ao tentar deletar o equipComps! Código da resposta: " + resposta.status);
+            }
+        }).catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+        });
+    }
+</script>

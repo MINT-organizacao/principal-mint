@@ -19,6 +19,7 @@ var usuarioRouter = require("./src/routes/usuarios");
 var empresaRouter = require("./src/routes/empresas");
 var equipamentoRouter = require("./src/routes/equipamento");
 var hospitaloRouter = require("./src/routes/hospitais");
+var equipCompRouter = require("./src/routes/equipComps");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -30,6 +31,7 @@ app.use("/usuarios", usuarioRouter);
 app.use("/empresas", empresaRouter);
 app.use("/equipamento", equipamentoRouter);
 app.use("/hospitais", hospitaloRouter);
+app.use("/equipComps", equipCompRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`
