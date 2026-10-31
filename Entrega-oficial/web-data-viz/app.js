@@ -37,6 +37,7 @@ app.use("/equipComps", equipCompRouter);
 app.use("/enderecos", enderecoRouter);
 app.use("/componentesMonitorados", componenteMonitoradoRouter);
 
+
 app.listen(PORTA_APP, function () {
     console.log(`
  /$$      /$$ /$$$$$$ /$$   /$$ /$$$$$$$$
