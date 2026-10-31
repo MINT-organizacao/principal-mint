@@ -207,6 +207,8 @@
     }
 
     function deletar(id) {
+      var id = document.getElementById("id").value; 
+
         fetch(`/equipamento/deletar/${id}`, {
             method: "DELETE",
             headers: {
@@ -214,7 +216,10 @@
             }
         }).then(function (resposta) {
             if (resposta.ok) {
-                alert("Equipamento deletado")
+              alert("Equipamento deletado");
+              fecharPopup('popup-remover');
+              listar();
+                
             } else if (resposta.status == 404) {
                 window.alert("Deu 404!");
             } else {
@@ -224,6 +229,11 @@
             console.log(`#ERRO: ${resposta}`);
         });
     }
+
+    function fecharPopup(popup_remover) {
+    const popup = document.getElementById(popup_remover);
+    popup.style.display = 'none';
+}
 
   function remover(popup_remover) {
     
