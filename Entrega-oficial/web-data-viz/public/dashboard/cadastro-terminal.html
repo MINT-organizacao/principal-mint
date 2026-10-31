@@ -77,14 +77,15 @@
           <div id="div_nome" class="errado"></div>
         </div>
 
+
         <div class="bloco-input-unico">
-          <div class="icone-texto">
+          <!-- <div class="icone-texto">
             <img src="../assets/img/empresa.png" class="icon material-symbols-outlined">
             <p>Empresa *</p>
           </div>
         <select id="fk_empresa" required>
           <option value="" selected disabled>Selecione uma empresa</option>
-    </select>
+    </select> -->
 
         </div>
 
@@ -103,7 +104,7 @@
 
       <div id="botoes">
         <button class="button cadastro" onclick="cadastrar()"><img src="../assets/img/add-terminal.png"
-            class="material-symbols-outlined">Cadatrar</button>
+            class="material-symbols-outlined">Cadastrar</button>
         <button class="button deletar" onclick="remover('popup-remover')"><img src="../assets/img/deletar.png"
             class="material-symbols-outlined">Remover</button>  
  </div>
@@ -145,6 +146,11 @@
 <script>
 
     function cadastrar(mac_address, fk_empresa, fk_hospital) {
+        var fk_empresa = sessionStorage.ID_EMPRESA;
+        var mac_address = document.getElementById('mac_address').value;
+        var fk_hospital = document.getElementById('fk_hospital').value;
+
+        
 
         fetch("/equipamento/cadastrar", {
             method: "POST",
@@ -214,9 +220,30 @@
       popup.style.display = 'flex';
   }
 
+  function listarHospitais() {
+    fetch("/hospitais/listar", {
+        method: "GET"
+    })
+    .then(function(resposta) {
+        resposta.json().then(json => {
+            hp = document.getElementById("fk_hospital");
+            for (i = 0; i < json.length; i++) {
+                hp.innerHTML += `<option value="${json[i].id}">
+                        ${json[i].nome}
+                    </option>`;
+            }
+        });
+    })
+    .catch(function(erro) {
+        console.log(erro);
+    });
+}
+
 function sair(){
   window.location = "../login.html"
   
 }
+
+listarHospitais() 
 
 </script>
