@@ -24,15 +24,15 @@ function listar() {
 
 
 function deletar(id){
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function deletar():", id);
+    console.log("Excluindo vínculos do equipamento:", id);
 
     var instrucaoSql = `
         DELETE FROM equip_comp
-        WHERE id = '${id}';
+        WHERE fk_equipamento = '${id}';
     `;
+
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
-
 }
 
 module.exports = {
