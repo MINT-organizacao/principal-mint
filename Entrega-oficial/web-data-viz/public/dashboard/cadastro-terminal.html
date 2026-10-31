@@ -194,12 +194,12 @@
         })
             .then(function (resposta) {
                 resposta.json().then((equipamentos) => {
-                    listaEquipamentos = []
-                    equipamentos.forEach((equipamento) => {
-                        listaEquipamentos.push(equipamento);
-                    });
-                    console.log(listaEquipamentos)
-                });
+                    ter = document.getElementById("id");
+                  for (i = 0; i < equipamentos.length; i++) {
+                    ter.innerHTML += `<option value="${equipamentos[i].id}">Terminal ${equipamentos[i].id} - 
+                        ${equipamentos[i].mac_address}
+                    </option>`;
+                }});
             })
             .catch(function (resposta) {
                 console.log(`#ERRO: ${resposta}`);
@@ -257,5 +257,6 @@ function sair(){
 }
 
 listarHospitais() 
+listar()
 
 </script>
