@@ -78,25 +78,28 @@
         <!-- pesquisa -->
         <div class="filtros">
 
-            <div class="pesquisa">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Pesquisar terminal ou MAC...">
-            </div>
+    <div class="pesquisa">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            id="pesquisaTerminal"
+            placeholder="Pesquisar terminal ou MAC..."
+            oninput="filtrarTerminais()"
+        >
+    </div>
 
-            <select>
-                <option value="">Todos os hospitais</option>
-                <option>Hospital São Lucas</option>
-                <option>Hospital Santa Maria</option>
-            </select>
+    <select id="filtroHospital" onchange="filtrarTerminais()">
+        <option value="">Todos os hospitais</option>
+    </select>
 
-            <select>
-                <option value="">Todas as criticidades</option>
-                <option>Crítico</option>
-                <option>Atenção</option>
-                <option>Normal</option>
-            </select>
+    <select id="filtroCriticidade" onchange="filtrarTerminais()">
+        <option value="">Todas as criticidades</option>
+        <option value="Critico">Crítico</option>
+        <option value="Atencao">Atenção</option>
+        <option value="Normal">Normal</option>
+    </select>
 
-        </div>
+</div>
 
         <!-- lista-->
         <section class="terminais-lista" id="listaTerminal">
@@ -211,7 +214,7 @@ function validarmac() {
         m += mac[i];
     }
     campo.value = m;
-}8.
+}
 
 function cadastrar(mac_address, fk_empresa, fk_hospital) {
         var fk_empresa = sessionStorage.ID_EMPRESA;
@@ -231,6 +234,10 @@ function cadastrar(mac_address, fk_empresa, fk_hospital) {
           erroH.innerHTML = "<h5>Selecione o hospital</h5>"
         } else {erroH.innerHTML = ""}
 
+        if (mac_address.length !== 17 || fk_hospital === "") {
+    return false;
+}
+
         fetch("/equipamento/cadastrar", {
             method: "POST",
             headers: {
@@ -244,6 +251,7 @@ function cadastrar(mac_address, fk_empresa, fk_hospital) {
         }).then(function (resposta) {
             if (resposta.ok) {
                 alert("Cadastro realizado")
+                listarEq();
             } else {
                 resposta.text().then(texto => {
                     console.error(texto);
@@ -273,108 +281,129 @@ function cadastrar(mac_address, fk_empresa, fk_hospital) {
             });
     }
 
-     function listarEq() {
-        fetch("/equipamento/listar", {
-            method: "GET",
-        })
+    function listarEq() {
+    fetch("/equipamento/listar", {
+        method: "GET"
+    })
+    .then(function(resposta) {
+        return resposta.json();
+    })
+    .then(function(equipamentos) {
+        equipamentosCarregados = equipamentos;
+        filtrarTerminais();
+    })
+    .catch(function(erro) {
+        console.log("Erro ao listar terminais:", erro);
+    });
+}
 
-        
-            .then(function (resposta) {
-                resposta.json().then((equipamentos) => {
-                    var lista = document.getElementById("listaTerminal");
-        lista.innerHTML = "";
-                  for (i = 0; i < equipamentos.length; i++) {
+function filtrarTerminais() {
 
-                    var situacao = equipamentos[i].situacao;
+    var pesquisa = document.getElementById("pesquisaTerminal").value.toLowerCase().trim();
+    var hospital = document.getElementById("filtroHospital").value;
+    var criticidade = document.getElementById("filtroCriticidade").value;
 
-                        var alertas;
+    var lista = document.getElementById("listaTerminal");
 
-                        if (situacao === "Normal") {
-                            alertas =0;
-                        } else if (situacao === "Atencao") {
-                            alertas = Math.floor(Math.random() * 4) + 5;
-                        } else if (situacao === "Critico") {
-                            alertas = Math.floor(Math.random() * 4) + 9;
-                        } else {
-                            alertas = 0;
-                        }
+    lista.innerHTML = "";
 
-                        
+    var terminaisFiltrados = equipamentosCarregados.filter(function(equipamento) {
 
-                        var cor = situacao === "Normal" ? "verde" :
-                                situacao === "Atencao" ? "amarelo" :
-                                situacao === "Critico" ? "vermelho" : "";
+            var nomeTerminal = ("terminal " + equipamento.id).toLowerCase();
+            var mac = (equipamento.mac_address || "").toLowerCase();
+            var nomeHospital = (equipamento.nome_hospital || "").toLowerCase();
 
-                    var status = equipamentos[i].status_conexao
+            var correspondePesquisa =
+                nomeTerminal.includes(pesquisa) ||
+                String(equipamento.id).includes(pesquisa) ||
+                mac.includes(pesquisa) ||
+                nomeHospital.includes(pesquisa);
 
-                        if (status == "Online"){
-                            var cor2 = "online"
-                        } else {
-                            cor2 = "offline"
-                            cor = "offline"
-                        }
-        
+        var correspondeHospital =
+            hospital === "" || String(equipamento.fk_hospital) === hospital;
 
-                    lista.innerHTML += `<div class="terminal-card">
+        var correspondeCriticidade =
+            criticidade === "" || equipamento.situacao === criticidade;
 
-                    <div class="terminal-principal">
-                        <button class="btn-status ${cor2}"
-                            onclick="alternarStatus(this, ${equipamentos[i].id})">
-                            ${equipamentos[i].status_conexao}
-                        </button>
-                        <div class="terminal-icone">
-                            <i class="fa-solid fa-server ${cor}"></i>
+        return correspondePesquisa && correspondeHospital && correspondeCriticidade;
+    });
+
+    if (terminaisFiltrados.length === 0) {
+        lista.innerHTML = "<p class='sem-resultados'>Nenhum terminal encontrado.</p>";
+        return;
+    }
+
+    for (var i = 0; i < terminaisFiltrados.length; i++) {
+
+        var equipamento = terminaisFiltrados[i];
+
+        var situacao = equipamento.situacao;
+
+        var cor = situacao === "Normal" ? "verde" :
+                  situacao === "Atencao" ? "amarelo" :
+                  situacao === "Critico" ? "vermelho" : "";
+
+        var status = equipamento.status_conexao;
+        var cor2 = status === "Online" ? "online" : "offline";
+
+        if (status !== "Online") {
+            cor = "offline";
+        }
+
+        lista.innerHTML += `
+            <div class="terminal-card">
+
+                <div class="terminal-principal">
+
+                    <button class="btn-status ${cor2}"
+                        onclick="alternarStatus(this, ${equipamento.id})">
+                        ${status}
+                    </button>
+
+                    <div class="terminal-icone">
+                        <i class="fa-solid fa-server ${cor}"></i>
+                    </div>
+
+                    <div class="terminal-dados">
+
+                        <div class="terminal-nome">
+                            <span class="status-bolinha ${cor}"></span>
+                            <span>Terminal ${equipamento.id}</span>
                         </div>
 
-                        <div class="terminal-dados">
+                        <p>
+                            <i class="fa-solid fa-fingerprint"></i>
+                            ${equipamento.mac_address}
+                        </p>
 
-                            <div class="terminal-nome">
-                                <span class="status-bolinha ${cor}"></span>
-                                <span>Terminal ${equipamentos[i].id}</span>
-                            </div>
-
-                            <p>
-                                <i class="fa-solid fa-fingerprint"></i>
-                                ${equipamentos[i].mac_address}
-                            </p>
-
-                            <p>
-                                <i class="fa-solid fa-hospital"></i>
-                                ${equipamentos[i].nome_hospital || "Hospital não informado"}
-                            </p>
-
-                        </div>
+                        <p>
+                            <i class="fa-solid fa-hospital"></i>
+                            ${equipamento.nome_hospital || "Hospital não informado"}
+                        </p>
 
                     </div>
-                    <div class="terminal-alertas">
-                        <span>Alertas</span>
-                        <strong class="alerta-numero ${cor}">${alertas}</strong>
-                    </div> 
+                </div>
 
-                    <div class="terminal-acoes">
+                <div class="terminal-acoes">
 
-                        <button class="btn-atualizar"
-                            onclick="atualizar(${equipamentos[i].id})">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            Atualizar
-                        </button>
+                    <button class="btn-atualizar"
+                        onclick="atualizar(${equipamento.id})">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Atualizar
+                    </button>
 
-                        <button class="btn-remover"
-                            onclick="deletar(${equipamentos[i].id})">
-                            <i class="fa-solid fa-trash"></i>
-                            Excluir
-                        </button>
-
-                    </div>
+                    <button class="btn-remover"
+                        onclick="deletar(${equipamento.id})">
+                        <i class="fa-solid fa-trash"></i>
+                        Excluir
+                    </button>
 
                 </div>
-            `
-                }});
-            })
-            .catch(function (resposta) {
-                console.log(`#ERRO: ${resposta}`);
-            });
+
+            </div>
+        `;
     }
+}
 
     function abrirPopupCadastro() {
     document.getElementById("popup-cadastrar").style.display = "flex";
@@ -382,6 +411,7 @@ function cadastrar(mac_address, fk_empresa, fk_hospital) {
 
 function fecharPopupCadastro() {
     document.getElementById("popup-cadastrar").style.display = "none";
+    listarEq();
 }
 
     function deletar(id) {
@@ -414,6 +444,8 @@ function fecharPopupCadastro() {
     function fecharPopup(popup_remover) {
     const popup = document.getElementById(popup_remover);
     popup.style.display = 'none';
+
+    listarEq();
 }
 
   function remover(popup_remover) {
@@ -421,20 +453,34 @@ function fecharPopupCadastro() {
       const popup = document.getElementById(popup_remover);
       
       popup.style.display = 'flex';
-  }
 
-  function listarHospitais() {
+      listarEq();
+  }
+function listarHospitais() {
     fetch("/hospitais/listar", {
         method: "GET"
     })
     .then(function(resposta) {
-        resposta.json().then(json => {
-            hp = document.getElementById("fk_hospital");
-            for (i = 0; i < json.length; i++) {
-                hp.innerHTML += `<option value="${json[i].id}">
-                        ${json[i].nome}
-                    </option>`;
-            }
+        return resposta.json();
+    })
+    .then(function(json) {
+
+        var filtro = document.getElementById("filtroHospital");
+        var cadastro = document.getElementById("fk_hospital");
+
+        json.forEach(function(hospital) {
+
+            filtro.innerHTML += `
+                <option value="${hospital.id}">
+                    ${hospital.nome}
+                </option>
+            `;
+
+            cadastro.innerHTML += `
+                <option value="${hospital.id}">
+                    ${hospital.nome}
+                </option>
+            `;
         });
     })
     .catch(function(erro) {
@@ -466,6 +512,7 @@ function alternarStatus(botao, id) {
             botao.classList.remove("online", "offline");
             botao.classList.add(novoStatus === "Online" ? "online" : "offline");
             botao.innerHTML = novoStatus;
+            listarEq();
         } else {
             alert("Não foi possível atualizar o status.");
         }
