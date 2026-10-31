@@ -15,7 +15,14 @@ function cadastrar(fk_empresa, mac_address, fk_hospital){
 
 function listar() {
     console.log("function listar():");
-    var instrucaoSql = `SELECT * FROM equipamento;
+            var instrucaoSql = `SELECT 
+                    equipamento.id,
+                    equipamento.mac_address,
+                    equipamento.status_conexao,
+                    equipamento.situacao,
+                    equipamento.fk_hospital,
+                    hospital.nome AS nome_hospital
+            FROM equipamento INNER JOIN hospital ON equipamento.fk_hospital = hospital.id;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -41,8 +48,23 @@ function deletar(id) {
         });
 }
 
+function atualizarStatus(id, status_conexao) {
+    console.log("Atualizando status do equipamento:", id, status_conexao);
+
+    var instrucaoSql = `
+        UPDATE equipamento
+        SET status_conexao = '${status_conexao}'
+        WHERE id = ${id};
+    `;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     cadastrar,
     listar,
-    deletar
+    deletar,
+    atualizarStatus
 }

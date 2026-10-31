@@ -76,8 +76,31 @@ function deletar(req, res) {
     }
 }
 
+function atualizarStatus(req, res) {
+    var id = req.params.id;
+    var status_conexao = req.body.status_conexao;
+
+    if (id == undefined || status_conexao == undefined) {
+        return res.status(400).send("Dados não informados!");
+    }
+
+    if (status_conexao !== "Online" && status_conexao !== "Offline") {
+        return res.status(400).send("Status inválido!");
+    }
+
+    equipamentoModel.atualizarStatus(id, status_conexao)
+        .then(function(resultado) {
+            res.json(resultado);
+        })
+        .catch(function(erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
     cadastrar,
     listar,
-    deletar
+    deletar,
+    atualizarStatus
 }
