@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Terminais</title>
+    <link rel="stylesheet" href="../css/telaTerminal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+      <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="dashboard.html">DASHBOARD</a></li>
+        <li><a href="gerenciar-terminal.html">GERENCIAR TERMINAIS</a></li>
+        <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
+        <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
+        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="sidebar">
+    <div>
+      <div class="logoSide">
+        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+        <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href="">
+          <li class="ativo">Dashboard</li>
+        </a>
+        <a href="../dashboard/gerenciar-terminal.html">
+          <li>Gerenciar Terminais</li>
+        </a>
+        <a href="../dashboard/cadastro.html">
+          <li>Cadastrar Usuário</li>
+        </a>
+        <a href="../dashboard/cadastro-terminal.html">
+          <li>Cadastrar Terminal</li>
+        </a>
+      </ul>
+    </div>
+    <div class="perfil">
+      <img src="../assets/img/helena.png" class="icon">
+      <div class="nome-cargo">
+        <h6>Helena Costa</h6>
+        <p>Gestora</p>
+      </div>
+      <img src="../assets/img/sair.png" class="icon" onclick="sair()">
+    </div>
+    
+  </div>
+
+    <main class="conteudo">
+
+        <div class="cabecalho">
+            <div>
+                <h2>Terminais cadastrados</h2>
+                <p>Visualize e gerencie os dispositivos da sua infraestrutura</p>
+            </div>
+
+            <button class="btn-adicionar">
+                <i class="fa-solid fa-plus"></i>
+                Adicionar terminal
+            </button>
+        </div>
+
+        <!-- pesquisa -->
+        <div class="filtros">
+
+            <div class="pesquisa">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Pesquisar terminal ou MAC...">
+            </div>
+
+            <select>
+                <option value="">Todos os hospitais</option>
+                <option>Hospital São Lucas</option>
+                <option>Hospital Santa Maria</option>
+            </select>
+
+            <select>
+                <option value="">Todas as criticidades</option>
+                <option>Crítico</option>
+                <option>Atenção</option>
+                <option>Normal</option>
+            </select>
+
+        </div>
+
+        <!-- lista-->
+        <section class="terminais-lista">
+
+            <div class="terminal-card">
+
+                <div class="terminal-principal">
+                    <div class="terminal-icone">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+
+                    <div class="terminal-dados">
+                        <div class="terminal-nome">
+                            <h4>Terminal UTI 01</h4>
+                            <span class="status-bolinha vermelho"></span>
+                            <span class="status-texto">Crítico</span>
+                        </div>
+
+                        <p><i class="fa-solid fa-fingerprint"></i> MAC: 00:1A:2B:3C:4D:5E</p>
+                        <p><i class="fa-solid fa-hospital"></i> Hospital São Lucas</p>
+                    </div>
+                </div>
+
+                <div class="terminal-alertas">
+                    <span>Alertas</span>
+                    <strong>12</strong>
+                </div>
+
+                <div class="terminal-acoes">
+                    <button class="btn-atualizar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Atualizar
+                    </button>
+
+                    <button class="btn-remover">
+                        <i class="fa-solid fa-trash"></i>
+                        Excluir
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="terminal-card">
+
+                <div class="terminal-principal">
+                    <div class="terminal-icone">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+
+                    <div class="terminal-dados">
+                        <div class="terminal-nome">
+                            <h4>Terminal Recepção 02</h4>
+                            <span class="status-bolinha amarelo"></span>
+                            <span class="status-texto">Atenção</span>
+                        </div>
+
+                        <p><i class="fa-solid fa-fingerprint"></i> MAC: 00:1A:2B:3C:4D:6F</p>
+                        <p><i class="fa-solid fa-hospital"></i> Hospital Santa Maria</p>
+                    </div>
+                </div>
+
+                <div class="terminal-alertas">
+                    <span>Alertas</span>
+                    <strong>06</strong>
+                </div>
+
+                <div class="terminal-acoes">
+                    <button class="btn-atualizar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Atualizar
+                    </button>
+
+                    <button class="btn-remover">
+                        <i class="fa-solid fa-trash"></i>
+                        Excluir
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="terminal-card">
+
+                <div class="terminal-principal">
+                    <div class="terminal-icone">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+
+                    <div class="terminal-dados">
+                        <div class="terminal-nome">
+                            <h4>Terminal Enfermaria 01</h4>
+                            <span class="status-bolinha verde"></span>
+                            <span class="status-texto">Normal</span>
+                        </div>
+
+                        <p><i class="fa-solid fa-fingerprint"></i> MAC: 00:1A:2B:3C:4D:7A</p>
+                        <p><i class="fa-solid fa-hospital"></i> Hospital Santa Maria</p>
+                    </div>
+                </div>
+
+                <div class="terminal-alertas">
+                    <span>Alertas</span>
+                    <strong>00</strong>
+                </div>
+
+                <div class="terminal-acoes">
+                    <button class="btn-atualizar">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Atualizar
+                    </button>
+
+                    <button class="btn-remover">
+                        <i class="fa-solid fa-trash"></i>
+                        Excluir
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
