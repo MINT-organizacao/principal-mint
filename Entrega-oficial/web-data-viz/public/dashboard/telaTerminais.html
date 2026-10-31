@@ -69,10 +69,10 @@
                 <p>Visualize e gerencie os dispositivos da sua infraestrutura</p>
             </div>
 
-            <button class="btn-adicionar">
-                <i class="fa-solid fa-plus"></i>
-                Adicionar terminal
-            </button>
+            <button class="btn-adicionar" onclick="abrirPopupCadastro()">
+                    <i class="fa-solid fa-plus"></i>
+                    Adicionar terminal
+                </button>
         </div>
 
         <!-- pesquisa -->
@@ -99,7 +99,7 @@
         </div>
 
         <!-- lista-->
-        <section class="terminais-lista">
+        <section class="terminais-lista" id="listaTerminal">
 
             <div class="terminal-card">
 
@@ -109,14 +109,13 @@
                     </div>
 
                     <div class="terminal-dados">
-                        <div class="terminal-nome">
-                            <h4>Terminal UTI 01</h4>
+                        <div class="terminal-nome" id="nomeT">
                             <span class="status-bolinha vermelho"></span>
-                            <span class="status-texto">Crítico</span>
+                            <span class="status-texto" id="statusT"></span>
                         </div>
 
-                        <p><i class="fa-solid fa-fingerprint"></i> MAC: 00:1A:2B:3C:4D:5E</p>
-                        <p><i class="fa-solid fa-hospital"></i> Hospital São Lucas</p>
+                        <p><i class="fa-solid fa-fingerprint" id="macT"></i></p>
+                        <p><i class="fa-solid fa-hospital" id="hospT"></i></p>
                     </div>
                 </div>
 
@@ -140,86 +139,350 @@
             </div>
 
 
-            <div class="terminal-card">
-
-                <div class="terminal-principal">
-                    <div class="terminal-icone">
-                        <i class="fa-solid fa-server"></i>
-                    </div>
-
-                    <div class="terminal-dados">
-                        <div class="terminal-nome">
-                            <h4>Terminal Recepção 02</h4>
-                            <span class="status-bolinha amarelo"></span>
-                            <span class="status-texto">Atenção</span>
-                        </div>
-
-                        <p><i class="fa-solid fa-fingerprint"></i> MAC: 00:1A:2B:3C:4D:6F</p>
-                        <p><i class="fa-solid fa-hospital"></i> Hospital Santa Maria</p>
-                    </div>
-                </div>
-
-                <div class="terminal-alertas">
-                    <span>Alertas</span>
-                    <strong>06</strong>
-                </div>
-
-                <div class="terminal-acoes">
-                    <button class="btn-atualizar">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        Atualizar
-                    </button>
-
-                    <button class="btn-remover">
-                        <i class="fa-solid fa-trash"></i>
-                        Excluir
-                    </button>
-                </div>
-
-            </div>
-
-
-            <div class="terminal-card">
-
-                <div class="terminal-principal">
-                    <div class="terminal-icone">
-                        <i class="fa-solid fa-server"></i>
-                    </div>
-
-                    <div class="terminal-dados">
-                        <div class="terminal-nome">
-                            <h4>Terminal Enfermaria 01</h4>
-                            <span class="status-bolinha verde"></span>
-                            <span class="status-texto">Normal</span>
-                        </div>
-
-                        <p><i class="fa-solid fa-fingerprint"></i> MAC: 00:1A:2B:3C:4D:7A</p>
-                        <p><i class="fa-solid fa-hospital"></i> Hospital Santa Maria</p>
-                    </div>
-                </div>
-
-                <div class="terminal-alertas">
-                    <span>Alertas</span>
-                    <strong>00</strong>
-                </div>
-
-                <div class="terminal-acoes">
-                    <button class="btn-atualizar">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        Atualizar
-                    </button>
-
-                    <button class="btn-remover">
-                        <i class="fa-solid fa-trash"></i>
-                        Excluir
-                    </button>
-                </div>
-
-            </div>
-
         </section>
 
     </main>
 
+   
+<div id="popup-cadastrar" class="popup-cadastro">
+
+    <div class="conteudo-cadastro">
+
+        <span class="fechar-popup" onclick="fecharPopupCadastro()">&times;</span>
+
+        <h1>Cadastrar Terminal</h1>
+        <p class="subtitulo">Cadastre um novo terminal</p>
+
+        <div id="campos">
+
+            <div class="bloco-input-unico">
+                <div class="icone-texto">
+                    <img src="../assets/img/mac.png" class="icon">
+                    <p>Mac address*</p>
+                </div>
+
+                <input oninput="validarmac()" id="mac_address" class="input" type="text"
+                    placeholder="00:1A:2B:3C:4D:5E" maxlength="17">
+
+                <div id="erroMac"></div>
+            </div>
+
+            <div class="bloco-input-unico">
+                <div class="icone-texto">
+                    <img src="../assets/img/hospital.png" class="icon">
+                    <p>Hospital*</p>
+                </div>
+
+                <select id="fk_hospital" required>
+                    <option value="" selected disabled>Selecione um hospital</option>
+                </select>
+
+                <div id="erroH"></div>
+            </div>
+
+        </div>
+
+        <div id="botoes">
+    <button class="button cadastro" onclick="cadastrar()">
+        <img src="../assets/img/add-terminal.png">
+        Cadastrar
+    </button>
+
+    <button class="button fechar" onclick="fecharPopupCadastro()">
+        Fechar
+    </button>
+</div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function validarmac() {
+    const campo = document.getElementById('mac_address');
+    const mac = campo.value.replace(/[^0-9A-Fa-f]/g, "").toUpperCase().slice(0, 12);
+    let m = "";
+    for (let i = 0; i < mac.length; i++) {
+        if (i > 0 && i % 2 === 0) {
+            m += ":";
+        }
+        m += mac[i];
+    }
+    campo.value = m;
+}8.
+
+function cadastrar(mac_address, fk_empresa, fk_hospital) {
+        var fk_empresa = sessionStorage.ID_EMPRESA;
+        var mac_address = document.getElementById('mac_address').value;
+        var fk_hospital = document.getElementById('fk_hospital').value;
+
+        if(mac_address == ""){
+          erroMac.style.color = "gray"
+          erroMac.innerHTML = "<h5>O endereço MAC não pode ficar em branco</h5>"
+        }else if(mac_address.length != 17){
+          erroMac.style.color = "gray"
+          erroMac.innerHTML = "<h5>Número de caracteres inválido. O campo deve conter 12 caracteres.</h5>"
+        } else {erroMac.innerHTML = ""}
+
+        if(fk_hospital == null || fk_hospital == ""){
+          erroH.style.color = "gray"
+          erroH.innerHTML = "<h5>Selecione o hospital</h5>"
+        } else {erroH.innerHTML = ""}
+
+        fetch("/equipamento/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                mac_address: mac_address,
+                fk_empresa: fk_empresa,
+                fk_hospital: fk_hospital
+            })
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                alert("Cadastro realizado")
+            } else {
+                resposta.text().then(texto => {
+                    console.error(texto);
+                });
+            }
+        }).catch(function (erro) {
+            console.log(erro);
+        })
+        return false;
+    }
+
+    function listar() {
+        fetch("/equipamento/listar", {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((equipamentos) => {
+                    ter = document.getElementById("id");
+                  for (i = 0; i < equipamentos.length; i++) {
+                    ter.innerHTML += `<option value="${equipamentos[i].id}">Terminal ${equipamentos[i].id} - 
+                        ${equipamentos[i].mac_address}
+                    </option>`;
+                }});
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+     function listarEq() {
+        fetch("/equipamento/listar", {
+            method: "GET",
+        })
+
+        
+            .then(function (resposta) {
+                resposta.json().then((equipamentos) => {
+                    var lista = document.getElementById("listaTerminal");
+        lista.innerHTML = "";
+                  for (i = 0; i < equipamentos.length; i++) {
+
+                    var situacao = equipamentos[i].situacao;
+
+                        var alertas;
+
+                        if (situacao === "Normal") {
+                            alertas =0;
+                        } else if (situacao === "Atencao") {
+                            alertas = Math.floor(Math.random() * 4) + 5;
+                        } else if (situacao === "Critico") {
+                            alertas = Math.floor(Math.random() * 4) + 9;
+                        } else {
+                            alertas = 0;
+                        }
+
+                        
+
+                        var cor = situacao === "Normal" ? "verde" :
+                                situacao === "Atencao" ? "amarelo" :
+                                situacao === "Critico" ? "vermelho" : "";
+
+                    var status = equipamentos[i].status_conexao
+
+                        if (status == "Online"){
+                            var cor2 = "online"
+                        } else {
+                            cor2 = "offline"
+                            cor = "offline"
+                        }
+        
+
+                    lista.innerHTML += `<div class="terminal-card">
+
+                    <div class="terminal-principal">
+                        <button class="btn-status ${cor2}"
+                            onclick="alternarStatus(this, ${equipamentos[i].id})">
+                            ${equipamentos[i].status_conexao}
+                        </button>
+                        <div class="terminal-icone">
+                            <i class="fa-solid fa-server ${cor}"></i>
+                        </div>
+
+                        <div class="terminal-dados">
+
+                            <div class="terminal-nome">
+                                <span class="status-bolinha ${cor}"></span>
+                                <span>Terminal ${equipamentos[i].id}</span>
+                            </div>
+
+                            <p>
+                                <i class="fa-solid fa-fingerprint"></i>
+                                ${equipamentos[i].mac_address}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-hospital"></i>
+                                ${equipamentos[i].nome_hospital || "Hospital não informado"}
+                            </p>
+
+                        </div>
+
+                    </div>
+                    <div class="terminal-alertas">
+                        <span>Alertas</span>
+                        <strong class="alerta-numero ${cor}">${alertas}</strong>
+                    </div> 
+
+                    <div class="terminal-acoes">
+
+                        <button class="btn-atualizar"
+                            onclick="atualizar(${equipamentos[i].id})">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Atualizar
+                        </button>
+
+                        <button class="btn-remover"
+                            onclick="deletar(${equipamentos[i].id})">
+                            <i class="fa-solid fa-trash"></i>
+                            Excluir
+                        </button>
+
+                    </div>
+
+                </div>
+            `
+                }});
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function abrirPopupCadastro() {
+    document.getElementById("popup-cadastrar").style.display = "flex";
+}
+
+function fecharPopupCadastro() {
+    document.getElementById("popup-cadastrar").style.display = "none";
+}
+
+    function deletar(id) {
+
+    if (!confirm("Deseja realmente excluir este terminal?")) {
+        return;
+    }
+
+    fetch(`/equipamento/deletar/${id}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json"
+        }
+    })
+    .then(function (resposta) {
+
+        if (resposta.ok) {
+            alert("Equipamento deletado");
+            listarEq();
+        } else {
+            throw new Error("Erro ao excluir equipamento: " + resposta.status);
+        }
+
+    })
+    .catch(function (erro) {
+        console.log(erro);
+    });
+
+}
+    function fecharPopup(popup_remover) {
+    const popup = document.getElementById(popup_remover);
+    popup.style.display = 'none';
+}
+
+  function remover(popup_remover) {
+    
+      const popup = document.getElementById(popup_remover);
+      
+      popup.style.display = 'flex';
+  }
+
+  function listarHospitais() {
+    fetch("/hospitais/listar", {
+        method: "GET"
+    })
+    .then(function(resposta) {
+        resposta.json().then(json => {
+            hp = document.getElementById("fk_hospital");
+            for (i = 0; i < json.length; i++) {
+                hp.innerHTML += `<option value="${json[i].id}">
+                        ${json[i].nome}
+                    </option>`;
+            }
+        });
+    })
+    .catch(function(erro) {
+        console.log(erro);
+    });
+}
+
+function alternarStatus(botao, id) {
+
+    var novoStatus;
+
+    if (botao.classList.contains("online")) {
+        novoStatus = "Offline";
+    } else {
+        novoStatus = "Online";
+    }
+
+    fetch(`/equipamento/atualizarStatus/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            status_conexao: novoStatus
+        })
+    })
+    .then(function(resposta) {
+        if (resposta.ok) {
+            botao.classList.remove("online", "offline");
+            botao.classList.add(novoStatus === "Online" ? "online" : "offline");
+            botao.innerHTML = novoStatus;
+        } else {
+            alert("Não foi possível atualizar o status.");
+        }
+    })
+    .catch(function(erro) {
+        console.log(erro);
+        alert("Erro ao atualizar o status.");
+    });
+}
+
+function sair() {
+    window.location = "../login.html";
+}
+
+listarHospitais();
+listarEq();
+
+</script>
 </body>
 </html>
