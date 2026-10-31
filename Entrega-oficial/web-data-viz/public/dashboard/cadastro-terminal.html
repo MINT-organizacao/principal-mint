@@ -75,8 +75,9 @@
           </div>
           <input id="mac_address" class="input" type="text" placeholder="00:1A:2B:3C:4D:5E">
           <div id="div_nome" class="errado"></div>
+          <div id="erroMac"></div>
         </div>
-
+        
 
         <div class="bloco-input-unico">
           <!-- <div class="icone-texto">
@@ -97,7 +98,7 @@
           <select id="fk_hospital" required>
             <option value="" selected disabled>Selecione um hospital</option>
           </select>
-
+          <div id="erroH"></div>
         </div>
 
       </div>
@@ -150,7 +151,18 @@
         var mac_address = document.getElementById('mac_address').value;
         var fk_hospital = document.getElementById('fk_hospital').value;
 
-        
+        if(mac_address == ""){
+          erroMac.style.color = "gray"
+          erroMac.innerHTML = "<h5>O endereço MAC não pode ficar em branco</h5>"
+        }else if(mac_address.length != 12){
+          erroMac.style.color = "gray"
+          erroMac.innerHTML = "<h5>Número de caracteres inválido. O campo deve conter 12 caracteres.</h5>"
+        } else {erroMac.innerHTML = ""}
+
+        if(fk_hospital == null || fk_hospital == ""){
+          erroH.style.color = "gray"
+          erroH.innerHTML = "<h5>Selecione o hospital</h5>"
+        } else {erroH.innerHTML = ""}
 
         fetch("/equipamento/cadastrar", {
             method: "POST",
