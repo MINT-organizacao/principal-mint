@@ -82,9 +82,9 @@
             <img src="../assets/img/empresa.png" class="icon material-symbols-outlined">
             <p>Empresa *</p>
           </div>
-          <select id="fk_empresa" required>
-            <option  class="placeholder" value="" hidden></option>
-          </select>
+        <select id="fk_empresa" required>
+          <option value="" selected disabled>Selecione uma empresa</option>
+    </select>
 
         </div>
 
@@ -94,7 +94,7 @@
             <p>Hospital *</p>
           </div>
           <select id="fk_hospital" required>
-            <option  class="placeholder" value="" hidden></option>
+            <option value="" selected disabled>Selecione um hospital</option>
           </select>
 
         </div>
@@ -121,17 +121,15 @@
 <div id="popup-remover" class="popup-oculto">
   <div class="conteudo">
      <h1>Remover Usuário</h1>
-      <p class="subtitulo">Selecione o nome do usuário que deseja remover</p>
+      <p class="subtitulo">Selecione o terminal que deseja remover</p>
 
         <div class="icone-texto">
             <img src="../assets/img/terminal-vermelho.png" class="icon material-symbols-outlined">
             <p>Terminal</p>
           </div>
       <select id="id" required>
-            <option  class="placeholder" value="" hidden></option>
-            <option value="027">Terminal 027</option>
-            <option value="112">Terminal 112</option>
-          </select>
+    <option value="" selected disabled>Selecione um terminal</option>
+</select>
 
         <div id="botoes-popup">
         <button class="button-popup confirmar" onclick="deletar()">Remover</button>
