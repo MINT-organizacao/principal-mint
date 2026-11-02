@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon" />
     <script src="js/sessao.js"></script>
-
 </head>
 
 <body>
@@ -27,10 +26,9 @@
         <nav class="nav-menu">
             <ul>
                 <li><a href="../dashboard/dashboard.html">DASHBOARD</a></li>
-                <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
-                <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
-                <li><a href="../dashboard/cadastro-hospital.html">CADASTRAR HOSPITAL</a></li>
-                <li><a href="index.html" onclick="sair()">SAIR</a></li>
+                <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
+                <li><a href="../dashboard/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
+                <li><a href="../index.html" onclick="sair()">SAIR</a></li>
             </ul>
         </nav>
 
@@ -49,13 +47,10 @@
                     <li>Dashboard</li>
                 </a>
                 <a href="../dashboard/cadastro.html">
-                    <li>Cadastrar Usuário</li>
-                </a>
-                <a href="../dashboard/cadastro-terminal.html">
-                    <li>Cadastrar Terminal</li>
+                    <li>Gerenciar Usuários</li>
                 </a>
                 <a href="../dashboard/cadastro-hospital.html">
-                    <li class="ativo">Cadastrar Hospital</li>
+                    <li class="ativo">Gerenciar Hospitais</li>
                 </a>
             </ul>
         </div>
@@ -131,104 +126,9 @@
                     <th>Data de cadastro</th>
                     <th>Endereço</th>
                     <th>Terminais ativos</th>
-                    <th>ações</th>
+                    <th>Ações</th>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>Hospital A</td>
-                        <td>10/05/2023</td>
-                        <td>Rua das Flores, 123</td>
-                        <td>15 / 20</td>
-                        <td>
-                            <div class="actions-cell">
-                                <button class="btn-action edit" onclick="atualizar('popup-atualizar')"><i
-                                        class="fa-solid fa-pen"></i></button>
-                                <button class="btn-action delete" onclick="remover('popup-remover')"><i
-                                        class="fa-solid fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital B</td>
-                        <td>22/07/2023</td>
-                        <td>Av. Paulista, 1000</td>
-                        <td>10 / 12</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital B</td>
-                        <td>22/07/2023</td>
-                        <td>Av. Paulista, 1000</td>
-                        <td>10 / 12</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital B</td>
-                        <td>22/07/2023</td>
-                        <td>Av. Paulista, 1000</td>
-                        <td>10 / 12</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital B</td>
-                        <td>22/07/2023</td>
-                        <td>Av. Paulista, 1000</td>
-                        <td>10 / 12</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital B</td>
-                        <td>22/07/2023</td>
-                        <td>Av. Paulista, 1000</td>
-                        <td>10 / 12</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital B</td>
-                        <td>22/07/2023</td>
-                        <td>Av. Paulista, 1000</td>
-                        <td>10 / 12</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital C</td>
-                        <td>05/11/2023</td>
-                        <td>Rua dos Pinheiros, 50</td>
-                        <td>08 / 10</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Hospital D</td>
-                        <td>01/01/2024</td>
-                        <td>Avenida Central, 500</td>
-                        <td>02 / 02</td>
-                        <td class="actions-cell">
-                            <button class="btn-action edit"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-action delete"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                </tbody>
+                <tbody id="tbody_hospitais"></tbody>
 
             </table>
 
@@ -245,88 +145,60 @@
         <div class="conteudo">
             <h1>Adicionar Hospital</h1>
             <div id="campos">
-                <div id="div_mensagemErroNome"></div>
                 <div class="bloco-input-unico">
                     <div class="icone-texto">
-                        <!-- <img src="../assets/img/person.png" class="icon material-symbols-outlined"> -->
                         <p>Nome *</p>
                     </div>
-                    <input id="ipt_nome" class="input" type="text" placeholder="">
-                    <div id="div_nome" class="errado"></div>
+                    <input id="add_nome" class="input" type="text" maxlength="45" placeholder="">
                 </div>
-
-                <div id="div_mensagemErroEmail"></div>
-                    <div class="bloco-input-unico">
-                        <div class="icone-texto">
-                            <!-- <img src="../assets/img/email.png" class="icon material-symbols-outlined"> -->
-                            <p>cep *</p>
-                        </div>
-                        <input id="ipt_complemento" class="input" type="text" placeholder="XXXXXXXX">
-                        <div id="div_complemento" class="errado"></div>
-                    </div>
-
 
                 <div class="bloco-input-unico">
                     <div class="icone-texto">
-                        <!-- <img src="../assets/img/email.png" class="icon material-symbols-outlined"> -->
+                        <p>CEP *</p>
+                    </div>
+                    <input id="add_cep" class="input" type="text" maxlength="8" placeholder="XXXXXXXX">
+                </div>
+
+                <div class="bloco-input-unico">
+                    <div class="icone-texto">
                         <p>Logradouro *</p>
                     </div>
-                    <input id="ipt_logradouro" class="input" type="text" placeholder="">
-                    <div id="div_logradouro" class="errado"></div>
+                    <input id="add_logradouro" class="input" type="text" maxlength="100" placeholder="">
                 </div>
+
                 <div class="container-lado-a-lado">
                     <div class="bloco-input-unico">
                         <div class="icone-texto">
-                            <!-- <img src="../assets/img/email.png" class="icon material-symbols-outlined"> -->
                             <p>Complemento *</p>
                         </div>
-                        <input id="ipt_complemento" class="input" type="text" placeholder="">
-                        <div id="div_complemento" class="errado"></div>
+                        <input id="add_complemento" class="input" type="text" maxlength="100" placeholder="">
                     </div>
                     <div class="bloco-input-unico">
                         <div class="icone-texto">
-                            <!-- <img src="../assets/img/senha.png" class="icon material-symbols-outlined"> -->
                             <p>Número *</p>
                         </div>
-                        <input id="ipt_numero" class="input" type="text" placeholder="">
-                        <div id="div_numero" class="errado"></div>
+                        <input id="add_numero" class="input" type="text" placeholder="">
                     </div>
-
                 </div>
 
-                <div id="div_mensagemErroSenha"></div>
-                <div id="div_mensagemErroConfirmarSenha"></div>
                 <div class="container-lado-a-lado">
                     <div class="bloco-input-unico">
                         <div class="icone-texto">
-                            <!-- <img src="../assets/img/senha.png" class="icon material-symbols-outlined"> -->
                             <p>Município *</p>
                         </div>
-                        <input id="ipt_municipio" class="input" type="text" placeholder="">
-                        <div id="div_municipio" class="errado"></div>
+                        <input id="add_municipio" class="input" type="text" maxlength="50" placeholder="">
                     </div>
 
                     <div class="bloco-input-unico">
                         <div class="icone-texto">
-                            <!-- <img src="../assets/img/senha.png" class="icon material-symbols-outlined"> -->
                             <p>Estado *</p>
                         </div>
-                        <input id="ipt_estado" class="input" type="text"
-                            placeholder="XX">
-                        <div id="div_estado" class="errado"></div>
+                        <input id="add_estado" class="input" type="text" maxlength="2" placeholder="XX">
                     </div>
                 </div>
-
-
             </div>
-            <!-- <p class="subtitulo">Selecione o nome do usuário que deseja remover</p> -->
-            <!-- <div class="icone-texto">
-                <img src="../assets/img/person.png" class="icon material-symbols-outlined">
-                <p>Usuário</p>
-            </div>
-            <select id="ipt_nomeExcluir" required>
-                <option class="placeholder" value="" hidden></option>
-            </select> -->
+
+            <div id="msg_adicionar"></div>
 
             <div id="botoes-popup">
                 <button class="button-popup confirmar" onclick="confirmarAdicionar()">Adicionar</button>
@@ -339,26 +211,63 @@
     <!-- ------------ caneta e lixo ----------------- -->
     <div id="popup-atualizar" class="popup-oculto">
         <div class="conteudo">
-            <h1>Atualizar Usuário</h1>
-            <p class="subtitulo">Selecione o nome do usuário e o cargo que deseja atualizar</p>
+            <h1>Atualizar Hospital</h1>
+            <div id="campos">
+                <div class="bloco-input-unico">
+                    <div class="icone-texto">
+                        <p>Nome *</p>
+                    </div>
+                    <input id="upd_nome" class="input" type="text" maxlength="45" placeholder="">
+                </div>
 
-            <div class="icone-texto">
-                <img src="../assets/img/person.png" class="icon material-symbols-outlined">
-                <p>Usuário</p>
-            </div>
-            <select id="ipt_nomeAtualizar" required>
-                <option class="placeholder" value="" hidden></option>
+                <div class="bloco-input-unico">
+                    <div class="icone-texto">
+                        <p>CEP *</p>
+                    </div>
+                    <input id="upd_cep" class="input" type="text" maxlength="8" placeholder="XXXXXXXX">
+                </div>
 
-            </select>
-            <div class="icone-texto">
-                <img src="../assets/img/cargo.png" class="icon material-symbols-outlined">
-                <p>Cargo</p>
+                <div class="bloco-input-unico">
+                    <div class="icone-texto">
+                        <p>Logradouro *</p>
+                    </div>
+                    <input id="upd_logradouro" class="input" type="text" maxlength="100" placeholder="">
+                </div>
+
+                <div class="container-lado-a-lado">
+                    <div class="bloco-input-unico">
+                        <div class="icone-texto">
+                            <p>Complemento *</p>
+                        </div>
+                        <input id="upd_complemento" class="input" type="text" maxlength="100" placeholder="">
+                    </div>
+                    <div class="bloco-input-unico">
+                        <div class="icone-texto">
+                            <p>Número *</p>
+                        </div>
+                        <input id="upd_numero" class="input" type="text" placeholder="">
+                    </div>
+                </div>
+
+                <div class="container-lado-a-lado">
+                    <div class="bloco-input-unico">
+                        <div class="icone-texto">
+                            <p>Município *</p>
+                        </div>
+                        <input id="upd_municipio" class="input" type="text" maxlength="50" placeholder="">
+                    </div>
+
+                    <div class="bloco-input-unico">
+                        <div class="icone-texto">
+                            <p>Estado *</p>
+                        </div>
+                        <input id="upd_estado" class="input" type="text" maxlength="2" placeholder="XX">
+                    </div>
+                </div>
             </div>
-            <select id="ipt_cargoAtualizar" required>
-                <option class="placeholder" value="" hidden></option>
-                <option value="Gestor">Gestor</option>
-                <option value="Tecnico">Técnico</option>
-            </select>
+
+            <div id="msg_atualizar"></div>
+
             <div id="botoes-popup">
                 <button class="button-popup confirmar" onclick="confirmarAtualizacao()">Atualizar</button>
                 <button class="button-popup fechar" onclick="fecharPopup('popup-atualizar')">Fechar</button>
@@ -368,16 +277,10 @@
 
     <div id="popup-remover" class="popup-oculto">
         <div class="conteudo">
-            <h1>Remover Usuário</h1>
-            <p class="subtitulo">Selecione o nome do usuário que deseja remover</p>
+            <h1>Remover Hospital</h1>
+            <p class="subtitulo">Deseja realmente remover o hospital <b id="nome_remover"></b>?</p>
 
-            <div class="icone-texto">
-                <img src="../assets/img/person.png" class="icon material-symbols-outlined">
-                <p>Usuário</p>
-            </div>
-            <select id="ipt_nomeExcluir" required>
-                <option class="placeholder" value="" hidden></option>
-            </select>
+            <div id="msg_remover"></div>
 
             <div id="botoes-popup">
                 <button class="button-popup confirmar" onclick="confirmarRemocao()">Remover</button>
@@ -392,223 +295,359 @@
 </html>
 
 <script>
-    let nomeUsuario = sessionStorage.NOME_USUARIO
-    let emailUsuario = sessionStorage.EMAIL_USUARIO
-    let idEmpresaUsuario = sessionStorage.ID_EMPRESA
-    let idUsuario = sessionStorage.ID_USUARIO
-    var listaUsuariosCadastrados = [];
-    var usuarioId = {};
+    var hospitais = [];
+    var enderecos = [];
+    var equipamentos = [];
+    var idHospitalSelecionado = null;
 
+    function formatarData(data) {
+        if (!data) {
+            return "-";
+        }
+        var partes = String(data).slice(0, 10).split("-");
+        return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
 
-    function cadastrar() {
-        let nome = ipt_nome.value;
-        let email = ipt_email.value;
-        let senha = ipt_senha.value;
-        let confirmarSenha = ipt_confirmarSenha.value;
-        let cargo = ipt_cargo.value;
-        let continuar = true;
-        if (nome.trim() == "" || email.trim() == "" || senha == "" || cargo == "" || confirmarSenha == "") {
-            div_mensagemErro.style.color = "orange"
-            div_mensagemErro.style.margin = "20px"
-            div_mensagemErro.innerHTML = "<h3>⚠️ Preencha todos os campos para continuar!</h3>";
-            continuar = false;
-        } else {
-            continuar = true;
-            div_mensagemErro.innerHTML = ""
+    function mostrarMensagem(idDiv, texto) {
+        var div = document.getElementById(idDiv);
+        div.style.color = "orange";
+        div.style.margin = "10px 0";
+        div.innerHTML = texto ? "<h5>" + texto + "</h5>" : "";
+    }
+
+    function buscarEquipamentos() {
+        fetch("/equipamento/listar", {
+            method: "GET"
+        })
+            .then(resposta => resposta.json())
+            .then(json => {
+                equipamentos = json;
+                buscarEnderecos();
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            })
+    }
+
+    function buscarEnderecos() {
+        fetch("/enderecos/listar", {
+            method: "GET"
+        })
+            .then(resposta => resposta.json())
+            .then(json => {
+                enderecos = json;
+                buscarHospitais();
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            })
+    }
+
+    function buscarHospitais() {
+        fetch("/hospitais/listar", {
+            method: "GET"
+        })
+            .then(resposta => resposta.json())
+            .then(json => {
+                hospitais = json;
+                exibirHospitais();
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            })
+    }
+
+    function exibirHospitais() {
+        var tbody = document.getElementById("tbody_hospitais");
+
+        if (hospitais.length == 0) {
+            tbody.innerHTML = `<tr><td colspan="5">Nenhum hospital cadastrado</td></tr>`;
+            return;
         }
 
-        var letrasMaiusculas = /[A-Z]/;
-        var letrasMinusculas = /[a-z]/;
-        var numeros = /[0-9]/;
-        var caracteresEspeciais = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
-        if (senha.length < 8) {
-            continuar = false;
-            div_mensagemErroSenha.style.color = "orange";
-            div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve ter pelo menos 8 caracteres</h5>";
-        } else if (!letrasMaiusculas.test(senha)) {
-            continuar = false;
-            div_mensagemErroSenha.style.color = "orange";
-            div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter letras maiúsculas</h5>";
-        } else if (!letrasMinusculas.test(senha)) {
-            continuar = false;
-            div_mensagemErroSenha.style.color = "orange";
-            div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter letras minúsculas</h5>";
-        } else if (!numeros.test(senha)) {
-            continuar = false;
-            div_mensagemErroSenha.style.color = "orange";
-            div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter números</h5>";
-        } else if (!caracteresEspeciais.test(senha)) {
-            continuar = false;
-            div_mensagemErroSenha.style.color = "orange";
-            div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter caracteres especiais</h5>";
-        } else {
-            continuar = true;
-            div_mensagemErroSenha.innerHTML = ""
+        var linhas = "";
+        hospitais.forEach(hospital => {
+            var endereco = enderecos.find(e => e.id == hospital.fk_endereco);
+            var textoEndereco = "-";
+            if (endereco) {
+                textoEndereco = `${endereco.logradouro}, ${endereco.numero} - ${endereco.municipio}/${endereco.estado}`;
+            }
+
+            var terminais = equipamentos.filter(eq => eq.fk_hospital == hospital.id);
+            var ativos = terminais.filter(eq => String(eq.status_conexao).toLowerCase() == "online");
+
+            linhas += `
+                <tr>
+                    <td>${hospital.nome}</td>
+                    <td>${formatarData(hospital.data_cadastro)}</td>
+                    <td>${textoEndereco}</td>
+                    <td>${ativos.length} / ${terminais.length}</td>
+                    <td>
+                        <div class="actions-cell">
+                            <button class="btn-action edit" onclick="atualizar(${hospital.id})"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-action delete" onclick="remover(${hospital.id})"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>`;
+        });
+        tbody.innerHTML = linhas;
+    }
+
+    function lerCampos(prefixo, idMensagem) {
+        var dados = {
+            nome: document.getElementById(prefixo + "nome").value.trim(),
+            cep: document.getElementById(prefixo + "cep").value.trim(),
+            logradouro: document.getElementById(prefixo + "logradouro").value.trim(),
+            complemento: document.getElementById(prefixo + "complemento").value.trim(),
+            numero: document.getElementById(prefixo + "numero").value.trim(),
+            municipio: document.getElementById(prefixo + "municipio").value.trim(),
+            estado: document.getElementById(prefixo + "estado").value.trim().toUpperCase()
+        };
+
+        if (dados.nome == "" || dados.cep == "" || dados.logradouro == "" || dados.complemento == "" ||
+            dados.numero == "" || dados.municipio == "" || dados.estado == "") {
+            mostrarMensagem(idMensagem, "⚠️ Preencha todos os campos para continuar!");
+            return null;
+        }
+        if (!/^[0-9]{8}$/.test(dados.cep)) {
+            mostrarMensagem(idMensagem, "⚠️ O CEP deve ter 8 números");
+            return null;
+        }
+        if (!/^[0-9]+$/.test(dados.numero)) {
+            mostrarMensagem(idMensagem, "⚠️ O número deve conter apenas dígitos");
+            return null;
+        }
+        if (!/^[A-Z]{2}$/.test(dados.estado)) {
+            mostrarMensagem(idMensagem, "⚠️ O estado deve ter 2 letras (ex: SP)");
+            return null;
         }
 
-        if (senha != confirmarSenha) {
-            continuar = false;
-            div_mensagemErroConfirmarSenha.style.color = "orange";
-            div_mensagemErroConfirmarSenha.innerHTML = "<h5>⚠️ Confirmação de senha incorreta</h5>";
-        } else {
-            continuar = true;
-            div_mensagemErroConfirmarSenha.innerHTML = ""
-        }
+        mostrarMensagem(idMensagem, "");
+        dados.numero = Number(dados.numero);
+        return dados;
+    }
 
-        var regex_formato_email = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    function limparCampos(prefixo) {
+        ["nome", "cep", "logradouro", "complemento", "numero", "municipio", "estado"].forEach(campo => {
+            document.getElementById(prefixo + campo).value = "";
+        });
+    }
 
-        if (!regex_formato_email.test(email)) {
-            continuar = false;
-            div_mensagemErroEmail.style.color = "orange";
-            // div_mensagemErroEmail.style.margin = "0 0 15px 0"
-            div_mensagemErroEmail.innerHTML = "<h5>⚠️ Formato de email inválido</h5>";
-        } else {
-            continuar = true;
-            div_mensagemErroEmail.innerHTML = ""
-        }
-        if (continuar == false) {
+    function adicionar(popup_adicionar) {
+        limparCampos("add_");
+        mostrarMensagem("msg_adicionar", "");
+        const popup = document.getElementById(popup_adicionar);
+        popup.style.display = 'flex';
+    }
+
+    function confirmarAdicionar() {
+        var dados = lerCampos("add_", "msg_adicionar");
+        if (dados == null) {
             return false;
         }
 
-        fetch("/usuarios/cadastrar", {
+        fetch("/enderecos/cadastrar", {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                nomeServer: nome,
-                emailServer: email,
-                senhaServer: senha,
-                fkEmpresaServer: idEmpresaUsuario,
-                cargoServer: cargo
+                cep: dados.cep,
+                logradouro: dados.logradouro,
+                numero: dados.numero,
+                complemento: dados.complemento,
+                estado: dados.estado,
+                municipio: dados.municipio
             }),
         })
             .then(function (resposta) {
                 console.log("resposta: ", resposta);
                 if (resposta.ok) {
-                    div_mensagemErro.style.color = "green"
-                    div_mensagemErro.innerHTML = "<h3>Cadastro realizado com sucesso</h3>"
-                    buscarUsuarios(idEmpresaUsuario, idUsuario)
+                    resposta.json().then(json => {
+                        cadastrarHospital(dados.nome, json.insertId);
+                    });
                 } else {
-                    throw "Houve um erro ao tentar realizar o cadastro!";
+                    throw "Houve um erro ao tentar cadastrar o endereço!";
                 }
             })
             .catch(function (resposta) {
-                console.log("Caiu no catch do cadastrar")
+                console.log("Caiu no catch do confirmarAdicionar")
                 console.log(`#ERRO: ${resposta}`);
+                mostrarMensagem("msg_adicionar", "⚠️ Não foi possível cadastrar o hospital");
             });
         return false;
     }
 
-    function exibirUsuariosCadastrados(usuarios) {
-        var selectAtualizar = document.getElementById("ipt_nomeAtualizar");
-        var selectExcluir = document.getElementById("ipt_nomeExcluir")
-
-        var opcoesHTML = `<option value="" selected disabled>Escolha um membro</option>`
-        usuarios.forEach(usuario => {
-            // console.log(usuario.id, usuario.nome)
-            opcoesHTML += `<option value="${usuario.id}">${usuario.nome} | ${usuario.cargo}</option>`
-            // console.log(opcoesHTML)
-        });
-        selectExcluir.innerHTML = opcoesHTML;
-        selectAtualizar.innerHTML = opcoesHTML;
-    }
-
-    function buscarUsuarios(fkEmpresa, idUsuario) {
-        fetch(`/usuarios/buscarUsuarios/${fkEmpresa}/${idUsuario}`, {
-            method: "GET"
-        })
-            .then(resposta => resposta.json())
-            .then(json => {
-                exibirUsuariosCadastrados(json);
-                console.log(json);
-            })
-            .catch(function (resposta) {
-                console.log(`#ERRO: ${resposta}`);
-            })
-    }
-    function adicionar(popup_adicionar) {
-        const popup = document.getElementById(popup_adicionar);
-        popup.style.display = 'flex';
-    }
-
-
-    function atualizar(popup_atualizar) {
-
-        const popup = document.getElementById(popup_atualizar);
-
-        popup.style.display = 'flex';
-
-    }
-
-    function confirmarAtualizacao() {
-        let id = document.getElementById("ipt_nomeAtualizar").value;
-        let cargo = document.getElementById("ipt_cargoAtualizar").value;
-        console.log(id, cargo)
-        fetch("/usuarios/atualizar", {
-            method: "PUT",
+    function cadastrarHospital(nome, idEndereco) {
+        fetch("/hospitais/cadastrar", {
+            method: 'POST',
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                idServer: id,
-                cargoServer: cargo
+                nome: nome,
+                fk_endereco: idEndereco
+            }),
+        })
+            .then(function (resposta) {
+                console.log("resposta: ", resposta);
+                if (resposta.ok) {
+                    alert("Hospital cadastrado!")
+                    fecharPopup('popup-adicionar')
+                    buscarEquipamentos()
+                } else {
+                    deletarEndereco(idEndereco)
+                    throw "Houve um erro ao tentar cadastrar o hospital!";
+                }
             })
+            .catch(function (resposta) {
+                console.log("Caiu no catch do cadastrarHospital")
+                console.log(`#ERRO: ${resposta}`);
+                mostrarMensagem("msg_adicionar", "⚠️ Não foi possível cadastrar o hospital");
+            });
+    }
+
+    function deletarEndereco(id) {
+        fetch(`/enderecos/deletar/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            }
         }).then(function (resposta) {
             if (resposta.ok) {
-                alert("Usuário atualizado!")
-                buscarUsuarios(idEmpresaUsuario, idUsuario)
-            } else if (resposta.status == 404) {
-                window.alert("Deu 404!");
+                console.log("Endereço deletado")
             } else {
-                throw ("Houve um erro ao tentar atualizar! Código da resposta: " + resposta.status);
+                throw ("Houve um erro ao tentar deletar o endereço! Código da resposta: " + resposta.status);
             }
         }).catch(function (resposta) {
             console.log(`#ERRO: ${resposta}`);
         });
     }
 
-    function fecharPopup(popup_atualizar) {
-        const popup = document.getElementById(popup_atualizar);
+    function atualizar(idHospital) {
+        var hospital = hospitais.find(h => h.id == idHospital);
+        var endereco = hospital ? enderecos.find(e => e.id == hospital.fk_endereco) : null;
+        if (!hospital || !endereco) {
+            alert("Não foi possível carregar os dados do hospital");
+            return;
+        }
 
-        popup.style.display = 'none';
-    }
+        idHospitalSelecionado = hospital.id;
+        document.getElementById("upd_nome").value = hospital.nome;
+        document.getElementById("upd_cep").value = endereco.cep;
+        document.getElementById("upd_logradouro").value = endereco.logradouro;
+        document.getElementById("upd_complemento").value = endereco.complemento;
+        document.getElementById("upd_numero").value = endereco.numero;
+        document.getElementById("upd_municipio").value = endereco.municipio;
+        document.getElementById("upd_estado").value = endereco.estado;
 
-
-    function remover(popup_remover) {
-
-        const popup = document.getElementById(popup_remover);
-
+        mostrarMensagem("msg_atualizar", "");
+        const popup = document.getElementById("popup-atualizar");
         popup.style.display = 'flex';
     }
 
-    function confirmarRemocao() {
-        let id = document.getElementById("ipt_nomeExcluir").value;
-        fetch("/usuarios/remover", {
-            method: "DELETE",
+    function confirmarAtualizacao() {
+        var dados = lerCampos("upd_", "msg_atualizar");
+        if (dados == null) {
+            return false;
+        }
+
+        var hospital = hospitais.find(h => h.id == idHospitalSelecionado);
+
+        fetch("/enderecos/atualizar", {
+            method: "PUT",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                idUsuario: id,
+                id: hospital.fk_endereco,
+                cep: dados.cep,
+                logradouro: dados.logradouro,
+                numero: dados.numero,
+                complemento: dados.complemento,
+                estado: dados.estado,
+                municipio: dados.municipio
             })
         }).then(function (resposta) {
             if (resposta.ok) {
-                alert("Usuário removido!")
-                buscarUsuarios(idEmpresaUsuario, idUsuario)
-            } else if (reposta.status == 404) {
+                atualizarHospital(hospital.id, dados.nome)
+            } else if (resposta.status == 404) {
                 window.alert("Deu 404!");
             } else {
-                throw ("Houve um erro ao tentar remover usuário! Código da resposta: " + resposta.status);
+                throw ("Houve um erro ao tentar atualizar o endereço! Código da resposta: " + resposta.status);
             }
-            // buscarUsuarios(idEmpresaUsuario, idUsuario);
         }).catch(function (resposta) {
-            console.log(`#ERRO: ${reposta}`);
+            console.log(`#ERRO: ${resposta}`);
+            mostrarMensagem("msg_atualizar", "⚠️ Não foi possível atualizar o hospital");
         });
     }
 
-    function fecharPopup(popup_remover) {
-        const popup = document.getElementById(popup_remover);
+    function atualizarHospital(id, nome) {
+        fetch("/hospitais/atualizar", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id: id,
+                nome: nome
+            })
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                alert("Hospital atualizado!")
+                fecharPopup('popup-atualizar')
+                buscarEquipamentos()
+            } else if (resposta.status == 404) {
+                window.alert("Deu 404!");
+            } else {
+                throw ("Houve um erro ao tentar atualizar o hospital! Código da resposta: " + resposta.status);
+            }
+        }).catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+            mostrarMensagem("msg_atualizar", "⚠️ Não foi possível atualizar o hospital");
+        });
+    }
+
+    function remover(idHospital) {
+        var hospital = hospitais.find(h => h.id == idHospital);
+        if (!hospital) {
+            return;
+        }
+
+        idHospitalSelecionado = hospital.id;
+        document.getElementById("nome_remover").textContent = hospital.nome;
+        mostrarMensagem("msg_remover", "");
+        const popup = document.getElementById("popup-remover");
+        popup.style.display = 'flex';
+    }
+
+    function confirmarRemocao() {
+        var hospital = hospitais.find(h => h.id == idHospitalSelecionado);
+
+        fetch(`/hospitais/deletar/${hospital.id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                deletarEndereco(hospital.fk_endereco)
+                alert("Hospital removido!")
+                fecharPopup('popup-remover')
+                buscarEquipamentos()
+            } else if (resposta.status == 404) {
+                window.alert("Deu 404!");
+            } else {
+                throw ("Houve um erro ao tentar remover o hospital! Código da resposta: " + resposta.status);
+            }
+        }).catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+            mostrarMensagem("msg_remover", "⚠️ Não foi possível remover. Verifique se não há terminais vinculados a este hospital");
+        });
+    }
+
+    function fecharPopup(idPopup) {
+        const popup = document.getElementById(idPopup);
 
         popup.style.display = 'none';
     }
@@ -622,7 +661,7 @@
 
     }
     window.onload = function () {
-        buscarUsuarios(idEmpresaUsuario, idUsuario);
+        buscarEquipamentos();
     }
 
 </script>

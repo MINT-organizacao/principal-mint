@@ -97,9 +97,34 @@ function deletar(req, res) {
     }
 }
 
+function atualizar(req, res) {
+    var id = req.body.id;
+    var nome = req.body.nome;
+
+    if (id == undefined) {
+        res.status(400).send("Seu id está undefined!");
+    } else if (nome == undefined) {
+        res.status(400).send("Seu nome de hospital está undefined!");
+    } else {
+        hospitalModel.atualizar(id, nome)
+            .then(function (resultado) {
+                res.json(resultado);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                console.log(
+                    "\nHouve um erro ao atualizar o hospital! Erro: ",
+                    erro.sqlMessage
+                );
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}
+
 module.exports = {
     cadastrar,
     listar,
     buscarPorId,
+    atualizar,
     deletar
 }

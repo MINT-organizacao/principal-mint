@@ -35,8 +35,22 @@ function deletar(id){
 
 }
 
+function atualizar(id, cep, logradouro, numero, complemento, estado, municipio){
+    console.log("function atualizar():", id, cep, logradouro, numero, complemento, estado, municipio);
+
+    var instrucaoSql = `
+        UPDATE endereco
+        SET cep = '${cep}', logradouro = '${logradouro}', numero = ${numero},
+            complemento = '${complemento}', estado = '${estado}', municipio = '${municipio}'
+        WHERE id = ${id};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     cadastrar,
     listar,
+    atualizar,
     deletar
 }

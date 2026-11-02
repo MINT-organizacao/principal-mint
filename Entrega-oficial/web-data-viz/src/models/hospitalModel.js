@@ -46,9 +46,21 @@ function deletar(id){
 
 }
 
+function atualizar(id, nome){
+    console.log("function atualizar():", id, nome);
+
+    var instrucaoSql = `
+        UPDATE hospital SET nome = '${nome}'
+        WHERE id = ${id};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     cadastrar,
     listar,
     buscarPorId,
+    atualizar,
     deletar
 }

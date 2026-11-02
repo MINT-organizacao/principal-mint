@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon" />
   <script src="js/sessao.js"></script>
-
 </head>
 
 <body>
@@ -25,9 +24,9 @@
     <nav class="nav-menu">
       <ul>
         <li><a href="../dashboard/dashboard.html">DASHBOARD</a></li>
-        <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
-        <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
-        <li><a href="index.html" onclick="sair()">SAIR</a></li>
+        <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
+        <li><a href="../dashboard/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
+        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
       </ul>
     </nav>
 
@@ -46,16 +45,20 @@
           <li>Dashboard</li>
         </a>
         <a href="../dashboard/cadastro.html">
-          <li class="ativo">Cadastrar Usuário</li>
+          <li class="ativo">Gerenciar Usuários</li>
         </a>
-          <a href="../dashboard/cadastro-terminal.html">
-          <li>Cadastrar Terminal</li>
-        </a>
+          <a href="../dashboard/cadastro-hospital.html">
+            <li>Gerenciar Hospitais</li>
+          </a>
       </ul>
     </div>
-    <div id="sair">
-      <img src="../assets/img/sair.png" class="icon sair material-symbols-outlined">
-      <span class="link" onclick="sair()"> Sair</span>
+    <div class="perfil">
+      <img src="../assets/img/helena.png" class="icon">
+      <div class="nome-cargo">
+        <h6>Helena Costa</h6>
+        <p>Gestora</p>
+      </div>
+      <img src="../assets/img/sair.png" class="icon" onclick="sair()">
     </div>
   </div>
   <div>
@@ -236,18 +239,14 @@
     let confirmarSenha = ipt_confirmarSenha.value;
     let cargo = ipt_cargo.value;
     let continuar = true;
-    
-    // if (nome.trim() == "" || email.trim() == "" || senha == "" || cargo == "" || confirmarSenha == "") {
-    //   div_mensagemErro.style.color = "lightgray"
-    //   div_mensagemErro.style.margin = "0 auto";
-    //   div_mensagemErro.style.display = "table";
-    //   div_mensagemErro.style.whiteSpace = "nowrap"; 
-    //   div_mensagemErro.innerHTML = "<h3>Preencha todos os campos para continuar!</h3>";
-    //   continuar = false;
-    // } else{
-    //   continuar = true;
-    //   div_mensagemErro.innerHTML = ""
-    // }
+    if (nome.trim() == "" || email.trim() == "" || senha == "" || cargo == "" || confirmarSenha == "") {
+      div_mensagemErro.style.color = "orange"
+      div_mensagemErro.style.margin = "20px"
+      div_mensagemErro.innerHTML = "<h3>⚠️ Preencha todos os campos para continuar!</h3>";
+      continuar = false;
+    } else{
+      div_mensagemErro.innerHTML = ""
+    }
     
     var letrasMaiusculas = /[A-Z]/;
     var letrasMinusculas = /[a-z]/; 
@@ -301,7 +300,6 @@
       div_mensagemErroConfirmarSenha.style.color = "lightgray";
       div_mensagemErroConfirmarSenha.innerHTML = "<h5>Confirmação de senha incorreta</h5>";
     } else{
-      continuar = true;
       div_mensagemErroConfirmarSenha.innerHTML = ""
     }
 
@@ -321,7 +319,6 @@
       // div_mensagemErroEmail.style.margin = "0 0 15px 0"
       div_mensagemErroEmail.innerHTML = "<h5>Formato de email inválido</h5>";
     } else {
-      continuar = true;
       div_mensagemErroEmail.innerHTML = ""
     }
     if(continuar == false){
