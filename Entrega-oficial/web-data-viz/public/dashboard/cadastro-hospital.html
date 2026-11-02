@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar hospital</title>
     <link rel="stylesheet" href="../css/cadastro.css">
-    <link rel="stylesheet" href="../css/cadastro-hospital.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -16,7 +15,7 @@
 
 <body>
 
-    <!-- <header class="header">
+    <header class="header">
         <input type="checkbox" id="check-nav-menu">
         <label for="check-nav-menu" class="btn-menu">☰</label>
 
@@ -54,53 +53,7 @@
                 </a>
             </ul>
         </div>
-        <div id="sair">
-            <img src="../assets/img/sair.png" class="icon sair material-symbols-outlined">
-            <span class="link" onclick="sair()"> Sair</span>
-        </div>
-    </div> -->
-
-  <header class="header">
-    <input type="checkbox" id="check-nav-menu">
-    <label for="check-nav-menu" class="btn-menu">☰</label>
-
-    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
-
-    <nav class="nav-menu">
-      <ul>
-        <li><a href="dashboard.html">DASHBOARD</a></li>
-        <li><a href="gerenciar-terminal.html">GERENCIAR TERMINAIS</a></li>
-        <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
-        <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
-        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div id="sidebar">
-    <div>
-      <div class="logoSide">
-        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
-
-        <p>Monitoring & Infrastructure Technology</p>
-        <div class="linha"></div>
-      </div>
-      <ul class="menu">
-        <a href="">
-          <li class="ativo">Dashboard</li>
-        </a>
-        <a href="../dashboard/gerenciar-terminal.html">
-          <li>Gerenciar Terminais</li>
-        </a>
-        <a href="../dashboard/cadastro.html">
-          <li>Cadastrar Usuário</li>
-        </a>
-        <a href="../dashboard/cadastro-terminal.html">
-          <li>Cadastrar Terminal</li>
-        </a>
-      </ul>
-    </div>
-    <div class="perfil">
+        <div class="perfil">
       <img src="../assets/img/helena.png" class="icon">
       <div class="nome-cargo">
         <h6>Helena Costa</h6>
@@ -108,10 +61,7 @@
       </div>
       <img src="../assets/img/sair.png" class="icon" onclick="sair()">
     </div>
-    
-  </div>
-
-
+    </div>
 
     <div id="listagem">
         <div class="card-header">
@@ -321,7 +271,7 @@
         })
             .then(resposta => resposta.json())
             .then(json => {
-                equipamentos = json;
+                equipamentos = Array.isArray(json) ? json : [];
                 buscarEnderecos();
             })
             .catch(function (resposta) {
@@ -335,7 +285,7 @@
         })
             .then(resposta => resposta.json())
             .then(json => {
-                enderecos = json;
+                enderecos = Array.isArray(json) ? json : [];
                 buscarHospitais();
             })
             .catch(function (resposta) {
