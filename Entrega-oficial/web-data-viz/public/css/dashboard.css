@@ -282,6 +282,24 @@ body {
     width: auto;
 }
 
+#filtrar_gargalo_hospital{
+    font-size: 13px;
+    color: #c7c7c7;
+    border-radius: 20px;
+    background-color: #1d1d22;
+    border: none;
+    font-weight: 600;
+    appearance: none;
+    background-image: url(../assets/img/filtro.png);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px; 
+    padding: 10px; 
+    cursor: pointer;
+    width:auto;
+    height: 40px;
+}
+
 #filtrar_periodo {
     border: 1px solid #2a2a30;
     background-color: #151515;
@@ -366,6 +384,12 @@ body {
     background-color: #4f5bff;
 }
 
+.dash-kpi-icone.laranja,
+.dash-kpi-barra.laranja,
+.ponto.laranja {
+    background-color: #F59E0B;
+}
+
 .dash-kpi-valor {
     display: flex;
     flex-direction: row;
@@ -388,6 +412,10 @@ body {
 
 .dash-kpi-valor span.azul {
     color: #4f5bff;
+}
+
+.dash-kpi-valor span.laranja {
+    color: #F59E0B;
 }
 
 .dash-kpi-desc {
@@ -472,6 +500,13 @@ body {
     margin: 20px auto 14px auto;
 }
 
+.texto-e-filtro {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+
 .dash-rosca-centro {
     position: absolute;
     top: 0;
@@ -514,9 +549,6 @@ body {
     background-color: #F59E0B;
 }
 
-.ponto.roxo {
-    background-color: #c026d3;
-}
 
 /* ---------- AVISO ---------- */
 
@@ -624,7 +656,7 @@ body {
 }
 
 .dash-item-num.verde strong {
-    color: #10d9a0;
+    color: #13aa63;
 }
 
 .dash-item-icone {
