@@ -50,8 +50,10 @@ body {
     a {
         color: rgba(255, 255, 255, 0.521);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 400;
     }
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .linha {
@@ -118,12 +120,39 @@ body {
     font-weight: 600;
 }
 
-#sair {
+.perfil {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    padding: 10px;
+    width: 210px;
+    color: #d10404;
+    font-weight: 600;
+    background: #19191a;
+}
+
+.perfil .icon {
+    width: auto;
+}
+
+.nome-cargo {
+    display: flex;
+    flex-direction: column;
+    h6 {
+        font-size: 14px;
+        color: white;
+        margin-bottom: 5px;
+    }
+    p {
+        font-size: 10px;
+        color: #7C7C8A;
+    }
+    margin-left: 15px;
+    margin-right: 14px;
 }
 
 .link {
