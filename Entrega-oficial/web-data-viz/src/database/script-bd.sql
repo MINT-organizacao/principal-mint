@@ -88,15 +88,20 @@ INSERT INTO endereco (cep, logradouro, numero, complemento, estado, municipio) V
 INSERT INTO hospital (nome, fk_endereco) values 
 ("Hospital Santa Marcelina", 1);
 
-INSERT INTO equipamento (fk_empresa, mac_address, status_conexao, fk_hospital) VALUES 
-(1, "68:17:29:82:ae:5b", "Online", 1);
+INSERT INTO equipamento (fk_empresa, mac_address, status_conexao, fk_hospital) VALUES
+(1, "EC91618C2F07", "Online", 1);
 
-INSERT INTO componente_monitorado (nome, tipo_valor) VALUES 
-('CPU', 'porcentagem'),
-('RAM', 'porcentagem'),
-('Disco', 'Gigabyte');
+INSERT INTO componente_monitorado (nome, tipo_valor) VALUES
+('CPU usada', '%'),
+('CPU frequencia', 'GHz'),
+('Processos CPU', 'processos'),
+('RAM usada', '%'),
+('Disco usado', '%'),
+('Bytes recebidos', 'bytes'),
+('Bytes enviados', 'bytes'),
+('Erros saida', 'erros'),
+('Erros entrada', 'erros'),
+('Pacotes descartados', 'pacotes');
 
-INSERT INTO equip_comp (fk_equipamento, fk_componente, limite, situacao) VALUES 
-(1, 1, 85.50, 'ativo'),
-(1, 2, 85.50, 'ativo'),
-(1, 3, 85.50, 'inativo');
+INSERT INTO equip_comp (fk_equipamento, fk_componente, limite, situacao) VALUES  
+(1, 1, 85.50, 'ativo'), (1, 4, 85.0, 'ativo'), (1, 5, 85.50, 'inativo');
