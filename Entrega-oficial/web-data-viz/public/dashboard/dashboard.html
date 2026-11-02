@@ -20,14 +20,16 @@
 
     <img src="../assets/img/logo-horizontal.png" class="logo-md" />
 
+
     <nav class="nav-menu">
       <ul>
-        <li><a href="dashboard.html">DASHBOARD</a></li>
+        <li><a href="../dashboard/dashboard.html">DASHBOARD</a></li>
         <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
         <li><a href="../dashboard/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
-        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
+        <li><a href="../login.html" onclick="sair(); return false;">SAIR</a></li>
       </ul>
     </nav>
+
   </header>
 
   <div id="sidebar">
@@ -39,30 +41,25 @@
         <div class="linha"></div>
       </div>
       <ul class="menu">
-        <a href="">
+        <a href="../dashboard/dashboard.html">
           <li class="ativo">Dashboard</li>
         </a>
         <a href="../dashboard/cadastro.html">
           <li>Gerenciar Usuários</li>
         </a>
-        <a href="../dashboard/cadastro-hospital.html">
-          <li>Gerenciar Hospitais</li>
-        </a>
-         <a href="../dashboard/cadastro-hospital.html">
-                    <li class="ativo">Hospital</li>
-                </a>
-        
+          <a href="../dashboard/cadastro-hospital.html">
+            <li>Gerenciar Hospitais</li>
+          </a>
       </ul>
     </div>
     <div class="perfil">
-      <img src="../assets/img/photo-1573496359142-b8d87734a5a2(2).png" class="icon">
+      <img src="../assets/img/helena.png" class="icon">
       <div class="nome-cargo">
         <h6>Helena Costa</h6>
         <p>Gestora</p>
       </div>
       <img src="../assets/img/sair.png" class="icon" onclick="sair()">
     </div>
-    
   </div>
 
   <div id="campo" class="container dash">
@@ -695,7 +692,13 @@
 
 
 
-  // EXPORTAR PDF 
+  // SAIR
+  function sair() {
+    sessionStorage.clear();
+    window.location = "../login.html";
+  }
+
+  // EXPORTAR PDF
   // Pega o texto de um elemento pelo id
   function pegar(id) {
     return document.getElementById(id).textContent.trim().replace(/\s+/g, ' ');

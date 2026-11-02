@@ -114,6 +114,17 @@ body {
     background: #19191a;
 }
 
+.icon {
+    width: 19px;
+    height: auto;
+    display: block;
+    color: white;
+}
+
+.perfil .icon {
+    width: auto;
+}
+
 .nome-cargo {
     display: flex;
     flex-direction: column;
