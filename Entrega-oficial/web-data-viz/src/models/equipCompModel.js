@@ -12,20 +12,27 @@ function cadastrar(fk_equipamento, fk_componente, limite_minimo, limite_maximo) 
 
     var instrucaoSql = `
         INSERT INTO equip_comp (
-            fk_equipamento,
-            fk_componente,
-            limite,
-            limite_minimo,
-            limite_maximo
-        )
-        VALUES (
-            ${Number(fk_equipamento)},
-            ${Number(fk_componente)},
-            ${Number(limite_maximo)},
-            ${Number(limite_minimo)},
-            ${Number(limite_maximo)}
-        );
-    `;
+        fk_equipamento,
+        fk_componente,
+        limite,
+        limite_minimo,
+        limite_maximo,
+        situacao
+    )
+    VALUES (
+        ${Number(fk_equipamento)},
+        ${Number(fk_componente)},
+        ${Number(limite_maximo)},
+        ${Number(limite_minimo)},
+        ${Number(limite_maximo)},
+        1
+    )
+    ON DUPLICATE KEY UPDATE
+        limite = VALUES(limite),
+        limite_minimo = VALUES(limite_minimo),
+        limite_maximo = VALUES(limite_maximo),
+        situacao = 1;
+`;
 
     console.log("Executando SQL:\n" + instrucaoSql);
 
