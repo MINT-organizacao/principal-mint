@@ -25,9 +25,11 @@
     <nav class="nav-menu">
       <ul>
         <li><a href="../dashboard/dashboard.html">DASHBOARD</a></li>
-        <li><a href="../dashboard/cadastro.html">CADASTRAR USUÁRIO</a></li>
+        <li><a href="../dashboard/gerenciar-terminal.html">GERENCIAR TERMINAIS</a></li>
+        <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
         <li><a href="../dashboard/cadastro-terminal.html">CADASTRAR TERMINAL</a></li>
-        <li><a href="index.html" onclick="sair()">SAIR</a></li>
+        <li><a href="../dashboard/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
+        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
       </ul>
     </nav>
 
@@ -45,17 +47,27 @@
         <a href="../dashboard/dashboard.html">
           <li>Dashboard</li>
         </a>
+        <a href="../dashboard/gerenciar-terminal.html">
+          <li>Gerenciar Terminais</li>
+        </a>
         <a href="../dashboard/cadastro.html">
-          <li class="ativo">Cadastrar Usuário</li>
+          <li class="ativo">Gerenciar Usuários</li>
         </a>
           <a href="../dashboard/cadastro-terminal.html">
           <li>Cadastrar Terminal</li>
         </a>
+          <a href="../dashboard/cadastro-hospital.html">
+            <li>Gerenciar Hospitais</li>
+          </a>
       </ul>
     </div>
-    <div id="sair">
-      <img src="../assets/img/sair.png" class="icon sair material-symbols-outlined">
-      <span class="link" onclick="sair()"> Sair</span>
+    <div class="perfil">
+      <img src="../assets/img/helena.png" class="icon">
+      <div class="nome-cargo">
+        <h6>Helena Costa</h6>
+        <p>Gestora</p>
+      </div>
+      <img src="../assets/img/sair.png" class="icon" onclick="sair()">
     </div>
   </div>
   <div>
@@ -240,7 +252,6 @@
       div_mensagemErro.innerHTML = "<h3>⚠️ Preencha todos os campos para continuar!</h3>";
       continuar = false;
     } else{
-      continuar = true;
       div_mensagemErro.innerHTML = ""
     }
     
@@ -269,7 +280,6 @@
       div_mensagemErroSenha.style.color = "orange";
       div_mensagemErroSenha.innerHTML = "<h5>⚠️ A senha deve conter caracteres especiais</h5>";
     } else{
-      continuar = true;
       div_mensagemErroSenha.innerHTML = ""
     }
 
@@ -278,7 +288,6 @@
       div_mensagemErroConfirmarSenha.style.color = "orange";
       div_mensagemErroConfirmarSenha.innerHTML = "<h5>⚠️ Confirmação de senha incorreta</h5>";
     } else{
-      continuar = true;
       div_mensagemErroConfirmarSenha.innerHTML = ""
     }
 
@@ -290,7 +299,6 @@
       // div_mensagemErroEmail.style.margin = "0 0 15px 0"
       div_mensagemErroEmail.innerHTML = "<h5>⚠️ Formato de email inválido</h5>";
     } else {
-      continuar = true;
       div_mensagemErroEmail.innerHTML = ""
     }
     if(continuar == false){
