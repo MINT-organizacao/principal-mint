@@ -21,7 +21,8 @@ function autenticar(req, res) {
                         id: resultadoAutenticar[0].id,
                         nome: resultadoAutenticar[0].nome,
                         email: resultadoAutenticar[0].email,
-                        fkEmpresa: resultadoAutenticar[0].fk_empresa
+                        fkEmpresa: resultadoAutenticar[0].fk_empresa,
+                        cargo: resultadoAutenticar[0].cargo
                     }
                     res.json(json);
                     console.log(json)

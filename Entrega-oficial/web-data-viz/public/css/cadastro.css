@@ -32,7 +32,7 @@ body {
 
 #sidebar {
     width: 260px;
-    height: 100vh;
+    height: 100%;
     background: rgb(12, 12, 12) 100%;
     position: fixed;
     top: 0;
@@ -45,12 +45,14 @@ body {
     flex-direction: column;
     align-items: self-start;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.05);
-
+    overflow-y: auto;
     a {
         color: rgba(255, 255, 255, 0.521);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 400;
     }
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .linha {
@@ -117,12 +119,39 @@ body {
     font-weight: 600;
 }
 
-#sair {
+.perfil {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    padding: 10px;
+    width: 210px;
+    color: #d10404;
+    font-weight: 600;
+    background: #19191a;
+}
+
+.perfil .icon {
+    width: auto;
+}
+
+.nome-cargo {
+    display: flex;
+    flex-direction: column;
+    h6 {
+        font-size: 14px;
+        color: white;
+        margin-bottom: 5px;
+    }
+    p {
+        font-size: 10px;
+        color: #7C7C8A;
+    }
+    margin-left: 15px;
+    margin-right: 14px;
 }
 
 .link {
@@ -484,17 +513,17 @@ a {
 
 #listagem {
     background: rgb(12, 12, 12) 100%;
-    border-radius: 20px;
+    /* border-radius: 20px; */
 margin-left: 250px;
     padding: 60px 10px;
     width: 100% ;
-    max-width: 830px;
+    max-width: 100%;
     /* padding: 35px; */
-  box-shadow: -2px 4px 21px 4px #000000;
+  /* box-shadow: -2px 4px 21px 4px #000000; */
     height: auto;
-    max-height: 650px;
-   margin-top: 60px;
-   margin-bottom: 10px;
+    max-height: 100%;
+   /* margin-top: 60px; */
+   /* margin-bottom: 10px; */
 }
 
 #titulo-hospital{
@@ -691,7 +720,7 @@ border-top-right-radius: 8px;
         padding-top: 10px;
         padding-left: 10px;
         width: 100%;
-        height: 18%;
+        height: auto;
         background: rgb(12, 12, 12) 100%;
         z-index: 999;
         opacity: 0;
@@ -707,12 +736,17 @@ border-top-right-radius: 8px;
         justify-content: left;
         gap: 20px;
           margin-left: 40px;
+        margin-bottom: 10px;
+          
     }
 
     .nav-menu a {
         color: #b3b3b3;
         text-decoration: none;
         font-size: 15px;
+        display: flex;
+        flex-direction: row;
+        font-weight: bold;
     
     }
 
@@ -738,19 +772,16 @@ border-top-right-radius: 8px;
     width: 700px;
 }
 
-#listagem {
+/* #listagem {
     background: rgb(12, 12, 12) 100%;
     border-radius: 12px;
 margin-left: 0;
     padding: 60px 10px;
-    /* width: 100%; */
     max-width: 650px;
-    /* padding: 35px; */
   box-shadow: 0px 4px 20px 4px #000000;
     height: 830px;
    margin-top: 60px;
-   /* margin-bottom: 10px; */
-}
+} */
 .colunas{
     width: 100%;
     overflow-x: auto;
@@ -850,21 +881,19 @@ margin-left: 0;
     background-color: #0c5ec9;
 }
 
-#listagem {
+/* #listagem {
     background: rgb(12, 12, 12) 100%;
     border-radius: 12px;
     max-height: 500px;
     padding: 60px 10px;
-    /* width: 100%; */
     max-width:830px ;
-    /* padding: 35px; */
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
     height: 650px;
    margin-top: 60px;
    margin-left: 0;
 
 }
-
+ */
 
 
 }
@@ -931,7 +960,7 @@ margin-left: 0;
         padding-top: 10px;
         padding-left: 10px;
         width: 100%;
-        height: 15%;
+        height: auto;
         background: rgb(12, 12, 12) 100%;
         z-index: 999;
         opacity: 0;
@@ -985,20 +1014,18 @@ margin-left: 0;
     flex: 1;
 }
 
-#listagem {
+/* #listagem {
     background: rgb(12, 12, 12) 100%;
     border-radius: 12px;
 
     padding: 60px 10px;
     width: 95%;
-    /* width: auto; */
-    /* max-width: 500px; */
-    /* padding: 35px; */
+
   box-shadow: 0px 4px 20px #000000;
     height: 600px;
    margin-top: 60px;
    margin-bottom: 60px;
-}
+} */
 .colunas{
     width: 100%;
     overflow-x: auto;
@@ -1115,6 +1142,18 @@ body > div:not(#sidebar) {
     box-shadow: none;
 }
 
+#listagem {
+    margin: 0;
+    padding: 40px 60px;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+}
+
 @media (max-width: 1200px) {
 
     body > div:not(#sidebar) {
@@ -1125,6 +1164,13 @@ body > div:not(#sidebar) {
 
     #listaUsuarios {
         width: auto;
+        margin: 0;
+    }
+
+    #listagem {
+        width: auto;
+        max-width: none;
+        height: auto;
         margin: 0;
     }
 }

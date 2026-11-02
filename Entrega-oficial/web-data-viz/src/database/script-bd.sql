@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS empresa (
     razao_social VARCHAR(200) NOT NULL,
     cnpj CHAR(14) NOT NULL,
     CONSTRAINT uk_cnpj UNIQUE (cnpj)
-
 );
 
 CREATE TABLE IF NOT EXISTS usuario (
@@ -14,10 +13,12 @@ CREATE TABLE IF NOT EXISTS usuario (
     nome VARCHAR(40) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    cargo VARCHAR(20) NOT NULL DEFAULT "Gestor",
+    cargo VARCHAR(20) NOT NULL DEFAULT 'Gestor',
     fk_empresa INT NOT NULL,
-    CONSTRAINT fk_usuario_empresa FOREIGN KEY (fk_empresa) 
-        REFERENCES empresa(id) ON DELETE CASCADE
+    CONSTRAINT fk_usuario_empresa
+        FOREIGN KEY (fk_empresa)
+        REFERENCES empresa(id)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS endereco (
@@ -28,28 +29,30 @@ CREATE TABLE IF NOT EXISTS endereco (
     complemento VARCHAR(100),
     estado CHAR(2) NOT NULL,
     municipio VARCHAR(50) NOT NULL
-
 );
-
 
 CREATE TABLE IF NOT EXISTS hospital (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(45),
     fk_endereco INT NOT NULL,
-    CONSTRAINT fk_hospital_endereco FOREIGN KEY (fk_endereco)
+    data_cadastro DATE DEFAULT (CURRENT_DATE),
+    CONSTRAINT fk_hospital_endereco
+        FOREIGN KEY (fk_endereco)
         REFERENCES endereco(id)
 );
-
 
 CREATE TABLE IF NOT EXISTS equipamento (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fk_empresa INT NOT NULL,
     mac_address VARCHAR(17) NOT NULL UNIQUE,
     status_conexao VARCHAR(20) DEFAULT 'Offline',
-    CONSTRAINT fk_equipamento_empresa FOREIGN KEY (fk_empresa) 
-        REFERENCES empresa(id),
+    situacao VARCHAR(20) DEFAULT 'Normal',
     fk_hospital INT NOT NULL,
-    CONSTRAINT fk_equipamento_hospital FOREIGN KEY (fk_hospital)
+    CONSTRAINT fk_equipamento_empresa
+        FOREIGN KEY (fk_empresa)
+        REFERENCES empresa(id),
+    CONSTRAINT fk_equipamento_hospital
+        FOREIGN KEY (fk_hospital)
         REFERENCES hospital(id)
 );
 
@@ -63,37 +66,54 @@ CREATE TABLE IF NOT EXISTS equip_comp (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fk_equipamento INT NOT NULL,
     fk_componente INT NOT NULL,
-    limite DECIMAL(10,2) NOT NULL,
-    situacao VARCHAR(100) DEFAULT 'Normal',
-    CONSTRAINT fk_equip_comp_equipamento FOREIGN KEY (fk_equipamento) 
-        REFERENCES equipamento(id),
-    CONSTRAINT fk_equip_comp_componente FOREIGN KEY (fk_componente) 
+    limite DECIMAL(10,2) DEFAULT NULL,
+    limite_minimo DECIMAL(10,2) DEFAULT NULL,
+    limite_maximo DECIMAL(10,2) DEFAULT NULL,
+    situacao TINYINT DEFAULT 0,
+    CONSTRAINT fk_equip_comp_equipamento
+        FOREIGN KEY (fk_equipamento)
+        REFERENCES equipamento(id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_equip_comp_componente
+        FOREIGN KEY (fk_componente)
         REFERENCES componente_monitorado(id),
-    CONSTRAINT uk_equipamento_componente UNIQUE (fk_equipamento, fk_componente)
+    CONSTRAINT uk_equipamento_componente
+        UNIQUE (fk_equipamento, fk_componente)
 );
 
-INSERT INTO empresa (razao_social, cnpj, id) VALUES 
-('VMI Médica', 00000000000001, NULL);
+INSERT INTO empresa (razao_social, cnpj)
+VALUES
+('VMI Médica', '00000000000001');
 
-INSERT INTO usuario (nome, email, senha, cargo, fk_empresa) VALUES 
+INSERT INTO usuario (nome, email, senha, cargo, fk_empresa)
+VALUES
 ('Helena Costa', 'helena.gestor@empresa.com', 'Gest@1234', 'Gestor', 1),
 ('Luiza Macedo', 'luiza.tec@gmail.com', 'Tec@1234', 'Técnico', 1);
 
-INSERT INTO endereco (cep, logradouro, numero, complemento, estado, municipio) VALUES 
+INSERT INTO endereco (
+    cep, logradouro, numero, complemento, estado, municipio
+)
+VALUES
 ('01001000', 'Praça da Sé', 100, 'Bloco A', 'SP', 'São Paulo');
 
-INSERT INTO hospital (nome, fk_endereco) values 
-("Hospital Santa Marcelina", 1);
+INSERT INTO hospital (nome, fk_endereco)
+VALUES
+('Hospital Santa Marcelina', 1);
 
-INSERT INTO equipamento (fk_empresa, mac_address, status_conexao, fk_hospital) VALUES 
-(1, "68:17:29:82:ae:5b", "Online", 1);
+INSERT INTO equipamento (
+    fk_empresa, mac_address, status_conexao, situacao, fk_hospital
+)
+VALUES
+(1, 'EC:91:61:8C:2F:07', 'Online', 'Normal', 1);
 
-INSERT INTO componente_monitorado (nome, tipo_valor) VALUES 
-('CPU', 'porcentagem'),
-('RAM', 'porcentagem'),
-('Disco', 'Gigabyte');
-
-INSERT INTO equip_comp (fk_equipamento, fk_componente, limite, situacao) VALUES 
-(1, 1, 85.50, 'ativo'),
-(1, 2, 85.50, 'ativo'),
-(1, 3, 85.50, 'inativo');
+INSERT INTO componente_monitorado (nome, tipo_valor) VALUES
+('CPU usada', '%'),
+('CPU frequencia', 'GHz'),
+('Processos CPU', 'processos'),
+('RAM usada', '%'),
+('Disco usado', '%'),
+('Bytes recebidos', 'bytes'),
+('Bytes enviados', 'bytes'),
+('Erros saida', 'erros'),
+('Erros entrada', 'erros'),
+('Pacotes descartados', 'pacotes');

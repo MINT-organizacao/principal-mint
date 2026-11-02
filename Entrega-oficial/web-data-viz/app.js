@@ -37,7 +37,8 @@ app.use("/equipComps", equipCompRouter);
 app.use("/enderecos", enderecoRouter);
 app.use("/componentesMonitorados", componenteMonitoradoRouter);
 
-app.listen(PORTA_APP, function () {
+if (require.main === module){
+      app.listen(PORTA_APP, function () {
     console.log(`
  /$$      /$$ /$$$$$$ /$$   /$$ /$$$$$$$$
 | $$$    /$$$|_  $$_/| $$$ | $$|__  $$__/
@@ -50,3 +51,6 @@ app.listen(PORTA_APP, function () {
 \n                                                                            
       .: http://${HOST_APP}:${PORTA_APP} :.
 `)});
+}
+
+module.exports = app;

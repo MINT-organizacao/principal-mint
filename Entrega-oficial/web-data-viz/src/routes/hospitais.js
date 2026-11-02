@@ -16,6 +16,10 @@ router.get("/buscarPorId/:id", function (req, res) {
     hospitalController.buscarPorId(req, res);
 });
 
+router.put("/atualizar", function (req, res) {
+    hospitalController.atualizar(req, res);
+});
+
 router.delete("/deletar/:id", function (req, res) {
     hospitalController.deletar(req, res);
 });

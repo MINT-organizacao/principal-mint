@@ -15,4 +15,9 @@ router.get("/listar", function (req, res) {
 router.delete("/deletar/:id", function (req, res) {
     equipCompController.deletar(req, res);
 });
+router.put("/salvar/:id", function (req, res) {
+    equipCompController.salvar(req, res);
+});
 module.exports = router;
+
+console.log("ROTAS EQUIP_COMP CARREGADAS");

@@ -15,4 +15,9 @@ router.get("/listar", function (req, res) {
 router.delete("/deletar/:id", function (req, res) {
     equipamentoController.deletar(req, res);
 });
+
+router.put("/atualizarStatus/:id", function (req, res) {
+    equipamentoController.atualizarStatus(req, res);
+});
+
 module.exports = router;
