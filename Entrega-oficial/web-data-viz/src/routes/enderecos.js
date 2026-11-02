@@ -12,6 +12,10 @@ router.get("/listar", function (req, res) {
     enderecoController.listar(req, res);
 });
 
+router.put("/atualizar", function (req, res) {
+    enderecoController.atualizar(req, res);
+});
+
 router.delete("/deletar/:id", function (req, res) {
     enderecoController.deletar(req, res);
 });
