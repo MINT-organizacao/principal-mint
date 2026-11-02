@@ -1,4 +1,5 @@
 var database = require("../database/config")
+var equipCompModel = require("./equipCompModel");
 
 function cadastrar(fk_empresa, mac_address, fk_hospital){
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function cadastrar():", fk_empresa, mac_address, fk_hospital);
@@ -14,7 +15,14 @@ function cadastrar(fk_empresa, mac_address, fk_hospital){
 
 function listar() {
     console.log("function listar():");
-    var instrucaoSql = `SELECT * FROM equipamento;
+            var instrucaoSql = `SELECT 
+                    equipamento.id,
+                    equipamento.mac_address,
+                    equipamento.status_conexao,
+                    equipamento.situacao,
+                    equipamento.fk_hospital,
+                    hospital.nome AS nome_hospital
+            FROM equipamento INNER JOIN hospital ON equipamento.fk_hospital = hospital.id;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -23,20 +31,40 @@ function listar() {
 }
 
 
-function deletar(id){
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function deletar():", id);
+function deletar(id) {
+    console.log("Excluindo equipamento:", id);
+
+    return equipCompModel.deletar(id)
+        .then(function () {
+
+            var instrucaoSql = `
+                DELETE FROM equipamento
+                WHERE id = '${id}';
+            `;
+
+            console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
+            return database.executar(instrucaoSql);
+        });
+}
+
+function atualizarStatus(id, status_conexao) {
+    console.log("Atualizando status do equipamento:", id, status_conexao);
 
     var instrucaoSql = `
-        DELETE FROM equipamento
-        WHERE id = '${id}';
+        UPDATE equipamento
+        SET status_conexao = '${status_conexao}'
+        WHERE id = ${id};
     `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql);
 
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
+    return database.executar(instrucaoSql);
 }
 
 module.exports = {
     cadastrar,
     listar,
-    deletar
+    deletar,
+    atualizarStatus
 }

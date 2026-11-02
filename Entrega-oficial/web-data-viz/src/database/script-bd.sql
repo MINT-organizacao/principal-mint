@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS hospital (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(45),
     fk_endereco INT NOT NULL,
+    data_cadastro DATE DEFAULT(CURRENT_DATE),
     CONSTRAINT fk_hospital_endereco FOREIGN KEY (fk_endereco)
         REFERENCES endereco(id)
 );
@@ -65,6 +66,8 @@ CREATE TABLE IF NOT EXISTS equip_comp (
     fk_componente INT NOT NULL,
     limite DECIMAL(10,2) NOT NULL,
     situacao VARCHAR(100) DEFAULT 'Normal',
+    limite_min DECIMAL(10,2),
+    limite_max DECIMAL(10,2) NOT NULL,
     CONSTRAINT fk_equip_comp_equipamento FOREIGN KEY (fk_equipamento) 
         REFERENCES equipamento(id),
     CONSTRAINT fk_equip_comp_componente FOREIGN KEY (fk_componente) 
