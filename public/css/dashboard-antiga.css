@@ -1,0 +1,824 @@
+/* ==============================================GERAL================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    min-height: 100%;
+    width: 100%;
+    background-image:linear-gradient(rgba(3, 3, 3, 0.7), rgba(0, 0, 0, 0.80)), url('../assets/img/imagem_funfo_desfocada.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    display: flex;
+    flex-direction: row;
+}
+
+
+/* ==============================================SIDEBAR============================================== */
+
+#sidebar {
+    width: 260px;
+    height: 100%;
+    background: rgb(12, 12, 12) 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px;
+    padding-bottom: 40px;
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: self-start;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    a {
+        color: rgba(255, 255, 255, 0.521);
+        text-decoration: none;
+        font-weight: 400;
+    }
+    overflow-x: hidden;
+}
+
+.linha {
+    border-style: solid;
+    border-width: 0.5px 0px 0px 0px;
+    border-color: #252525;
+    margin-top: 20px;
+    width: 210px;
+}
+
+.logoSide {
+    margin-bottom: 30px;
+}
+
+.logoSide .logo-md {
+    display: block;
+    width: 140px;
+    height: 35px;
+}
+
+.logoSide h2 {
+    font-size: 18px;
+}
+
+.logoSide p {
+    font-size: 12px;
+    opacity: 0.8;
+    padding-top: 10px;
+    font-weight: 700;
+    color: #7C7C8A;
+    margin-left: 5px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu .ativo {
+    background-color: #d10404;
+    border-color: none;
+    color: white;
+    font-weight: 600;
+}
+
+.perfil {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border:1px solid #2a2a30;
+    border-radius: 8px;
+    padding: 10px;
+    width: 210px;
+    color: #d10404;
+    font-weight: 600;
+    background: #19191a;
+}
+
+.icon {
+    width: 19px;
+    height: auto;
+    display: block;
+    color: white;
+}
+
+.perfil .icon {
+    width: auto;
+}
+
+.nome-cargo {
+    display: flex;
+    flex-direction: column;
+    h6{
+        font-size: 14px;
+        color: white;
+        margin-bottom: 5px;
+    }
+    p{
+        font-size: 10px;
+        color: #7C7C8A;
+    }
+    margin-left: 15px;
+    margin-right: 14px;
+}
+
+#sair {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid #3f0101;
+    border-radius: 8px;
+    padding: 10px;
+    width: 210px;
+    color: #d10404;
+    font-weight: 600;
+}
+
+#sair span {
+      margin-left: 15px;
+}
+
+/* ==============================================HEADER (MOBILE)====================================== */
+
+.logo-sm {
+    display: none;
+}
+
+.header {
+    display: none;
+}
+
+#check-nav-menu {
+    display: none;
+}
+
+
+/* ==============================================CONTAINER============================================ */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    margin-left: 290px;
+    position: relative;
+}
+
+.dash {
+    flex: 1;
+    min-width: 0;
+    margin-right: 30px;
+    padding: 30px 0 40px 0;
+    gap: 20px;
+}
+
+/* ===================================================== DASHBOARD ===================================================== */
+
+.dash-kpi,
+.dash-card {
+    border-radius: 14px;
+    border: 1px solid #232328;
+    background:rgb(18, 18, 18) 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-topo,
+.dash-kpi-topo,
+.dash-card-topo {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+
+.dash-topo {
+    gap: 20px;
+}
+
+.dash-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #d10404;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.dash-tag,
+.dash-btn.critico-btn,
+.dash-aviso-icone {
+    background-color: #3f0101;
+    color: #ff4d4d;
+    cursor:auto;
+}
+
+.dash-topo h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.dash-acoes {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dash-btn {
+    padding: 9px 14px;
+    border: 1px solid #2a2a30;
+    background-color: #151515;
+    color: #e8e7e7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.download {
+    margin-right: 5px;
+    background-color: #1d1d22;
+}
+
+.dash-btn.critico-btn {
+    border-color: #d10404;
+}
+
+
+#filtrar_hospital,
+#filtrar_terminal {
+    font-size: 13px;
+    color: #c7c7c7;
+    border-radius: 20px;
+    background-color: #1d1d22;
+    border: none;
+    font-weight: 600;
+    appearance: none;
+    background-image: url(../assets/img/filtro.png);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px; 
+    padding: 10px 45px 10px 20px; 
+    cursor: pointer;
+    width: auto;
+}
+
+#filtrar_gargalo_hospital{
+    font-size: 13px;
+    color: #c7c7c7;
+    border-radius: 20px;
+    background-color: #1d1d22;
+    border: none;
+    font-weight: 600;
+    appearance: none;
+    background-image: url(../assets/img/filtro.png);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px; 
+    padding: 10px; 
+    cursor: pointer;
+    width:auto;
+    height: 40px;
+}
+
+#filtrar_periodo {
+    border: 1px solid #2a2a30;
+    background-color: #151515;
+    color: #e8e7e7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     appearance: none;
+    background-image: url(../assets/img/filtro.png);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px; 
+    padding: 10px 45px 10px 20px; 
+    cursor: pointer;
+    width: auto;
+}
+
+#filtrar_terminal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- KPIs ---------- */
+
+.dash-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.dash-kpi {
+    position: relative;
+    min-width: 0;
+    padding: 22px 22px 26px 22px;
+    gap: 10px;
+}
+
+.dash-kpi-topo h4 {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #a0a0ad;
+    max-width: 300px;
+    line-height: 1.5;
+}
+
+.dash-kpi-icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-kpi-icone img {
+    width: 25px;
+    height: 25px;
+}
+
+.dash-kpi-icone.verde,
+.dash-kpi-barra.verde,
+.ponto.verde {
+    background-color: #13aa63;
+}
+
+.dash-kpi-icone.vermelho,
+.dash-kpi-barra.vermelho,
+.ponto.vermelho {
+    background-color: #ff1a1a;
+}
+
+.dash-kpi-icone.azul,
+.dash-kpi-barra.azul,
+.ponto.azul {
+    background-color: #4f5bff;
+}
+
+.dash-kpi-icone.laranja,
+.dash-kpi-barra.laranja,
+.ponto.laranja {
+    background-color: #F59E0B;
+}
+
+.dash-kpi-valor {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.dash-kpi-valor span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7C7C8A;
+}
+
+.dash-kpi-valor span.vermelho,
+.dash-item-num.vermelho strong {
+    color: #ff1a1a;
+}
+
+.dash-kpi-valor span.azul {
+    color: #4f5bff;
+}
+
+.dash-kpi-valor span.laranja {
+    color: #F59E0B;
+}
+
+.dash-kpi-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #a0a0ad;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.dash-kpi-barra {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 14px;
+    height: 5px;
+    border-radius: 3px;
+}
+
+/* ---------- LINHAS DE CARDS ---------- */
+.dash-linha {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.dash-card {
+    padding: 22px;
+    gap: 6px;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+}
+
+.dash-card-topo {
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.dash-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.dash-card p {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #7C7C8A;
+   
+}
+
+/* ---------- GRÁFICO DE LINHA ---------- */
+
+.dash-legenda-topo,
+.dash-legenda div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dash-legenda-topo,
+.dash-legenda {
+    font-size: 15px;
+    color: #c7c7c7;
+    font-weight: 500;
+}
+
+.dash-grafico {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    flex: 1;
+}
+
+/* ---------- ROSCA ---------- */
+
+.dash-rosca {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto 14px auto;
+}
+
+.texto-e-filtro {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+
+.dash-rosca-centro {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-rosca-centro strong {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.dash-rosca-centro span {
+    font-size: 15px;
+    color: #7C7C8A;
+}
+
+.dash-legenda {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    margin-bottom: 15px;
+}
+
+.ponto {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.ponto.laranja {
+    background-color: #F59E0B;
+}
+
+
+/* ---------- AVISO ---------- */
+
+.dash-aviso {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    padding:  14px;
+    border-radius: 10px;
+    border: 1px solid #2a2a30;
+    background: rgb(27, 27, 27) 100%;
+    margin-top: auto;
+}
+
+.dash-aviso-icone {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.dash-aviso h6 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* ---------- LISTAS (hospitais) ---------- */
+
+.dash-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+
+.dash-item,
+.dash-item-lista {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #26262b;
+    background:rgb(27, 27, 27) 100%;
+}
+
+.dash-item-info {
+    flex: 1;
+}
+
+.dash-item-info h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.grafico-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+
+.dash-item-info p,
+.dash-aviso p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #a0a0ad;
+}
+
+.dash-item-num {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    text-align: right;
+}
+
+.dash-item-num strong {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.dash-item-num span {
+    font-size: 13px;
+    color: #7C7C8A;
+    letter-spacing: 0.4px;
+}
+
+.dash-item-num.laranja strong {
+    color: #F59E0B;
+}
+
+.dash-item-num.verde strong {
+    color: #13aa63;
+}
+
+.dash-item-icone {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background-color: #26262e;
+    color: #8a93ff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dash-item-icone img {
+     width: 20px;
+    height: 20px;
+}
+
+/* ======================================== TABLET / TELAS MENORES ======================================== */
+
+@media (max-width: 1600px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 40px;
+        padding: 15px 50px 15px 50px;
+        background: rgb(12, 12, 12) 100%;
+
+        img {
+            width: 120px;
+        }
+
+        -webkit-box-shadow: 3px 9px 19px 2px #000000;
+        box-shadow: 3px 9px 19px 2px #00000060;
+        z-index: 999;
+    }
+
+    .header .logo-sm {
+        display: block;
+    }
+
+    .header .title {
+        left: 45px;
+        width: 70px;
+        font-size: 26px;
+    }
+
+    .btn-menu {
+        display: inline-block;
+        color: white;
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        margin-top: 65px;
+        padding-top: 10px;
+        padding-left: 10px;
+        width: 100%;
+        height: auto;
+        background: rgb(12, 12, 12) 100%;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .nav-menu ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+        gap: 20px;
+        margin-left: 40px;
+        margin-bottom: 10px;
+    }
+
+    .nav-menu a {
+        color: #b3b3b3;
+        text-decoration: none;
+        font-size: 15px;
+        display: flex;
+        flex-direction: row;
+        font-weight: bold;
+    }
+
+    #check-nav-menu:checked~.nav-menu {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .header .btn-header button {
+        width: 120px;
+        height: 30px;
+        font-size: 12px;
+        display: none;
+    }
+
+    #sidebar {
+        display: none;
+    }
+    
+    .container {
+        margin: 30px;
+    }
+}
+
+/* ======================================== CELULAR ======================================== */
+
+@media (max-width: 850px) {
+
+    .header {
+        z-index: 1;
+    }
+
+    .header .logo-sm {
+        width: 20%;
+        height: 15%;
+    }
+
+    .nav-menu {
+        margin-top: 60px;
+        height: auto;
+    }
+
+    .dash-topo {
+        flex-direction: column;
+    }
+
+    .dash-kpis {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-grafico {
+        height: 220px;
+    }
+
+    .dash-linha {
+        grid-template-columns: 1fr;
+    }
+}
