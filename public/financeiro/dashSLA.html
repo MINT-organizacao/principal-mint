@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINT | Dashboard Financeira</title>
+    <link rel="stylesheet" href="../css/dashSLA.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+
+        <div>
+            <div class="logoSide">
+                <img src="../assets/img/logo-horizontal.png" class="logo-md" alt="MINT">
+                <p>Monitoring & Infrastructure Technology</p>
+                <div class="linha"></div>
+            </div>
+
+            <ul class="menu">
+                <li class="ativo">
+                    <a href="../dashboard/cadastro-terminal.html">Terminais</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="perfil">
+            <img src="../assets/img/luiza.png" class="icon" alt="Perfil">
+
+            <div class="nome-cargo">
+                <h6>Luiza Macedo</h6>
+                <p>Técnica</p>
+            </div>
+
+            <img src="../assets/img/sair.png"
+                 class="icon sair-icon"
+                 alt="Sair"
+                 onclick="sair()">
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO -->
+    <div class="pagina">
+
+        <main class="conteudo">
+
+            <!-- CABEÇALHO -->
+            <header class="cabecalho">
+
+                <div>
+                    <h1>Dashboard de SLAs</h1>
+                    <p>Utilize os indicadores e gráficos para a tomada de decisão.</p>
+                </div>
+
+                <div class="filtros">
+
+                    <select aria-label="EXPORTAR">
+                        <option>EXPORTAR</option>
+                        <option>PDF</option>
+                        <option>.xlsx</option>
+                        <option>.csv</option>
+                    </select>
+                </div>
+
+            </header>
+
+
+            <!-- KPIs -->
+            
+            <section class="indicadores">
+
+                <div class="cartao indicador">
+                    <span>Prejuízo no período</span>
+                    <strong class="vermelho" id="kpiPrejuizo">R$ XX</strong>
+                    <small>Valor acumulado no período</small>
+                </div>
+
+                <div class="cartao indicador">
+                    <span>SLAs cumpridas</span>
+                    <strong id="kpiCumprimento">XX%</strong>
+                    <small>Percentual de cumprimento</small>
+                </div>
+
+                <div class="cartao indicador">
+                    <span>SLAs quebradas</span>
+                    <strong id="kpiQuebradas">XX</strong>
+                    <small>Ocorrências no período</small>
+                </div>
+
+                <div class="cartao indicador">
+                    <span>SLA mais afetado</span>
+                    <strong id="kpiSlaAfetado">AAAA AAAAA</strong>
+                    <small>Maior número de ocorrências</small>
+                </div>
+
+            </section>
+
+
+
+            <!-- GRÁFICOS -->
+           
+<section class="graficos">
+
+    <!-- GRÁFICO DE PREVISÃO -->
+    <div class="cartao painel previsao" id="cardPrevisao">
+        <div class="titulo-painel">
+            <h2>Histórico e previsão de prejuízos</h2>
+        </div>
+
+        <div class="area-grafico">
+            <canvas id="graficoPrevisao"></canvas>
+        </div>
+    </div>
+
+    <!-- GRÁFICO DE HOSPITAIS -->
+    <div class="cartao painel hospitais" id="cardHospitais">
+        <div class="titulo-painel">
+            <h2>Prejuízo por hospital</h2>
+        </div>
+
+        <div class="area-grafico">
+            <canvas id="graficoHospitais"></canvas>
+        </div>
+    </div>
+
+    <!-- VISÃO INDIVIDUAL DO HOSPITAL -->
+    <div id="graficosIndividuais" style="display: none;">
+
+        <div class="topo-hospital">
+            <h2 id="nomeHospital">Hospital selecionado</h2>
+
+            <button onclick="voltarVisaoGeral()">
+                Voltar à visão geral
+            </button>
+        </div>
+
+        <div class="graficos-hospital">
+
+            <!-- CUMPRIMENTO DE SLA -->
+            <div class="cartao painel">
+                <div class="titulo-painel">
+                    <h2>Evolução do cumprimento de SLA</h2>
+                </div>
+
+                <div class="area-grafico">
+                    <canvas id="graficoCumprimento"></canvas>
+                </div>
+            </div>
+
+            <!-- PREJUÍZO MENSAL -->
+            <div class="cartao painel">
+                <div class="titulo-painel">
+                    <h2>
+                        Evolução mensal ·
+                        <span id="tituloHospital"></span>
+                    </h2>
+                </div>
+
+                <div class="area-grafico">
+                    <canvas id="graficoMensalHospital"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+ 
+
+
+            <!-- PRÓXIMOS PASSOS -->
+
+<!-- PRÓXIMOS PASSOS -->
+<section class="decisoes">
+
+    <div class="titulo-decisoes">
+        <h2>Próximos passos</h2>
+        <span>O que fazer primeiro</span>
+    </div>
+
+    <!-- ABAS -->
+    <div class="abas">
+        <button class="aba-ativa">Plano de ação</button>
+        <button>Divisão de SLAs</button>
+    </div>
+
+    <!-- CARDS -->
+    <div class="acoes">
+
+        <div class="acao">
+            <span class="prioridade alta">Alta prioridade</span>
+
+            <h3>Diminuir o tempo de resolução</h3>
+
+            <p>
+                Identificar os chamados com maior tempo
+                de atendimento.
+            </p>
+
+            <strong>Analisar SLA de resolução</strong>
+        </div>
+
+        <div class="acao">
+            <span class="prioridade media">Média prioridade</span>
+
+            <h3>Monitorar terminais críticos</h3>
+
+            <p>
+                Acompanhar equipamentos com alertas
+                recorrentes.
+            </p>
+
+            <strong>Revisar terminais afetados</strong>
+        </div>
+
+        <div class="acao">
+            <span class="prioridade baixa">Baixa prioridade</span>
+
+            <h3>Revisar alertas frequentes</h3>
+
+            <p>
+                Investigar padrões de falhas e ajustar
+                limites.
+            </p>
+
+            <strong>Analisar histórico</strong>
+        </div>
+
+    </div>
+
+</section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@3.1.0/dist/chartjs-chart-treemap.min.js"></script>
+    <script src="dashSLA.js"></script>
+
+</body>
+</html>

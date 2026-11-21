@@ -1,0 +1,672 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080809;
+    color: #f5f5f5;
+}
+
+/* SIDEBAR */
+
+#sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #0c0c0c;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.logoSide {
+    margin-bottom: 30px;
+}
+
+.logoSide .logo-md {
+    display: block;
+    width: 140px;
+    height: auto;
+}
+
+.logoSide p {
+    font-size: 12px;
+    color: #7c7c8a;
+    font-weight: 700;
+    margin: 10px 0 0 5px;
+}
+
+.linha {
+    border-top: 1px solid #252525;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.menu li {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.menu li.ativo {
+    background: #d10404;
+    font-weight: 600;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    width: 100%;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    background: #19191a;
+}
+
+.perfil .icon {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.nome-cargo {
+    display: flex;
+    flex-direction: column;
+    margin: 0 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.nome-cargo h6 {
+    font-size: 12px;
+    color: white;
+    margin: 0 0 5px;
+}
+
+.nome-cargo p {
+    font-size: 10px;
+    color: #7c7c8a;
+    margin: 0;
+}
+
+.perfil .sair-icon {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* ESTRUTURA */
+
+.pagina {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+.conteudo {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-height: 65px;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    color: white;
+}
+
+p {
+    margin: 0;
+    color: #92929b;
+    font-size: 12px;
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+}
+
+select {
+    padding: 10px 12px;
+    background: #171719;
+    color: white;
+    border: 1px solid #303036;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* CARDS */
+
+.cartao {
+    background: #151517;
+    border: 1px solid #2b2b30;
+    border-radius: 9px;
+}
+
+/* KPIs */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.indicador {
+    padding: 17px;
+    min-width: 0;
+}
+
+.indicador span {
+    display: block;
+    color: #9999a3;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.indicador strong {
+    display: block;
+    font-size: 25px;
+    color: white;
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+}
+
+.indicador small {
+    display: block;
+    color: #92929b;
+    font-size: 11px;
+}
+
+.indicador .vermelho {
+    color: #d10404;
+}
+
+.indicador .verde {
+    color: #35c88a;
+}
+
+/* GRÁFICOS */
+
+.graficos {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.painel {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    min-width: 0;
+}
+
+.titulo-painel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 15px;
+    color: #f5f5f5;
+}
+
+.titulo-painel small {
+    color: #92929b;
+    font-size: 10px;
+}
+
+.area-grafico {
+    position: relative;
+    height: 350px;
+    min-width: 0;
+}
+
+.area-grafico canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* PRÓXIMOS PASSOS */
+
+
+/* PRÓXIMOS PASSOS */
+
+.decisoes {
+    background: #151517;
+    border: 1px solid #2b2b30;
+    border-radius: 9px;
+    padding: 17px;
+    width: 100%;
+}
+
+/* TÍTULO */
+
+.titulo-decisoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.titulo-decisoes h2 {
+    font-size: 15px;
+    color: #f5f5f5;
+    margin: 0;
+}
+
+.titulo-decisoes span {
+    font-size: 10px;
+    color: #92929b;
+}
+
+/* ABAS */
+
+.abas {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 13px;
+}
+
+.abas button {
+    background: #242428;
+    color: #a6a6af;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 13px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.abas .aba-ativa {
+    background: #d10404;
+    color: white;
+}
+
+/* CARDS */
+
+.acoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* Quando houver 4 cards */
+.acoes:has(.acao:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+    .acoes,
+    .acoes:has(.acao:nth-child(4)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .acoes,
+    .acoes:has(.acao:nth-child(4)) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.acao {
+    background: #1c1c20;
+    border: 1px solid #303036;
+    border-radius: 7px;
+    padding: 13px;
+    min-width: 0;
+}
+
+/* PRIORIDADES */
+
+.prioridade {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.alta {
+    color: #ff525b;
+}
+
+.media {
+    color: #f6bd4a;
+}
+
+.baixa {
+    color: #f6bd4a;
+}
+
+/* TEXTOS DOS CARDS */
+
+.acao h3 {
+    font-size: 13px;
+    color: white;
+    margin: 10px 0 8px;
+}
+
+.acao p {
+    font-size: 11px;
+    color: #a6a6af;
+    min-height: 25px;
+    margin: 0;
+}
+
+.acao strong {
+    display: block;
+    font-size: 12px;
+    color: white;
+    margin-top: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .acoes {
+        grid-template-columns: 1fr;
+    }
+
+    .abas {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* CARDS DE AÇÃO */
+
+.acoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.acao {
+    background: #1c1c20;
+    border: 1px solid #303036;
+    border-radius: 7px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.prioridade {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.alta {
+    color: #d10404;
+}
+
+.media {
+    color: #f6bd4a;
+}
+
+.acao h3 {
+    font-size: 13px;
+    margin: 10px 0 8px;
+    color: white;
+}
+
+.acao p {
+    font-size: 11px;
+    color: #a6a6af;
+    min-height: 25px;
+}
+
+.acao strong {
+    display: block;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+    #sidebar {
+        width: 210px;
+        padding: 30px 15px;
+    }
+
+    .pagina {
+        margin-left: 210px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    #sidebar {
+        display: none;
+    }
+
+    .pagina {
+        margin-left: 0;
+    }
+
+    .cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .acoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* BARRA DE PROGRESSO DOS SLAs */
+
+.acao {
+    display: flex;
+    flex-direction: column;
+}
+
+.acao .prioridade {
+    align-self: flex-start;
+}
+
+.progresso-sla {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.progresso-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #f5f5f5;
+}
+
+.barra-sla {
+    width: 100%;
+    height: 7px;
+    background: #35353b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: #d10404;
+    border-radius: 10px;
+}
+
+
+/* VISÃO INDIVIDUAL */
+
+#graficosIndividuais {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+.topo-hospital {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.topo-hospital h2 {
+    color: white;
+    font-size: 16px;
+}
+
+.topo-hospital button {
+    background-color: #d10404;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+.topo-hospital button:hover {
+    background-color: #a50000;
+}
+
+.graficos-hospital {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.graficos-hospital .painel {
+    min-width: 0;
+}
+
+.graficos-hospital .area-grafico {
+    height: 300px;
+    position: relative;
+}
+
+@media (max-width: 900px) {
+    .graficos-hospital {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+#graficosIndividuais {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+.graficos-hospital {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.graficos-hospital .painel {
+    min-width: 0;
+    height: 380px;
+}
+
+.graficos-hospital .area-grafico {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+}
+
+.graficos-hospital canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+.legenda-prejuizo {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.barra-cores {
+    height: 9px;
+    width: 100%;
+    border-radius: 5px;
+    background: linear-gradient(
+        to right,
+        #16961d,
+        #7fa12c,
+        #e7ab3a,
+        #f3623e,
+        #d10404
+    );
+}
+
+.legenda-texto {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #999;
+}
+
+
+
+
