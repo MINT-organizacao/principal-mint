@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo Componentes Terminal</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/dashboard-consumo-componentes.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+    <input type="checkbox" id="check-nav-menu">
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="../dashboard/cadastro-terminal.html">TERMINAL</a></li>
+        <li><a href="../index.html" onclick="sair()">SAIR</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="sidebar">
+    <div>
+      <div class="logoSide">
+        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+
+        <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href="">
+          <li class="ativo">Terminais</li>
+        </a>
+        
+      </ul>
+    </div>
+    <div class="perfil">
+      <img src="../assets/img/luiza.png" class="icon">
+      <div class="nome-cargo">
+        <h6>Luiza Macedo</h6>
+        <p>Tecnica</p>
+      </div>
+      <img src="../assets/img/sair.png" class="icon" onclick="sair()">
+    </div>
+    
+  </div>
+
+  <main class="consumo-page">
+    <header class="consumo-header">
+      <div class="consumo-header__text">
+        <h1>Consumo dos componentes do <span id="terminal_titulo">Terminal TA-014</span></h1>
+        <p id="hospital_header">Hospital São Lucas</p>
+        <p>Última captura: <span id="horario_ultima_captura">14:50</span></p>
+      </div>
+      <a href="../dashboard/telaTerminais.html" class="consumo-back">← Consoles com alerta</a>
+    </header>
+
+    <div class="consumo-layout">
+      <aside class="consumo-components" aria-label="Componentes do terminal">
+        <h2 class="consumo-section-title">Componentes que precisam de atenção</h2>
+        <div class="consumo-card-list" id="componentes-alerta"></div>
+
+        <section class="consumo-healthy">
+          <button class="consumo-healthy-toggle" id="toggle-saudaveis" type="button" aria-expanded="false" aria-controls="componentes-saudaveis">
+            Componentes saudáveis (<span id="quantidade-saudaveis">2</span>)
+          </button>
+          <div class="consumo-card-list consumo-healthy-list" id="componentes-saudaveis" hidden></div>
+        </section>
+      </aside>
+
+      <section class="consumo-chart-panel" aria-label="Detalhes do componente selecionado">
+        <div class="consumo-chart-heading">
+          <h2 id="grafico-titulo">Rede</h2>
+          <span class="consumo-status" id="grafico-status">Acima do limite</span>
+        </div>
+
+        <div class="consumo-chart-stats">
+          <div class="consumo-stat">
+            <span>Captura atual</span>
+            <strong id="grafico-captura">2.1 % perda</strong>
+          </div>
+          <div class="consumo-stat">
+            <span>Primeiro alerta (10h)</span>
+            <strong id="grafico-primeiro-alerta">14:10</strong>
+          </div>
+          <div class="consumo-stat">
+            <span>Último alerta</span>
+            <strong id="grafico-ultimo-alerta">14:50</strong>
+          </div>
+        </div>
+
+        <p class="consumo-chart-caption">Últimas 12 capturas · tracejado = limite</p>
+        <div class="consumo-plot">
+          <canvas id="grafico-consumo" role="img" aria-label="Histórico de consumo do componente selecionado"></canvas>
+          <span class="consumo-limit-label" id="grafico-limite-label">limite 1</span>
+        </div>
+
+        <p class="consumo-more-caption">Outras informações</p>
+        <div class="consumo-chart-footer">
+          <div class="consumo-stat">
+            <span id="grafico-info-label-1">Latência média</span>
+            <strong id="grafico-info-1">84 ms</strong>
+          </div>
+          <div class="consumo-stat">
+            <span id="grafico-info-label-2">Vazão</span>
+            <strong id="grafico-info-2">12 Mbps</strong>
+          </div>
+          <div class="consumo-stat">
+            <span id="grafico-info-label-3">Reconexões (1h)</span>
+            <strong id="grafico-info-3">4</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const terminal = {
+      nome: "Terminal TA-014",
+      hospital: "Hospital São Lucas",
+      ultimaCaptura: "14:50",
+      componentes: [{
+        nome: "Rede",
+        unidade: "% perda",
+        valor: 2.1,
+        limite: 1,
+        alertas: 4,
+        saudavel: false,
+        primeiroAlerta: "14:10",
+        ultimoAlerta: "14:50",
+        eixoY: "Perda de pacotes (% perda)",
+        capturas: [0.2, 0.3, 0.2, 0.4, 0.3, 0.5, 1.2, 1.5, 1.8, 2.0, 2.2, 2.1],
+        horarios: ["13:00", "13:10", "13:20", "13:30", "13:40", "13:50", "14:00", "14:10", "14:20", "14:30", "14:40", "14:50"],
+        info: ["84 ms", "12 Mbps", "4"],
+        infoLabels: ["Latência média", "Vazão", "Reconexões (1h)"]
+      },
+      {
+        nome: "Temp. CPU",
+        unidade: "°C",
+        valor: 82,
+        limite: 75,
+        alertas: 2,
+        saudavel: false,
+        primeiroAlerta: "14:30",
+        ultimoAlerta: "14:50",
+        eixoY: "Temperatura da CPU (°C)",
+        capturas: [64, 66, 65, 69, 68, 72, 76, 78, 80, 83, 84, 82],
+        horarios: ["13:00", "13:10", "13:20", "13:30", "13:40", "13:50", "14:00", "14:10", "14:20", "14:30", "14:40", "14:50"],
+        info: ["82 °C", "75 °C", "2"],
+        infoLabels: ["Temperatura atual", "Limite", "Alertas (10h)"]
+      },
+      {
+        nome: "RAM",
+        unidade: "%",
+        valor: 66,
+        limite: 80,
+        alertas: 0,
+        saudavel: true,
+        primeiroAlerta: "—",
+        ultimoAlerta: "—",
+        eixoY: "Utilização da RAM (%)",
+        capturas: [58, 60, 59, 62, 61, 64, 63, 65, 66, 64, 67, 66],
+        horarios: ["13:00", "13:10", "13:20", "13:30", "13:40", "13:50", "14:00", "14:10", "14:20", "14:30", "14:40", "14:50"],
+        info: ["66%", "80%", "0"],
+        infoLabels: ["Uso atual", "Limite", "Alertas (10h)"]
+      },
+      {
+        nome: "Disco",
+        unidade: "%",
+        valor: 62,
+        limite: 90,
+        alertas: 0,
+        saudavel: true,
+        primeiroAlerta: "—",
+        ultimoAlerta: "—",
+        eixoY: "Utilização do disco (%)",
+        capturas: [56, 57, 55, 59, 58, 60, 61, 60, 62, 61, 63, 62],
+        horarios: ["13:00", "13:10", "13:20", "13:30", "13:40", "13:50", "14:00", "14:10", "14:20", "14:30", "14:40", "14:50"],
+        info: ["62%", "90%", "0"],
+        infoLabels: ["Uso atual", "Limite", "Alertas (10h)"]
+      }
+    ]
+    };
+
+    const alertList = document.getElementById("componentes-alerta");
+    const healthyList = document.getElementById("componentes-saudaveis");
+    const healthyToggle = document.getElementById("toggle-saudaveis");
+    const healthyCount = document.getElementById("quantidade-saudaveis");
+    let componenteSelecionado = terminal.componentes[0];
+
+    function atualizarHeader() {
+      document.getElementById("terminal_titulo").textContent = terminal.nome;
+      document.getElementById("hospital_header").textContent = terminal.hospital;
+      document.getElementById("horario_ultima_captura").textContent = terminal.ultimaCaptura;
+    }
+
+    atualizarHeader();
+
+    function criarCard(componente) {
+      const card = document.createElement("button");
+      const saudavel = componente.saudavel;
+      const progresso = Math.min(componente.valor / componente.limite * 100, 100);
+      card.type = "button";
+      card.className = `consumo-card${saudavel ? " consumo-card--healthy" : ""}`;
+      card.dataset.componente = componente.nome;
+      card.setAttribute("aria-pressed", "false");
+      card.innerHTML = `
+        <span class="consumo-card__header">
+          <strong>${componente.nome}</strong>
+          <span class="consumo-status">${saudavel ? "Saudável" : "Acima do limite"}</span>
+        </span>
+        <span class="consumo-card__reading">
+          <strong>${componente.valor}</strong>
+          <span>${componente.unidade} · limite ${componente.limite}</span>
+        </span>
+        <span class="consumo-progress" aria-hidden="true" style="--progress: ${progresso}%">
+          <span></span>
+        </span>
+        <span class="consumo-card__alerts">
+          <span>Alertas (10h)</span>
+          <strong>${componente.alertas}</strong>
+        </span>
+        <span class="consumo-card__details">Ver detalhes →</span>
+      `;
+      card.addEventListener("click", () => selecionarComponente(componente));
+      return card;
+    }
+
+    terminal.componentes.filter((componente) => !componente.saudavel).forEach((componente) => {
+      alertList.appendChild(criarCard(componente));
+    });
+    terminal.componentes.filter((componente) => componente.saudavel).forEach((componente) => {
+      healthyList.appendChild(criarCard(componente));
+    });
+    healthyCount.textContent = terminal.componentes.filter((componente) => componente.saudavel).length;
+    healthyToggle.addEventListener("click", () => {
+      const expandido = healthyToggle.getAttribute("aria-expanded") === "true";
+      healthyToggle.setAttribute("aria-expanded", String(!expandido));
+      healthyList.hidden = expandido;
+      document.body.classList.toggle("consumo-saudaveis-abertos", !expandido);
+    });
+
+    const contextoGrafico = document.getElementById("grafico-consumo").getContext("2d");
+    const componenteInicial = terminal.componentes[0];
+    const grafico = new Chart(contextoGrafico, {
+      type: "line",
+      data: {
+        labels: componenteInicial.horarios,
+        datasets: [
+          {
+            label: "Medição",
+            data: componenteInicial.capturas,
+            borderColor: "#e5e5e5",
+            borderWidth: 3,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBorderWidth: 0,
+            pointBackgroundColor: componenteInicial.capturas.map((valor) => valor > componenteInicial.limite ? "#ff5a52" : "#e5e5e5"),
+            tension: 0.15
+          },
+          {
+            label: "Limite",
+            data: componenteInicial.horarios.map(() => componenteInicial.limite),
+            borderColor: "#f5a623",
+            borderWidth: 1.5,
+            borderDash: [8, 5],
+            pointRadius: 0,
+            pointHitRadius: 0,
+            tension: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { intersect: false, mode: "index" },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#242424",
+            titleColor: "#fff",
+            bodyColor: "#ddd",
+            borderColor: "#444",
+            borderWidth: 1,
+            displayColors: true,
+            callbacks: {
+              title: (items) => `Horário: ${items[0].label}`,
+              label: (context) => {
+                const valor = Number(context.parsed.y).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+                const nome = context.datasetIndex === 0 ? "Medição" : "Limite";
+                return `${nome}: ${valor} ${componenteSelecionado.unidade}`;
+              },
+              afterBody: (items) => {
+                const medicao = items.find((item) => item.datasetIndex === 0);
+                const acimaDoLimite = medicao.parsed.y > componenteSelecionado.limite;
+                return [
+                  `Status: ${acimaDoLimite ? "acima do limite" : "dentro do limite"}`,
+                  "Cada ponto representa uma captura a cada 10 minutos."
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            display: true,
+            title: {
+              display: true,
+              text: "Horário da captura",
+              color: "#b0b0b6",
+              font: { size: 12 }
+            },
+            ticks: {
+              color: "#a9bfd5",
+              maxTicksLimit: 6,
+              maxRotation: 0,
+              font: { size: 11 }
+            },
+            grid: { display: false },
+            border: { color: "#555" }
+          },
+          y: {
+            display: true,
+            title: {
+              display: true,
+              text: componenteInicial.eixoY,
+              color: "#b0b0b6",
+              font: { size: 12 }
+            },
+            ticks: {
+              color: "#b0b0b6",
+              font: { size: 11 },
+              callback: (valor) => {
+                const metrica = Number(valor).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+                return `${metrica} ${componenteSelecionado.unidade}`;
+              }
+            },
+            grid: { color: "rgba(255, 255, 255, 0.08)" },
+            border: { color: "#555" },
+            suggestedMin: 0,
+            suggestedMax: Math.max(componenteInicial.valor, componenteInicial.limite) * 1.25
+          }
+        }
+      }
+    });
+
+    function selecionarComponente(componente) {
+      componenteSelecionado = componente;
+      document.querySelectorAll(".consumo-card").forEach((card) => {
+        const selecionado = card.dataset.componente === componente.nome;
+        card.setAttribute("aria-pressed", String(selecionado));
+        card.querySelector(".consumo-card__details").textContent =
+          selecionado ? "Exibindo detalhes" : "Ver detalhes →";
+      });
+
+      document.getElementById("grafico-titulo").textContent = componente.nome;
+      const status = document.getElementById("grafico-status");
+      status.textContent = componente.saudavel ? "Saudável" : "Acima do limite";
+      status.classList.toggle("consumo-status--healthy", componente.saudavel);
+      document.getElementById("grafico-captura").textContent = `${componente.valor} ${componente.unidade}`;
+      document.getElementById("grafico-primeiro-alerta").textContent = componente.primeiroAlerta;
+      document.getElementById("grafico-ultimo-alerta").textContent = componente.ultimoAlerta;
+      document.getElementById("grafico-limite-label").textContent = `limite ${componente.limite}`;
+      componente.info.forEach((valor, index) => {
+        document.getElementById(`grafico-info-${index + 1}`).textContent = valor;
+        document.getElementById(`grafico-info-label-${index + 1}`).textContent = componente.infoLabels[index];
+      });
+
+      
+
+      grafico.data.labels = componente.horarios;
+      grafico.data.datasets[0].data = componente.capturas;
+      grafico.data.datasets[0].pointBackgroundColor = componente.capturas.map((valor) => (
+        valor > componente.limite ? "#ff5a52" : "#e5e5e5"
+      ));
+      grafico.data.datasets[1].data = componente.horarios.map(() => componente.limite);
+      grafico.options.scales.y.title.text = componente.eixoY;
+      grafico.options.scales.y.suggestedMax = Math.max(componente.valor, componente.limite) * 1.25;
+      grafico.update();
+      const limiteY = grafico.scales.y.getPixelForValue(componente.limite);
+      document.getElementById("grafico-limite-label").style.top =
+        `${limiteY / document.querySelector(".consumo-plot").clientHeight * 100}%`;
+    }
+
+    selecionarComponente(componenteInicial);
+  </script>
+</body>
+</html>
