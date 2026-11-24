@@ -5,6 +5,9 @@ function cadastrar(req, res) {
     // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
     var nome = req.body.nome;
     var tipo_valor = req.body.tipo_valor;
+    var biblioteca = req.body.biblioteca;
+    var comando = req.body.comando;
+    var identificador = req.body.identificador;
     
 
     // Faça as validações dos valores
@@ -12,6 +15,12 @@ function cadastrar(req, res) {
         res.status(400).send("Seu nome de componenteMonitorado está undefined!");
     } else if (tipo_valor == undefined) {
         res.status(400).send("Seu tipo_valor de componenteMonitorado está undefined!");
+    } else if(biblioteca == undefined) {
+        res.status(400).send("Sua biblioteca de componenteMonitorado está undefined!");
+    } else if(comando == undefined) {
+        res.status(400).send("Seu comando de componenteMonitorado está undefined!");
+    } else if(identificador == undefined) {
+        res.status(400).send("Seu identificador de componenteMonitorado está undefined!");
     } else {
 
         // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
