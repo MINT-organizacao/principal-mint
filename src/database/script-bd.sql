@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS equipamento (
     fk_empresa INT NOT NULL,
     mac_address VARCHAR(17) NOT NULL UNIQUE,
     status_conexao VARCHAR(20) DEFAULT 'Offline',
-    situacao VARCHAR(20) DEFAULT 'Normal',
+
     fk_hospital INT NOT NULL,
     CONSTRAINT fk_equipamento_empresa
         FOREIGN KEY (fk_empresa)
@@ -59,21 +59,23 @@ CREATE TABLE IF NOT EXISTS equipamento (
 CREATE TABLE IF NOT EXISTS componente_monitorado (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(200) NOT NULL,
-    tipo_valor VARCHAR(200) NOT NULL
+    tipo_valor VARCHAR(200) NOT NULL,
+    biblioteca VARCHAR(200) NOT NULL,
+    comando VARCHAR(500) NOT NULL,
+    identificador VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS equip_comp (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fk_equipamento INT NOT NULL,
     fk_componente INT NOT NULL,
-    limite DECIMAL(10,2) DEFAULT NULL,
-    limite_minimo DECIMAL(10,2) DEFAULT NULL,
-    limite_maximo DECIMAL(10,2) DEFAULT NULL,
-    situacao TINYINT DEFAULT 0,
+    
+    limite_min DECIMAL(10,2),
+    limite_max DECIMAL(10,2) NOT NULL,
+    situacao VARCHAR(100) DEFAULT 'ativo',
     CONSTRAINT fk_equip_comp_equipamento
         FOREIGN KEY (fk_equipamento)
-        REFERENCES equipamento(id)
-        ON DELETE CASCADE,
+        REFERENCES equipamento(id),
     CONSTRAINT fk_equip_comp_componente
         FOREIGN KEY (fk_componente)
         REFERENCES componente_monitorado(id),
