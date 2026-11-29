@@ -467,12 +467,6 @@ function filtrarTerminais() {
                     </div>
                 </div>
 
-                <h4>Componentes monitorados</h4>
-
-    <div class="lista-componentes-card">
-        ${montarComponentesCard(equipamento.id)}
-    </div>
-
                 <div class="terminal-acoes">
 
 <button
@@ -634,8 +628,8 @@ function montarComponentesCard(idTerminal) {
         return `
             <div class="componente-item">
                 <span>${item.nome_componente}</span>
-                <span class = "spanminimo">Mín: ${item.limite_minimo ?? "-"}</span>
-                <span class = "spanmaximo">Máx: ${item.limite_maximo ?? "-"}</span>
+                <span class = "spanminimo">Mín: ${item.limite_min ?? "-"}</span>
+                <span class = "spanmaximo">Máx: ${item.limite_max ?? "-"}</span>
             </div>
         `;
     }).join("");
@@ -660,8 +654,8 @@ async function abrirPopupComponentes(id) {
         .map(item => ({
             fk_componente: item.fk_componente,
             nome_componente: item.nome_componente,
-            limite_minimo: item.limite_minimo,
-            limite_maximo: item.limite_maximo
+            limite_min: item.limite_min,
+            limite_max: item.limite_max
         }));
 
     try {
@@ -719,8 +713,8 @@ function adicionarComponente() {
     componentesSelecionados.push({
         fk_componente: componente.id,
         nome_componente: componente.nome,
-        limite_minimo: minimo,
-        limite_maximo: maximo
+        limite_min: minimo,
+        limite_max: maximo
     });
 
     atualizarListaPopup();
@@ -761,8 +755,8 @@ function atualizarListaPopup() {
             <div class="componente-item">
                 <strong>${item.nome_componente}</strong>
 
-                <p>Mínimo: ${item.limite_minimo}</p>
-                <p>Máximo: ${item.limite_maximo}</p>
+                <p>Mínimo: ${item.limite_min}</p>
+                <p>Máximo: ${item.limite_max}</p>
 
                 <button type="button" onclick="removerComponente(${index})">
                     Remover
