@@ -19,7 +19,6 @@ function listar() {
                     equipamento.id,
                     equipamento.mac_address,
                     equipamento.status_conexao,
-                    equipamento.situacao,
                     equipamento.fk_hospital,
                     hospital.nome AS nome_hospital
             FROM equipamento INNER JOIN hospital ON equipamento.fk_hospital = hospital.id;
