@@ -332,7 +332,10 @@ function atualizarPlanoAcao(dados) {
     }
 }
 
+let dadosDashboard = null;
+
 function buscarDadosDashboard() {
+    
 
     fetch("/sla/dashboard/" + sessionStorage.ID_EMPRESA)
         .then(function (resposta) {
@@ -341,6 +344,8 @@ function buscarDadosDashboard() {
             }return resposta.json();
         })
         .then(function (dados) {
+             dadosDashboard = dados;
+
             criarGraficoPrevisao(dados);
             criarGraficoHospitais(dados);
             atualizarPlanoAcao(dados);
@@ -519,6 +524,44 @@ function atualizarCoresKpis(kpis) {
     } else {sla.classList.add("normal");}
 }
 
+function exportarExcel() {
+    if (dadosDashboard == null) {
+        alert("Os dados ainda não foram carregados.");
+        return;
+    }
+    let excel = XLSX.utils.book_new();
+
+    // indicadores
+    let indicadores = XLSX.utils.json_to_sheet([
+        dadosDashboard.kpis
+    ]);
+    // historico de custos
+    let historico = XLSX.utils.json_to_sheet(
+        dadosDashboard.historico_prejuizos
+    );
+    // previsao
+    let previsao = XLSX.utils.json_to_sheet(
+        dadosDashboard.previsao_prejuizos
+    );
+    // custos por hospital
+    let hospitais = XLSX.utils.json_to_sheet(
+        dadosDashboard.prejuizo_por_hospital
+    );
+    // custos por sla
+    let slas = XLSX.utils.json_to_sheet(
+        dadosDashboard.divisao_slas
+    );
+
+    // adiciona as abas no excel
+    XLSX.utils.book_append_sheet(excel, indicadores, "Indicadores");
+    XLSX.utils.book_append_sheet(excel, historico, "Histórico");
+    XLSX.utils.book_append_sheet(excel, previsao, "Previsão");
+    XLSX.utils.book_append_sheet(excel, hospitais, "Hospitais");
+    XLSX.utils.book_append_sheet(excel, slas, "SLAs");
+    // baixa o arquivo
+    XLSX.writeFile(excel, "Relatorio_Financeiro_MINT.xlsx");
+}
+
 
 buscarDadosDashboard();
 
@@ -526,6 +569,7 @@ setInterval(buscarDadosDashboard, 60000);
 
 
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="xx.js"></script>
 
 </body>
