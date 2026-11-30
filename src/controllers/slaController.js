@@ -2,7 +2,7 @@ var slaModel = require("../models/slaModel"); //importa a model
 
 async function buscarDashboard(req, res) {
 
-    let idEmpresa = 1;
+    let idEmpresa = req.params.idEmpresa;
 
     try {
         let dados = await slaModel.buscarDashboard(idEmpresa); // await espera a resposta sem dar erro
