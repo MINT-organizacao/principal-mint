@@ -117,6 +117,19 @@ body {
     cursor: pointer;
 }
 
+.foto-perfil {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
 /* ESTRUTURA */
 
 .pagina {
