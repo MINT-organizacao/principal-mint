@@ -10,9 +10,6 @@
   ```
   bucket-gold/jira/dashboard-gestor/empresa_<id>.json
   ```
-- `package.json` ganhou `@aws-sdk/client-s3` para ler esse objeto.
-- `GET /dashboard/dados/:idEmpresa` hoje responde **200** com os dados reais do JSON Gold: 3 hospitais (Barão 20, Regional Norte 22, São Donato 60) e total **102**. Antes do preenchimento das variáveis AWS, respondia 500 `Region is missing`; isso foi resolvido em 28/11/2026.
-- `npm test -- --runInBand` → 14/14, mas nenhum teste cobre o service S3.
 
 ## 2. Fluxo completo dos dados
 
@@ -47,8 +44,6 @@ O Gold envia **só números**. Quem monta frases, estado, cores e insights é o 
 | `chaveS3(idEmpresa)`              | Monta o caminho do arquivo: `bucket-gold/jira/dashboard-gestor/empresa_<n>.json`. Usa `Number(idEmpresa)` para garantir que é número. |
 | `validar(dados)`                  | Só confere se veio objeto, se `hospitais` é array e se `resumo` e `periodos` existem. Não valida campos internos.|
 | `buscarDadosDashboard(idEmpresa)` | 1) se o cache da empresa ainda vale, devolve; 2) senão, faz `GetObject`; 3) converte o body para string; 4) `JSON.parse`; 5) valida; 6) guarda no cache por 2 min; 7) em erro, apaga o cache e relança.                                                                          |
-
-**Ponto fraco:** `obterCliente()` lança `Error: Region is missing` **de forma síncrona** quando `AWS_DEFAULT_REGION` está vazio. Como isso acontece antes da promise, o `.catch()` do controller não é acionado e o Express devolve 500. O `dadosFallback()` não chega a ser usado nesse caso.
 
 ## 5. Contrato esperado do JSON Gold
 
@@ -86,30 +81,10 @@ Assim o front ainda consegue montar textos ("sem hospital identificado", "estáv
 
 ## 7. Credenciais
 
-- **Node:** precisa de `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` (opcional), `AWS_DEFAULT_REGION` e `NOME_BUCKET` no `.env.dev`. Todas preenchidas em 28/11/2026 (região `us-east-1`, bucket `bucket-mint-teste`).
-- **Jira:** `JIRA_URL`, `JIRA_EMAIL`, `JIRA_TOKEN` e `JIRA_PROJECT` ainda aparecem no `.env.dev`, mas **não são mais lidas pelo código Node**. Ficam no ambiente do coletor Python. Podem ser apagadas do `.env.dev`.
-- ⚠️ O token do Jira foi exposto em conversa e em arquivo versionado: **rotacionar no Atlassian**.
+- **Node:** precisa de `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` (opcional), `AWS_DEFAULT_REGION` e `NOME_BUCKET` no `.env.dev`.
 
 ## 8. Banco de dados
 
 `src/database/script-bd.sql` foi corrigido em 27/11/2026: insere os 3 terminais (`E0:D5...` → São Donato, `5C:62...` → Barão de Lucena, `EC:91...` → Regional Norte), com FKs válidas em `equip_comp`. Foi validado em banco temporário e reaplicado no `db_mint` com backup prévio.
 
 O `dashboardModel.js` continua existindo, mas hoje só atende `GET /dashboard/hospitais/:idEmpresa`; a tela pega os hospitais do próprio JSON Gold.
-
-## 9. Validação
-
-- Antes da migração (versão jiraModel), `GET /dashboard/dados/1` devolvia `200` com 102 ocorrências em Nov/2026 e 3 hospitais — esses números são **históricos**, não representam a consulta S3 atual.
-- Com as variáveis AWS preenchidas: `200`, com `hospitais`, `resumo`, `periodos`, `regressao`, `labelsRegressao` e `comparacao` vindos do bucket. Antes do preenchimento, a mesma rota dava `500 Region is missing` em `obterCliente()` (`dashboardService.js:15`).
-- Script do banco reaplicado: 3 equipamentos, 9 `equip_comp`, 8 `sla_regra`.
-- `npm test` 14/14.
-
-## 10. Limitações conhecidas
-
-1. Erro síncrono do `S3Client` ainda impede o fallback **se** alguma variável AWS ficar vazia (foi o que gerou 500 antes de 28/11).
-2. `validar()` é superficial: aceita `resumo`/`periodos` vazios.
-3. Textos e regras agora vivem no front (`montarDescricoes`/`montarInsights`); qualquer mudança de regra exige alterar o HTML.
-4. `chaveHospital()` e `ativarRegressao()` usam nomes fixos ("São Donato"); `linhaAgoraPlugin` usa índices 2 e 3.
-5. Cache de 2 minutos sem indicador de "última atualização" na tela.
-6. Sem testes automatizados para o service/fallback.
-7. Token do Jira exposto — rotacionar.
-8. S3/ETL Python é externo a este repositório Node; o JSON Gold precisa existir para a tela funcionar.
