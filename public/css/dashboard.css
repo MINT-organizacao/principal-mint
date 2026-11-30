@@ -196,10 +196,13 @@ body {
 .dash-kpi,
 .dash-card {
     border-radius: 14px;
-    border: 1px solid #232328;
     background:rgb(18, 18, 18) 100%;
     display: flex;
     flex-direction: column;
+}
+
+.dash-card {
+    border: 1px solid #232328;
 }
 
 .dash-topo,
@@ -289,9 +292,8 @@ body {
 }
 
 #comparacao {
-    background-color: #3f0101;
-    border: 1px solid #aa2b2b;
-    
+    background-color: #151515;
+    border: 1px solid #2a2a30;
 }
 
 .download {
@@ -346,7 +348,7 @@ body {
     font-weight: 700;
     text-transform: uppercase;
     color: #a0a0ad;
-    max-width: 300px;
+    max-width: 290px;
     line-height: 1.5;
 }
 
@@ -393,15 +395,17 @@ body {
     display: flex;
     flex-direction: row;
     align-items: baseline;
-    gap: 8px;
-    font-size: 40px;
+    gap: 5px;
+    font-size: 35px;
     font-weight: 700;
+    width:auto;
 }
 
 .dash-kpi-valor span {
     font-size: 14px;
     font-weight: 700;
-    color: #7C7C8A;
+    color: #a8a8b5;
+    line-height: 1.35;
 }
 
 .dash-kpi-valor span.vermelho,
@@ -424,9 +428,9 @@ body {
 .dash-kpi-desc {
     font-size: 13px;
     line-height: 1.5;
-    color: #a0a0ad;
+    color: #b5b5c0;
     font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .dash-kpi-barra {
@@ -449,8 +453,8 @@ body {
     padding: 22px;
     gap: 6px;
     min-width: 0;
-    min-height: 680px;
-    max-height: 680px;
+    min-height: 440px;
+    max-height: 440px;
 }
 
 .dash-card-topo {
@@ -530,7 +534,7 @@ body {
 
 .dash-rosca-centro span {
     font-size: 15px;
-    color: #7C7C8A;
+    color: #a8a8b5;
 }
 
 .dash-legenda {
@@ -674,6 +678,40 @@ body {
   text-align: center;
 }
 
+.dash-tag-situacao-atuar{
+  display: inline-block;
+  background-color: #2b1414;
+  color: #ff4d4d;
+  border: 1px solid #ff1a1a;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Barra da linha do insight acompanha a cor da tag; o texto fica branco */
+.dash-item-lista[data-acao="acompanhar"] .ponto.barra {
+  background-color: #d10404;
+}
+
+.dash-item-lista[data-acao="investigar"] .ponto.barra {
+  background-color: #e59316;
+}
+
+.dash-item-lista[data-acao="manter"] .ponto.barra {
+  background-color: #13aa63;
+}
+
+.dash-item-lista[data-acao="atuar"] .ponto.barra {
+  background-color: #ff4d4d;
+}
+
+.dash-item-lista .dash-item-info h4,
+.dash-item-lista .dash-item-info p {
+  color: #ffffff;
+}
+
 .dash-item-info {
     flex: 1;
 }
@@ -699,7 +737,7 @@ body {
 .dash-aviso p {
     font-size: 14px;
     line-height: 1.5;
-    color: #a0a0ad;
+    color: #b5b5c0;
 }
 
 .dash-item-num {
@@ -717,7 +755,7 @@ body {
 
 .dash-item-num span {
     font-size: 13px;
-    color: #7C7C8A;
+    color: #a8a8b5;
     letter-spacing: 0.4px;
 }
 
