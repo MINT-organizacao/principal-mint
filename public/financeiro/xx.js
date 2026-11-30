@@ -162,67 +162,7 @@ const acoes = document.querySelector(".acoes");
 
 const conteudos = {
     "Plano de ação": [],
-
-    "Divisão de SLAs": [
-        {
-            prioridade: "Alta prioridade",
-            classe: "alta",
-            titulo: "Diminuir o tempo de resolução",
-            descricao: "Identificar os chamados com maior tempo de atendimento.",
-            acao: "Analisar SLA de resolução"
-        },
-        {
-            prioridade: "Média prioridade",
-            classe: "media",
-            titulo: "Monitorar terminais críticos",
-            descricao: "Acompanhar equipamentos com alertas recorrentes.",
-            acao: "Revisar terminais afetados"
-        },
-        {
-            prioridade: "Baixa prioridade",
-            classe: "baixa",
-            titulo: "Revisar alertas frequentes",
-            descricao: "Investigar padrões de falhas e ajustar limites.",
-            acao: "Analisar histórico"
-        }
-    ],
-
-    
-"Divisão de SLAs": [
-    {
-        prioridade: "SLA 1",
-        classe: "media",
-        titulo: "Alocação do técnico",
-        descricao: "Tempo entre a abertura do chamado e a alocação do técnico.",
-        acao: "Analisar tempo de alocação",
-        prejuizo: 4800
-    },
-    {
-        prioridade: "SLA 2",
-        classe: "media",
-        titulo: "Início do atendimento",
-        descricao: "Tempo entre a alocação e o início do atendimento.",
-        acao: "Analisar tempo de atendimento",
-        prejuizo: 3600
-    },
-    {
-        prioridade: "SLA 3",
-        classe: "media",
-        titulo: "Finalização da manutenção",
-        descricao: "Tempo entre o início e a conclusão da manutenção.",
-        acao: "Analisar tempo de resolução",
-        prejuizo: 2400
-    },
-    {
-        prioridade: "SLA 4",
-        classe: "media",
-        titulo: "Tempo total",
-        descricao: "Tempo entre a abertura e a conclusão do chamado.",
-        acao: "Analisar duração total",
-        prejuizo: 1200
-    }
-],
-
+    "Divisão de SLAs": []
 };
 
 
@@ -231,9 +171,13 @@ function mostrarAba(nome) {
 
     const itens = conteudos[nome];
 
-    const prejuizoTotal = itens.reduce((total, item) => {
-        return total + (item.prejuizo || 0);
-    }, 0);
+    let prejuizoTotal = 0;
+
+for (let item of itens) {
+    if (item.prejuizo) {
+        prejuizoTotal += item.prejuizo;
+    }
+}
 
     itens.forEach(item => {
         const card = document.createElement("article");
@@ -291,5 +235,56 @@ abas.forEach(aba => {
         mostrarAba(aba.textContent.trim());
     });
 });
+
+function atualizarPlanoAcao(dados) {
+
+    conteudos["Plano de ação"] = [];
+
+    for (let recomendacao of dados.plano_acao) {
+
+        conteudos["Plano de ação"].push({
+            prioridade: "Recomendação",
+            classe: "media",
+            titulo: "Ação recomendada",
+            descricao: recomendacao,
+            acao: ""
+        });
+    }
+
+    let abaAtiva = document.querySelector(".aba-ativa");
+
+    if (abaAtiva && abaAtiva.textContent.trim() == "Plano de ação") {
+        mostrarAba("Plano de ação");
+    }
+}
+
+
+function atualizarDivisaoSlas(dados) {
+    conteudos["Divisão de SLAs"] = [];
+    for (let item of dados.divisao_slas) {
+        let titulo = item.sla;
+        if (item.sla == "SLA 1") {
+            titulo = "Alocação do técnico";
+        } else if (item.sla == "SLA 2") {
+            titulo = "Início do atendimento";
+        } else if (item.sla == "SLA 3") {
+            titulo = "Finalização da manutenção";
+        } else if (item.sla == "SLA 4") {
+            titulo = "Tempo total";
+        }
+        conteudos["Divisão de SLAs"].push({
+            prioridade: item.sla,
+            classe: "media",
+            titulo: titulo,
+            descricao: "Participação nos custos contratuais",
+            acao: item.ocorrencias + " descumprimentos registrados",
+            prejuizo: item.prejuizo
+        });
+    }
+    let abaAtiva = document.querySelector(".aba-ativa");
+    if (abaAtiva && abaAtiva.textContent.trim() == "Divisão de SLAs") {
+        mostrarAba("Divisão de SLAs");
+    }
+}
 
 

@@ -229,7 +229,7 @@
     <!-- divisorias -->
     <div class="abas">
         <button class="aba-ativa">Plano de ação</button>
-        <button>Custos por SLAs</button>
+        <button>Divisão de SLAs</button>
     </div>
 
     <!-- cards -->
@@ -348,6 +348,7 @@ function buscarDadosDashboard() {
             criarGraficoPrevisao(dados);
             criarGraficoHospitais(dados);
             atualizarPlanoAcao(dados);
+            atualizarDivisaoSlas(dados);
 let limiteOrcamento = dados.kpis.limite_orcamento;
 
 document.getElementById("limiteOrcamento").innerText =
