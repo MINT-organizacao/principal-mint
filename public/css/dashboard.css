@@ -635,6 +635,17 @@ body {
     background:rgb(27, 27, 27) 100%;
 }
 
+/* Hospitais clicáveis: borda colorida ao passar o mouse (cor da criticidade) */
+.dash-item-clicavel {
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.dash-item-clicavel:hover{
+    border-color: var(--cor-borda);
+    transform: translateY(-5px);
+}
+
 .dash-tag-situacao-investigar, .dash-tag-situacao-acompanhar{
   display: inline-block;
   background-color: #292116; 
