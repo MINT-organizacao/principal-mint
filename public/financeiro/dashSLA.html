@@ -71,33 +71,77 @@
 
             <!-- KPIs -->
             
-            <section class="indicadores">
+           <section class="indicadores">
 
                 <div class="cartao indicador">
                     <span>Custo acumulado</span>
                     <strong id="kpiPrejuizo">---</strong>
-                    <p class="meta-kpi">Limite: R$ 50.000,00</p>
+
+
+                    <div class="referencia-kpi">
+                        <span>Limite orçamentário</span>
+                        <span id="limiteOrcamento">---</span>
+                    </div>
+
+                    <div class="barra-kpi">
+                        <div id="barraCusto"></div>
+                    </div>
+
+                    <p class="meta-kpi" id="metaCusto">---</p>
                 </div>
 
-                <div class="cartao indicador">
-                    <span>Taxa de cumprimento</span>
-                    <strong id="kpiCumprimento">---</strong>
-                    <p class="meta-kpi">Meta: 95% ou mais</p>
-                </div>
 
-                <div class="cartao indicador">
-                    <span>SLAs descumpridos</span>
-                    <strong id="kpiQuebradas">---</strong>
-                    <p class="meta-kpi">Limite: 5 ocorrências</p>
-                </div>
 
-                <div class="cartao indicador">
-                    <span>SLA mais crítico</span>
-                    <strong id="kpiSlaAfetado">--- -----</strong>
-                   <p class="meta-kpi">Meta: nenhuma quebra</p>
-                </div>
+    <div class="cartao indicador">
+        <span>Conformidade contratual</span>
+        <strong id="kpiCumprimento">---</strong>
 
-            </section>
+
+        <div class="referencia-kpi">
+            <span>Meta contratual</span>
+            <span>95%</span>
+        </div>
+
+        <div class="barra-kpi">
+            <div id="barraCumprimento"></div>
+        </div>
+
+        <p class="meta-kpi" id="metaCumprimento">---</p>
+    </div>
+
+    <div class="cartao indicador">
+        <span>Custo médio por descumprimento</span>
+        <strong id="kpiQuebradas">---</strong>
+
+        <div class="referencia-kpi">
+            <span>Ocorrências registradas</span>
+            <span id="metaQuebradas">---</span>
+        </div>
+
+        <div class="linha-kpi"></div>
+
+        <p class="meta-kpi">
+            Impacto médio por quebra contratual
+        </p>
+    </div>
+
+    <div class="cartao indicador">
+        <span>SLA de maior impacto financeiro</span>
+        <strong id="kpiSlaAfetado">---</strong>
+
+        <div class="referencia-kpi">
+            <span>Participação nos custos</span>
+            <span id="participacaoSla">---</span>
+        </div>
+
+        <div class="barra-kpi">
+            <div id="barraSla"></div>
+        </div>
+
+        <p class="meta-kpi" id="metaSla">---</p>
+    </div>
+
+</section>
 
 
 
@@ -105,7 +149,7 @@
            
 <section class="graficos">
 
-    <!-- GRÁFICO DE PREVISÃO -->
+    <!-- previsao -->
     <div class="cartao painel previsao" id="cardPrevisao">
         <div class="titulo-painel">
             <h2>Evolução e projeção de custos</h2>
@@ -116,7 +160,7 @@
         </div>
     </div>
 
-    <!-- GRÁFICO DE HOSPITAIS -->
+    <!-- hospital -->
     <div class="cartao painel hospitais" id="cardHospitais">
         <div class="titulo-painel">
             <h2>Distribuição de custos por hospital</h2>
@@ -127,7 +171,7 @@
         </div>
     </div>
 
-    <!-- VISÃO INDIVIDUAL DO HOSPITAL -->
+    <!-- individual hosp -->
     <div id="graficosIndividuais" style="display: none;">
 
         <div class="topo-hospital">
@@ -140,7 +184,7 @@
 
         <div class="graficos-hospital">
 
-            <!-- CUMPRIMENTO DE SLA -->
+            <!-- comprimento de sla -->
             <div class="cartao painel">
                 <div class="titulo-painel">
                     <h2>Evolução da conformidade contratual</h2>
@@ -151,7 +195,7 @@
                 </div>
             </div>
 
-            <!-- PREJUÍZO MENSAL -->
+            <!-- custo mensal -->
             <div class="cartao painel">
                 <div class="titulo-painel">
                     <h2>
@@ -173,9 +217,8 @@
  
 
 
-            <!-- PRÓXIMOS PASSOS -->
+            <!-- proximos passos -->
 
-<!-- PRÓXIMOS PASSOS -->
 <section class="decisoes">
 
     <div class="titulo-decisoes">
@@ -183,25 +226,22 @@
         <span>Ações para redução de custos</span>
     </div>
 
-    <!-- ABAS -->
+    <!-- divisorias -->
     <div class="abas">
         <button class="aba-ativa">Plano de ação</button>
         <button>Custos por SLAs</button>
     </div>
 
-    <!-- CARDS -->
+    <!-- cards -->
     <div class="acoes">
 
         <div class="acao">
             <span class="prioridade alta">Alta prioridade</span>
-
             <h3>Diminuir o tempo de resolução</h3>
-
             <p>
                 Identificar os chamados com maior tempo
                 de atendimento.
             </p>
-
             <strong>Analisar SLA de resolução</strong>
         </div>
 
@@ -244,7 +284,6 @@
 
 
     function gerarFotoPerfil(nome) {
-
     let partes = nome.trim().split(/\s+/);
     let inicialNome = partes[0][0];
     let inicialSobrenome = "";
@@ -254,15 +293,7 @@
     }
 
     let iniciais = (inicialNome + inicialSobrenome).toUpperCase();
-
-    let cores = [
-        "#2563eb",
-        "#7c3aed",
-        "#15803d",
-        "#b45309",
-        "#be185d",
-        "#0e7490"
-    ];
+    let cores = ["#2563eb","#7c3aed","#15803d","#b45309","#be185d","#0e7490"];
 
     let numeroAleatorio = Math.floor(Math.random() * cores.length);
     let cor = cores[numeroAleatorio];
@@ -274,6 +305,8 @@
 
 }
 
+
+
 let nomeUsuario = sessionStorage.NOME_USUARIO;
 let cargoUsuario = sessionStorage.CARGO;
 
@@ -284,44 +317,153 @@ if (nomeUsuario) {
     document.getElementById("cargo").innerText = cargoUsuario;
 }
 
+//dados da dash
+
 function buscarDadosDashboard() {
 
-    fetch("/sla/dashboard")
+    fetch("/sla/dashboard/" + sessionStorage.ID_EMPRESA)
         .then(function (resposta) {
-
             if (!resposta.ok) {
                 throw new Error("Erro ao buscar dados");
-            }
-
-            return resposta.json();
+            }return resposta.json();
         })
         .then(function (dados) {
+let limiteOrcamento = dados.kpis.limite_orcamento;
 
+document.getElementById("limiteOrcamento").innerText =
+    limiteOrcamento > 0
+        ? limiteOrcamento.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        })
+        : "Não definido";
+
+            // custo toal
             document.getElementById("kpiPrejuizo").innerText =
                 dados.kpis.prejuizo_total.toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL"
-                });
+                    style: "currency",currency: "BRL"});
 
+            // cumpridas
             document.getElementById("kpiCumprimento").innerText =
-                dados.kpis.percentual_cumprimento == null
-                    ? "—"
-                    : dados.kpis.percentual_cumprimento + "%";
+                dados.kpis.percentual_cumprimento == null ? "—" : dados.kpis.percentual_cumprimento + "%";
 
+            // custo medio por descumprimento
+            let custoMedio = 0;
+            if (dados.kpis.slas_quebradas > 0) {
+                custoMedio = dados.kpis.prejuizo_total / dados.kpis.slas_quebradas;}
             document.getElementById("kpiQuebradas").innerText =
+                custoMedio.toLocaleString("pt-BR", {style: "currency",currency: "BRL"});
+
+            // sla mais quebrada
+            let maiorCusto = 0;
+            let nomeSla = "Nenhum";
+            let percentualSla = 0;
+            for (let item of dados.divisao_slas) {
+                if (item.prejuizo > maiorCusto) {
+                    maiorCusto = item.prejuizo;
+                    nomeSla = item.sla;
+                    percentualSla = item.percentual;
+                }
+            }document.getElementById("kpiSlaAfetado").innerText =
+                nomeSla;
+
+
+            // descricao do custo acumulado
+            let desvioCusto = 0;
+
+if (limiteOrcamento > 0) {
+    desvioCusto = ((dados.kpis.prejuizo_total - limiteOrcamento) / limiteOrcamento) * 100;
+}
+            if (limiteOrcamento <= 0) {
+    document.getElementById("metaCusto").innerText = "Orçamento não definido";
+} else if (desvioCusto > 0) {
+
+                document.getElementById("metaCusto").innerText =
+                    "↑ " + desvioCusto.toFixed(1) +
+                    "% acima do orçamento";
+
+} else if (desvioCusto < 0) {
+         document.getElementById("metaCusto").innerText =
+                    "↓ " + Math.abs(desvioCusto).toFixed(1) +
+                    "% abaixo do orçamento";
+            } else {
+                document.getElementById("metaCusto").innerText =
+                    "Limite orçamentário atingido";
+            }
+
+            // descr % cumprida
+
+            let desvioCumprimento =
+                95 - dados.kpis.percentual_cumprimento;
+            if (dados.kpis.percentual_cumprimento == null) {
+                document.getElementById("metaCumprimento").innerText =
+                    "Dados insuficientes";
+            } else if (desvioCumprimento > 0) {
+                document.getElementById("metaCumprimento").innerText =
+                    "↓ " + desvioCumprimento.toFixed(1) +
+                    " p.p. abaixo da meta";
+            } else if (desvioCumprimento < 0) {
+                document.getElementById("metaCumprimento").innerText =
+                    "↑ " + Math.abs(desvioCumprimento).toFixed(1) +
+                    " p.p. acima da meta";
+            } else {
+
+                document.getElementById("metaCumprimento").innerText =
+                    "✓ Meta contratual atingida";
+            }
+
+            // qtd de ocorrencias
+            document.getElementById("metaQuebradas").innerText =
                 dados.kpis.slas_quebradas;
 
-            document.getElementById("kpiSlaAfetado").innerText =
-                dados.kpis.sla_mais_afetada;
+            // desc sla mais quebrada
+            document.getElementById("participacaoSla").innerText =
+                percentualSla + "%";
+            document.getElementById("metaSla").innerText =
+                maiorCusto.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                }) + " em penalidades";
 
-            // Atualiza as cores das KPIs
+
+            // carrega cor kpi
             atualizarCoresKpis(dados.kpis);
 
-        })
-        .catch(function (erro) {
-            console.log("Erro ao buscar dados:", erro);
-        });
+
+            // barra custo
+            let percentualCusto = 0;
+if (limiteOrcamento > 0) {
+    percentualCusto = (dados.kpis.prejuizo_total / limiteOrcamento) * 100;
 }
+        document.getElementById("barraCusto").style.width =
+                Math.min(percentualCusto, 100) + "%";
+
+            // barra % cumprido
+            document.getElementById("barraCumprimento").style.width =
+            (dados.kpis.percentual_cumprimento || 0) + "%";
+
+
+            // barra sla + quebrada
+            document.getElementById("barraSla").style.width =
+            percentualSla + "%";
+
+
+            // cores kpis
+            let corCusto = getComputedStyle(document.getElementById("kpiPrejuizo")).color;
+            let corCumprimento = getComputedStyle(document.getElementById("kpiCumprimento")).color;
+            let corSla = getComputedStyle(document.getElementById("kpiSlaAfetado")).color;
+
+            // cor nas barras
+            document.getElementById("barraCusto").style.backgroundColor = corCusto;
+            document.getElementById("metaCusto").style.color = corCusto;
+            document.getElementById("barraCumprimento").style.backgroundColor = corCumprimento;
+            document.getElementById("metaCumprimento").style.color = corCumprimento;
+            document.getElementById("barraSla").style.backgroundColor = corSla;
+            document.getElementById("metaSla").style.color = corSla;
+        })
+        .catch(function (erro) {console.log("Erro ao buscar dados:", erro);});
+}
+
 
 function atualizarCoresKpis(kpis) {
 
@@ -330,46 +472,36 @@ function atualizarCoresKpis(kpis) {
     let quebradas = document.getElementById("kpiQuebradas");
     let sla = document.getElementById("kpiSlaAfetado");
 
-    // Remove as cores anteriores
 
+    // remove as cores anteriores
     custo.classList.remove("normal", "atencao", "critico");
     cumprimento.classList.remove("normal", "atencao", "critico");
     quebradas.classList.remove("normal", "atencao", "critico");
     sla.classList.remove("normal", "atencao", "critico");
 
-    // Custo acumulado
+    //custo acumulado
+    if (kpis.limite_orcamento > 0) {
+    if (kpis.prejuizo_total <= kpis.limite_orcamento * 0.8) {custo.classList.add("normal");
+    } else if (kpis.prejuizo_total <= kpis.limite_orcamento) {custo.classList.add("atencao");
+    } else {custo.classList.add("critico");
+    }}
 
-    if (kpis.prejuizo_total <= 40000) {
-        custo.classList.add("normal");
-    } else if (kpis.prejuizo_total <= 50000) {
-        custo.classList.add("atencao");
-    } else {
-        custo.classList.add("critico");
-    }
 
-    // Taxa de cumprimento
-
+    // cumpridas
     if (kpis.percentual_cumprimento != null) {
+        if (kpis.percentual_cumprimento >= 95) {cumprimento.classList.add("normal");
+        } else if (kpis.percentual_cumprimento >= 85) {cumprimento.classList.add("atencao");
+        } else {cumprimento.classList.add("critico");
+        } }
 
-        if (kpis.percentual_cumprimento >= 95) {
-            cumprimento.classList.add("normal");
-        } else if (kpis.percentual_cumprimento >= 85) {
-            cumprimento.classList.add("atencao");
-        } else {
-            cumprimento.classList.add("critico");
-        }
-    }
 
-    // SLAs descumpridos
+    // sla mais quebrada
 
-    if (kpis.slas_quebradas <= 5) {
-        quebradas.classList.add("normal");
-    } else if (kpis.slas_quebradas <= 10) {
-        quebradas.classList.add("atencao");
-    } else {
-        quebradas.classList.add("critico");
-    }
+    if (kpis.prejuizo_total > 0) {
+        sla.classList.add("critico");
+    } else {sla.classList.add("normal");}
 }
+
 
 buscarDadosDashboard();
 
