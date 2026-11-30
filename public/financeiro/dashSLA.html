@@ -75,26 +75,26 @@
 
                 <div class="cartao indicador">
                     <span>Custo acumulado</span>
-                    <strong class="vermelho" id="kpiPrejuizo">R$ XX</strong>
-                    <small>Valor acumulado no período</small>
+                    <strong id="kpiPrejuizo">---</strong>
+                    <p class="meta-kpi">Limite: R$ 50.000,00</p>
                 </div>
 
                 <div class="cartao indicador">
                     <span>Taxa de cumprimento</span>
-                    <strong id="kpiCumprimento">XX%</strong>
-                    <small>Percentual de cumprimento</small>
+                    <strong id="kpiCumprimento">---</strong>
+                    <p class="meta-kpi">Meta: 95% ou mais</p>
                 </div>
 
                 <div class="cartao indicador">
                     <span>SLAs descumpridos</span>
-                    <strong id="kpiQuebradas">XX</strong>
-                    <small>Ocorrências no período</small>
+                    <strong id="kpiQuebradas">---</strong>
+                    <p class="meta-kpi">Limite: 5 ocorrências</p>
                 </div>
 
                 <div class="cartao indicador">
                     <span>SLA mais crítico</span>
-                    <strong id="kpiSlaAfetado">AAAA AAAAA</strong>
-                    <small>Maior número de ocorrências</small>
+                    <strong id="kpiSlaAfetado">--- -----</strong>
+                   <p class="meta-kpi">Meta: nenhuma quebra</p>
                 </div>
 
             </section>
@@ -283,6 +283,98 @@ if (nomeUsuario) {
     document.getElementById("nome").innerText = nomeUsuario;
     document.getElementById("cargo").innerText = cargoUsuario;
 }
+
+function buscarDadosDashboard() {
+
+    fetch("/sla/dashboard")
+        .then(function (resposta) {
+
+            if (!resposta.ok) {
+                throw new Error("Erro ao buscar dados");
+            }
+
+            return resposta.json();
+        })
+        .then(function (dados) {
+
+            document.getElementById("kpiPrejuizo").innerText =
+                dados.kpis.prejuizo_total.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                });
+
+            document.getElementById("kpiCumprimento").innerText =
+                dados.kpis.percentual_cumprimento == null
+                    ? "—"
+                    : dados.kpis.percentual_cumprimento + "%";
+
+            document.getElementById("kpiQuebradas").innerText =
+                dados.kpis.slas_quebradas;
+
+            document.getElementById("kpiSlaAfetado").innerText =
+                dados.kpis.sla_mais_afetada;
+
+            // Atualiza as cores das KPIs
+            atualizarCoresKpis(dados.kpis);
+
+        })
+        .catch(function (erro) {
+            console.log("Erro ao buscar dados:", erro);
+        });
+}
+
+function atualizarCoresKpis(kpis) {
+
+    let custo = document.getElementById("kpiPrejuizo");
+    let cumprimento = document.getElementById("kpiCumprimento");
+    let quebradas = document.getElementById("kpiQuebradas");
+    let sla = document.getElementById("kpiSlaAfetado");
+
+    // Remove as cores anteriores
+
+    custo.classList.remove("normal", "atencao", "critico");
+    cumprimento.classList.remove("normal", "atencao", "critico");
+    quebradas.classList.remove("normal", "atencao", "critico");
+    sla.classList.remove("normal", "atencao", "critico");
+
+    // Custo acumulado
+
+    if (kpis.prejuizo_total <= 40000) {
+        custo.classList.add("normal");
+    } else if (kpis.prejuizo_total <= 50000) {
+        custo.classList.add("atencao");
+    } else {
+        custo.classList.add("critico");
+    }
+
+    // Taxa de cumprimento
+
+    if (kpis.percentual_cumprimento != null) {
+
+        if (kpis.percentual_cumprimento >= 95) {
+            cumprimento.classList.add("normal");
+        } else if (kpis.percentual_cumprimento >= 85) {
+            cumprimento.classList.add("atencao");
+        } else {
+            cumprimento.classList.add("critico");
+        }
+    }
+
+    // SLAs descumpridos
+
+    if (kpis.slas_quebradas <= 5) {
+        quebradas.classList.add("normal");
+    } else if (kpis.slas_quebradas <= 10) {
+        quebradas.classList.add("atencao");
+    } else {
+        quebradas.classList.add("critico");
+    }
+}
+
+buscarDadosDashboard();
+
+setInterval(buscarDadosDashboard, 60000);
+
 
     </script>
     <script src="xx.js"></script>
