@@ -319,6 +319,23 @@ if (nomeUsuario) {
 
 //dados da dash
 
+function atualizarPlanoAcao(dados) {
+    conteudos["Plano de ação"] = [];
+    for (let recomendacao of dados.plano_acao) {
+        conteudos["Plano de ação"].push({
+            prioridade: "Recomendação",
+            classe: "media",
+            titulo: "Ação recomendada",
+            descricao: recomendacao,
+            acao: ""
+        });
+    }
+    let abaAtiva = document.querySelector(".aba-ativa");
+    if (abaAtiva && abaAtiva.textContent.trim() == "Plano de ação") {
+        mostrarAba("Plano de ação");
+    }
+}
+
 function buscarDadosDashboard() {
 
     fetch("/sla/dashboard/" + sessionStorage.ID_EMPRESA)
@@ -329,6 +346,8 @@ function buscarDadosDashboard() {
         })
         .then(function (dados) {
             criarGraficoPrevisao(dados);
+            criarGraficoHospitais(dados);
+            atualizarPlanoAcao(dados);
 let limiteOrcamento = dados.kpis.limite_orcamento;
 
 document.getElementById("limiteOrcamento").innerText =
