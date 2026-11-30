@@ -22,6 +22,7 @@ var hospitaloRouter = require("./src/routes/hospitais");
 var equipCompRouter = require("./src/routes/equipComps");
 var enderecoRouter = require("./src/routes/enderecos");
 var componenteMonitoradoRouter = require("./src/routes/componentesMonitorados");
+var dashboardRouter = require("./src/routes/dashboard");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -36,6 +37,7 @@ app.use("/hospitais", hospitaloRouter);
 app.use("/equipComps", equipCompRouter);
 app.use("/enderecos", enderecoRouter);
 app.use("/componentesMonitorados", componenteMonitoradoRouter);
+app.use("/dashboard", dashboardRouter);
 
 if (require.main === module){
       app.listen(PORTA_APP, function () {
