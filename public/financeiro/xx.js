@@ -1,45 +1,89 @@
-let meses = ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan', 'Fev'];
+let graficoPrevisao = null;
 
-let historico = [9200, 10800, 9700, 12600, 11800, 14200, null, null, null];
+function criarGraficoPrevisao(dados) {
 
-let previsao = [null, null, null, null, null, 14200, 15100, 16200, 17400];
+    let meses = [];
+    let historico = [];
+    let previsao = [];
 
-let min = [null, null, null, null, null, 14200, 13100, 13300, 13800];
-let max = [null, null, null, null, null, 14200, 17100, 19100, 21000];
+    // add os dados historicos
+    for (let item of dados.historico_prejuizos) {
+        meses.push(item.mes);
+        historico.push(item.prejuizo);
+        previsao.push(null);}
 
-new Chart(document.getElementById('graficoPrevisao'), {
-  type: 'line',
-  data: {
-    labels: meses,
-    datasets: [
-      { label: 'Custo registrado', data: historico, borderColor: '#d10404', backgroundColor: '#d10404', tension: 0.35, borderWidth: 3, pointRadius: 4 },
-      { label: 'Custo projetado', data: historico, borderColor: '#f6bd4a', backgroundColor: '#f6bd4a', tension: 0.35, borderWidth: 3, pointRadius: 4 },
-      { label: 'prevew', data: previsao, borderColor: '#f6bd4a', backgroundColor: '#f6bd4a', tension: 0.35, borderWidth: 3, borderDash: [7, 5], pointRadius: 4 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    interaction: { mode: 'index', intersect: false },
-    plugins: {
-      legend: { labels: { filter: item => item.text === 'Custo registrado' || item.text === 'Custo projetado', boxWidth: 12 } },
-      tooltip: { filter: item => item.dataset.label === 'Custo registrado' || item.dataset.label === 'Custo projetado', callbacks: { label: item => item.dataset.label + ': R$ ' + item } }
-    },
-    scales: {
-      x: { grid: { display: false } },
-      y: { beginAtZero: false, suggestedMin: 5000, ticks: { callback: valor => 'R$ ' + valor }, grid: { color: '#2a2b30' } }
-    }
-  }
-});
+    //ultimo custo registrado com a previsao
+    if (dados.previsao_prejuizos.length > 0 && historico.length > 0) {
+        previsao[historico.length - 1] = historico[historico.length - 1];}
 
-let hospitais = [
-  { nome: 'Hospital Santa Clara', valor: 84500 },
-  { nome: 'Hospital São Lucas', valor: 63200 },
-  { nome: 'Hospital Nossa Senhora das Graças', valor: 52800 },
-  { nome: 'Hospital Modelo Paulista', valor: 45100 },
-  { nome: 'Hospital Santo Antônio', valor: 28400 },
-  { nome: 'Hospital Vida & Saúde', valor: 14900 },
-  { nome: 'Hospital Central Jardins', valor: 10200 }
-];
+    //add os dados da previsao
+    for (let item of dados.previsao_prejuizos) {
+        meses.push(item.mes);
+        historico.push(null);
+        previsao.push(item.prejuizo);}
+
+    // apagar o grafico de antes, antes de atualizar
+    if (graficoPrevisao != null) {
+        graficoPrevisao.destroy();}
+
+    graficoPrevisao = new Chart(
+        document.getElementById("graficoPrevisao"), {
+        type: "line",
+        data: {
+            labels: meses,
+            datasets: [
+                {label: "Custo registrado",
+                data: historico,
+                borderColor: "#d10404",
+                backgroundColor: "#d10404",
+                tension: 0.35,
+                borderWidth: 3,
+                pointRadius: 4
+                },
+                {label: "Custo projetado",
+                data: previsao,
+                borderColor: "#f6bd4a",
+                backgroundColor: "#f6bd4a",
+                tension: 0.35,
+                borderWidth: 3,                    
+                borderDash: [7, 5],
+                pointRadius: 4
+                }]},
+options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+            mode: "index",
+            intersect: false
+            },plugins: {
+                legend: {
+                labels: {
+                boxWidth: 12
+                }},
+                tooltip: {
+                    callbacks: {
+                        label: function(item) {
+                            return item.dataset.label + ": " +
+                                item.parsed.y.toLocaleString("pt-BR", {
+                                    style: "currency",
+                                    currency: "BRL"
+                                });}}} },
+scales: {
+     x: {grid: { display: false}},
+                y: {beginAtZero: true,
+                    ticks: {
+                        callback: function(valor) {
+                            return "R$ " + valor.toLocaleString("pt-BR");
+                        }
+                    },grid: {
+                        color: "#2a2b30"}}}}});
+}
+
+
+//hospitais
+
+let hospitais = [];
+let graficoHospitais = null;
 
 let cores = [
 '#d10404', 

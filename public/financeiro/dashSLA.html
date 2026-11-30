@@ -328,6 +328,7 @@ function buscarDadosDashboard() {
             }return resposta.json();
         })
         .then(function (dados) {
+            criarGraficoPrevisao(dados);
 let limiteOrcamento = dados.kpis.limite_orcamento;
 
 document.getElementById("limiteOrcamento").innerText =
