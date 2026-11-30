@@ -737,6 +737,21 @@ h2 {
     margin-top: 5px;
 }
 
+.btn-exportar {
+    padding: 10px 18px;
+    background: #171719;
+    color: white;
+    border: 1px solid #303036;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-exportar:hover {
+    background: #d10404;
+    border-color: #d10404;
+}
+
 
 
 
