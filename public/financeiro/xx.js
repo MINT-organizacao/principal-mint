@@ -1,4 +1,3 @@
-
 let meses = ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan', 'Fev'];
 
 let historico = [9200, 10800, 9700, 12600, 11800, 14200, null, null, null];
@@ -13,8 +12,8 @@ new Chart(document.getElementById('graficoPrevisao'), {
   data: {
     labels: meses,
     datasets: [
-      { label: 'realizado', data: historico, borderColor: '#d10404', backgroundColor: '#d10404', tension: 0.35, borderWidth: 3, pointRadius: 4 },
-      { label: 'previsto', data: historico, borderColor: '#f6bd4a', backgroundColor: '#f6bd4a', tension: 0.35, borderWidth: 3, pointRadius: 4 },
+      { label: 'Custo registrado', data: historico, borderColor: '#d10404', backgroundColor: '#d10404', tension: 0.35, borderWidth: 3, pointRadius: 4 },
+      { label: 'Custo projetado', data: historico, borderColor: '#f6bd4a', backgroundColor: '#f6bd4a', tension: 0.35, borderWidth: 3, pointRadius: 4 },
       { label: 'prevew', data: previsao, borderColor: '#f6bd4a', backgroundColor: '#f6bd4a', tension: 0.35, borderWidth: 3, borderDash: [7, 5], pointRadius: 4 }
     ]
   },
@@ -22,8 +21,8 @@ new Chart(document.getElementById('graficoPrevisao'), {
     responsive: true, maintainAspectRatio: false,
     interaction: { mode: 'index', intersect: false },
     plugins: {
-      legend: { labels: { filter: item => item.text === 'realizado' || item.text === 'previsto', boxWidth: 12 } },
-      tooltip: { filter: item => item.dataset.label === 'realizado' || item.dataset.label === 'previsto', callbacks: { label: item => item.dataset.label + ': R$ ' + item } }
+      legend: { labels: { filter: item => item.text === 'Custo registrado' || item.text === 'Custo projetado', boxWidth: 12 } },
+      tooltip: { filter: item => item.dataset.label === 'Custo registrado' || item.dataset.label === 'Custo projetado', callbacks: { label: item => item.dataset.label + ': R$ ' + item } }
     },
     scales: {
       x: { grid: { display: false } },

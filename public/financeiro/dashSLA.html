@@ -21,7 +21,7 @@
 
             <ul class="menu">
                 <li class="ativo">
-                    <a href="../dashboard/cadastro-terminal.html">Terminais</a>
+                    <a href="../financeiro/dashSLA.html">Custos de SLA</a>
                 </li>
             </ul>
         </div>
@@ -52,8 +52,8 @@
             <header class="cabecalho">
 
                 <div>
-                    <h1>Dashboard de SLAs</h1>
-                    <p>Utilize os indicadores e gráficos para a tomada de decisão.</p>
+                    <h1>Gestão Financeira de SLAs</h1>
+                    <p>Acompanhe os custos contratuais, identifique desvios operacionais e antecipe riscos financeiros.</p>
                 </div>
 
                 <div class="filtros">
@@ -74,25 +74,25 @@
             <section class="indicadores">
 
                 <div class="cartao indicador">
-                    <span>Prejuízo no período</span>
+                    <span>Custo acumulado</span>
                     <strong class="vermelho" id="kpiPrejuizo">R$ XX</strong>
                     <small>Valor acumulado no período</small>
                 </div>
 
                 <div class="cartao indicador">
-                    <span>SLAs cumpridas</span>
+                    <span>Taxa de cumprimento</span>
                     <strong id="kpiCumprimento">XX%</strong>
                     <small>Percentual de cumprimento</small>
                 </div>
 
                 <div class="cartao indicador">
-                    <span>SLAs quebradas</span>
+                    <span>SLAs descumpridos</span>
                     <strong id="kpiQuebradas">XX</strong>
                     <small>Ocorrências no período</small>
                 </div>
 
                 <div class="cartao indicador">
-                    <span>SLA mais afetado</span>
+                    <span>SLA mais crítico</span>
                     <strong id="kpiSlaAfetado">AAAA AAAAA</strong>
                     <small>Maior número de ocorrências</small>
                 </div>
@@ -108,7 +108,7 @@
     <!-- GRÁFICO DE PREVISÃO -->
     <div class="cartao painel previsao" id="cardPrevisao">
         <div class="titulo-painel">
-            <h2>Histórico e previsão de prejuízos</h2>
+            <h2>Evolução e projeção de custos</h2>
         </div>
 
         <div class="area-grafico">
@@ -119,7 +119,7 @@
     <!-- GRÁFICO DE HOSPITAIS -->
     <div class="cartao painel hospitais" id="cardHospitais">
         <div class="titulo-painel">
-            <h2>Prejuízo por hospital</h2>
+            <h2>Distribuição de custos por hospital</h2>
         </div>
 
         <div class="area-grafico">
@@ -143,7 +143,7 @@
             <!-- CUMPRIMENTO DE SLA -->
             <div class="cartao painel">
                 <div class="titulo-painel">
-                    <h2>Evolução do cumprimento de SLA</h2>
+                    <h2>Evolução da conformidade contratual</h2>
                 </div>
 
                 <div class="area-grafico">
@@ -155,7 +155,7 @@
             <div class="cartao painel">
                 <div class="titulo-painel">
                     <h2>
-                        Evolução mensal ·
+                        Evolução mensal de custos - 
                         <span id="tituloHospital"></span>
                     </h2>
                 </div>
@@ -179,14 +179,14 @@
 <section class="decisoes">
 
     <div class="titulo-decisoes">
-        <h2>Próximos passos</h2>
-        <span>O que fazer primeiro</span>
+        <h2>Recomendações estratégicas</h2>
+        <span>Ações para redução de custos</span>
     </div>
 
     <!-- ABAS -->
     <div class="abas">
         <button class="aba-ativa">Plano de ação</button>
-        <button>Divisão de SLAs</button>
+        <button>Custos por SLAs</button>
     </div>
 
     <!-- CARDS -->
