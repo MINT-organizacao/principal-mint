@@ -142,6 +142,24 @@ function criarGraficoHospitais(dados) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            onClick: function(evento, elementos) {
+
+    if (elementos.length > 0) { //verifica se clicou em algo
+
+        let indice = elementos[0].index; //pega o indice do quadrado
+
+        let item = graficoHospitais.data.datasets[0].data[indice]._data; //pega as info do grafico - indice q foi clicado
+
+        for (let hospital of hospitais) {
+
+            if (hospital.nome == item.nome) {
+                hospitalSelecionado = hospital.id;
+                console.log("hosp selecionado ", hospital.nome);
+                console.log("ID:", hospitalSelecionado);
+            }
+        }
+    }
+},
             plugins: {
                 legend: {
                     display: false
