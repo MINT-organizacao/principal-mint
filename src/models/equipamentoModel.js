@@ -61,9 +61,19 @@ function atualizarStatus(id, status_conexao) {
     return database.executar(instrucaoSql);
 }
 
+function buscarTerminais(fk_empresa, fk_hospital){
+    console.log("Buscando os terminais do hospital: ", fk_hospital);
+
+    var instrucaoSql = `
+        SELECT mac_address, id FROM equipamento WHERE fk_hospital = ${fk_hospital} AND fk_empresa = ${fk_empresa};
+    `
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     cadastrar,
     listar,
     deletar,
-    atualizarStatus
+    atualizarStatus,
+    buscarTerminais
 }
