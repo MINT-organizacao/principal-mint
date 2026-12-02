@@ -97,19 +97,29 @@ let cores = [
 ];
 
 function criarGraficoHospitais(dados) {
+
     hospitais = [];
-    // preenche com dado do gold
-    for (let item of dados.prejuizo_por_hospital) {
-    hospitais.push({
-        id: item.id_hospital,
-        nome: item.hospital,
-        valor: item.prejuizo
-    });
-}
+    // visao geral
+    if (hospitalSelecionado == null) {
+        for (let item of dados.prejuizo_por_hospital) {
+            hospitais.push({
+                id: item.id_hospital,
+                nome: item.hospital,
+                valor: item.prejuizo
+            });
+        }
+    } else {
+        // visao individual
+        for (let item of dados.ultimos_12_meses) {
+            hospitais.push({
+                nome: item.mes,
+                valor: item.prejuizo
+            });
+        }
+    }
     // apagar o grafico anterior
     if (graficoHospitais != null) {
         graficoHospitais.destroy();}
-
     graficoHospitais = new Chart(
         document.getElementById("graficoHospitais"), {
         type: "treemap",
@@ -151,6 +161,9 @@ function criarGraficoHospitais(dados) {
     }
 },
             onClick: function(evento, elementos) {
+        if (hospitalSelecionado != null) {
+    return;
+}
 
     if (elementos.length > 0) {
 
