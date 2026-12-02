@@ -56,7 +56,7 @@
             <header class="cabecalho">
 
                 <div>
-                    <h1>Gestão Financeira de SLAs</h1>
+                    <h1 id="tituloDashboard">Gestão Financeira de SLAs</h1>
                     <p>Acompanhe os custos contratuais, identifique desvios operacionais e antecipe riscos financeiros.</p>
                 </div>
 
@@ -357,10 +357,12 @@ function buscarDadosDashboard() {
 function atualizarDashboard(dados) {
 
     if (hospitalSelecionado == null) {
-        btnVoltarGeral.style.display = "none";
-    } else {
-        btnVoltarGeral.style.display = "block";
-    }
+    btnVoltarGeral.style.display = "none";
+    tituloDashboard.innerText = "Gestão Financeira de SLAs";
+} else {
+    btnVoltarGeral.style.display = "block";
+    tituloDashboard.innerText = "Gestão Financeira de SLAs - " + dados.hospital;
+}
 
     criarGraficoPrevisao(dados);
     criarGraficoHospitais(dados);
