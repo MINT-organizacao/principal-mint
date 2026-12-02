@@ -152,18 +152,21 @@ function criarGraficoHospitais(dados) {
 },
             onClick: function(evento, elementos) {
 
-    if (elementos.length > 0) { //verifica se clicou em algo
+    if (elementos.length > 0) {
 
-        let indice = elementos[0].index; //pega o indice do quadrado
+        let indice = elementos[0].index;
 
-        let item = graficoHospitais.data.datasets[0].data[indice]._data; //pega as info do grafico - indice q foi clicado
+        let item = graficoHospitais.data.datasets[0].data[indice]._data;
 
         for (let hospital of hospitais) {
 
             if (hospital.nome == item.nome) {
+
                 hospitalSelecionado = hospital.id;
-                console.log("hosp selecionado ", hospital.nome);
-                console.log("ID:", hospitalSelecionado);
+
+                atualizarVisao();
+
+                return;
             }
         }
     }

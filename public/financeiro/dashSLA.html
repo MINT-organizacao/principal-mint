@@ -323,23 +323,6 @@ if (nomeUsuario) {
 
 //dados da dash
 
-function atualizarPlanoAcao(dados) {
-    conteudos["Plano de ação"] = [];
-    for (let recomendacao of dados.plano_acao) {
-        conteudos["Plano de ação"].push({
-            prioridade: "Recomendação",
-            classe: "media",
-            titulo: "Ação recomendada",
-            descricao: recomendacao,
-            acao: ""
-        });
-    }
-    let abaAtiva = document.querySelector(".aba-ativa");
-    if (abaAtiva && abaAtiva.textContent.trim() == "Plano de ação") {
-        mostrarAba("Plano de ação");
-    }
-}
-
 let dadosDashboard = null;
 
 function sair() {
@@ -606,14 +589,13 @@ function exportarExcel() {
 }
 
 
-buscarDadosDashboard();
-
-setInterval(buscarDadosDashboard, 60000);
-
 
     </script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="xx.js"></script>
-
+    <script>
+        buscarDadosDashboard();
+        setInterval(buscarDadosDashboard, 60000);
+    </script>
 </body>
 </html>
