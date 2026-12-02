@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINT | Visão Financeira</title>
+    <link rel="icon" href="../assets/img/favicon.ico">
+    <link rel="stylesheet" href="../css/dashboardFinanceiro.css">
+</head>
+
+<body>
+
+    <aside id="sidebar">
+
+        <div>
+            <div class="logoSide">
+                <img src="../assets/img/logo-horizontal.png" class="logo-md" alt="MINT">
+                <p>Monitoring & Infrastructure Technology</p>
+                <div class="linha"></div>
+            </div>
+
+            <ul class="menu">
+                <li>
+                    <a href="../financeiro/dashSLA.html">Custos de SLA</a>
+                </li>
+                <li class="ativo">
+                    <a href="../financeiro/dashboardFinanceiro.html">Componentes</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="perfil">
+            <div id="fotoPerfil" class="foto-perfil"></div>
+
+            <div class="nome-cargo">
+                <h6 id="nome"></h6>
+                <p id="cargo"></p>
+            </div>
+
+            <img src="../assets/img/sair.png" class="icon sair-icon" alt="Sair" onclick="sair()">
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO -->
+    <div class="pagina">
+
+        <main class="conteudo">
+
+            <!-- CABEÇALHO -->
+            <header class="cabecalho">
+
+                <div>
+                    <span class="tag-pagina">VISÃO FINANCEIRA</span>
+                    <h1 id="saudacao">Olá!</h1>
+                    <p>O hardware instalado em cada terminal, o quanto ele é usado e qual configuração faz sentido para os próximos.</p>
+                    <p class="avisos" id="avisos"></p>
+                </div>
+
+                <div class="filtros">
+                    <span class="base-dados" id="baseDados">Carregando...</span>
+                    <button class="btn-exportar" onclick="exportarPDF()">EXPORTAR PDF</button>
+                </div>
+
+            </header>
+
+
+            <!-- KPIs -->
+            <section class="indicadores tres">
+
+                <div class="cartao indicador">
+                    <span id="tituloFrota">Situação da frota</span>
+                    <strong id="kpiFrota">---</strong>
+                    <div class="barra-kpi segmentada" id="barraFrota"></div>
+                    <p class="meta-kpi">Pelo pico de uso + 30% de folga de segurança</p>
+                </div>
+
+                <div class="cartao indicador">
+                    <span>Capacidade ociosa paga</span>
+                    <strong id="kpiOciosa">---</strong>
+                    <div class="barra-kpi"><div class="cor-azul" style="width: 100%"></div></div>
+                    <p class="meta-kpi" id="metaOciosa">---</p>
+                </div>
+
+                <div class="cartao indicador">
+                    <span>Gasto previsto com componentes</span>
+                    <strong id="kpiGasto">---</strong>
+                    <div class="barra-kpi"><div class="cor-laranja" style="width: 100%"></div></div>
+                    <p class="meta-kpi">Peças previstas para os próximos 6 meses</p>
+                </div>
+
+            </section>
+
+
+            <!-- FROTA -->
+            <section class="cartao painel">
+
+                <div class="titulo-painel">
+                    <div>
+                        <h2>Frota de terminais Apolo D</h2>
+                        <small>Capacidade instalada × pico de uso
+                            <span class="legenda"><i class="ponto cinza"></i>&lt; 70% <i class="ponto laranja"></i>70–84% <i class="ponto vermelho"></i>≥ 85% (limite)</span>
+                        </small>
+                    </div>
+                    <div class="abas" id="filtroFrota"></div>
+                </div>
+
+                <div class="tabela-rolagem">
+                    <table class="tabela" id="tabelaFrota">
+                        <thead>
+                            <tr>
+                                <th>Terminal</th>
+                                <th>CPU</th>
+                                <th>RAM</th>
+                                <th>Disco</th>
+                                <th>Pico CPU</th>
+                                <th>Pico RAM</th>
+                                <th>Pico disco</th>
+                                <th>Situação</th>
+                                <th>Ociosa</th>
+                                <th>Próxima compra</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="insight" id="insightFrota"></div>
+
+            </section>
+
+
+            <!-- GRÁFICO E CONFIGURAÇÃO -->
+            <section class="graficos">
+
+                <div class="cartao painel">
+                    <div class="titulo-painel">
+                        <div>
+                            <h2>Gasto previsto · próximos 6 meses</h2>
+                            <small id="totalGasto">---</small>
+                        </div>
+                        <div class="abas" id="filtroGasto"></div>
+                    </div>
+
+                    <div class="area-grafico">
+                        <canvas id="graficoGasto"></canvas>
+                    </div>
+
+                    <div class="insight" id="insightGasto"></div>
+                </div>
+
+                <div class="cartao painel">
+                    <div class="titulo-painel">
+                        <div>
+                            <h2>Configuração ideal por perfil de hospital</h2>
+                            <small>Especificação da documentação × o que os dados mostram ser necessário</small>
+                        </div>
+                    </div>
+
+                    <table class="tabela" id="tabelaConfiguracao">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Mínimo<small>documentação</small></th>
+                                <th>Recomendado<small>documentação</small></th>
+                                <th class="destaque">Essencial<small>demanda leve</small></th>
+                                <th class="destaque">Plus<small>demanda alta</small></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                    <div class="insight" id="insightConfiguracao"></div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="../js/dashboardFinanceiro.js"></script>
+
+</body>
+</html>

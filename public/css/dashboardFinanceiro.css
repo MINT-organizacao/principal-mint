@@ -1,0 +1,539 @@
+/* =====================================================================
+   VISÃO FINANCEIRA - COMPONENTES (Ricardo Fontes)
+   Base copiada da dashSLA.css (mesmas classes e cores); no fim, só o que
+   esta tela tem a mais: tabela da frota, tags de situação e insights.
+   ===================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080809;
+    color: #f5f5f5;
+}
+
+/* SIDEBAR */
+#sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #0c0c0c;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.logoSide {
+    margin-bottom: 30px;
+}
+
+.logoSide .logo-md {
+    display: block;
+    width: 140px;
+    height: auto;
+}
+
+.logoSide p {
+    font-size: 12px;
+    color: #7c7c8a;
+    font-weight: 700;
+    margin: 10px 0 0 5px;
+}
+
+.linha {
+    border-top: 1px solid #252525;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.menu li {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.menu li.ativo {
+    background: #d10404;
+    font-weight: 600;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    width: 100%;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    background: #19191a;
+}
+
+.perfil .icon {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.nome-cargo {
+    display: flex;
+    flex-direction: column;
+    margin: 0 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.nome-cargo h6 {
+    font-size: 12px;
+    color: white;
+    margin: 0 0 5px;
+}
+
+.nome-cargo p {
+    font-size: 10px;
+    color: #7c7c8a;
+    margin: 0;
+}
+
+.perfil .sair-icon {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.foto-perfil {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ESTRUTURA */
+.pagina {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+.conteudo {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-height: 65px;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    color: white;
+}
+
+p {
+    margin: 0;
+    color: #92929b;
+    font-size: 12px;
+}
+
+.filtros {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-exportar {
+    padding: 10px 18px;
+    background: #171719;
+    color: white;
+    border: 1px solid #303036;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-exportar:hover {
+    background: #d10404;
+    border-color: #d10404;
+}
+
+/* CARDS */
+.cartao {
+    background: #151517;
+    border: 1px solid #2b2b30;
+    border-radius: 9px;
+}
+
+/* KPIs */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.indicadores.tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.indicador {
+    padding: 17px;
+    min-width: 0;
+}
+
+.indicador span {
+    display: block;
+    color: #9999a3;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.indicador strong {
+    display: block;
+    font-size: 25px;
+    color: white;
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+}
+
+.indicador .meta-kpi {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.meta-kpi {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+.barra-kpi {
+    width: 100%;
+    height: 5px;
+    background-color: #303035;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.barra-kpi div {
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s;
+}
+
+/* GRÁFICOS */
+.graficos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.painel {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    min-width: 0;
+}
+
+.titulo-painel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #f5f5f5;
+}
+
+.titulo-painel small {
+    color: #92929b;
+    font-size: 10px;
+}
+
+.area-grafico {
+    position: relative;
+    height: 300px;
+    min-width: 0;
+}
+
+.area-grafico canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ABAS */
+.abas {
+    display: flex;
+    gap: 7px;
+}
+
+.abas button {
+    background: #242428;
+    color: #a6a6af;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 13px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.abas .aba-ativa {
+    background: #d10404;
+    color: white;
+}
+
+/* ===================== A MAIS NESTA TELA ===================== */
+
+.tag-pagina {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #ff525b;
+    border: 1px solid #d10404;
+    border-radius: 5px;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+}
+
+.base-dados {
+    font-size: 12px;
+    color: #a6a6af;
+    padding: 10px 12px;
+    border: 1px solid #303036;
+    border-radius: 7px;
+}
+
+.avisos {
+    color: #f6bd4a;
+    margin-top: 4px;
+}
+
+/* cores usadas nas barras e números */
+.cor-azul { background: #6366f1; }
+.cor-verde { background: #13aa63; }
+.cor-vermelho { background: #d10404; }
+.cor-laranja { background: #F59E0B; }
+.texto-azul { color: #818cf8; }
+.texto-verde { color: #13aa63; }
+.texto-vermelho { color: #ff1a1a; }
+.texto-laranja { color: #F59E0B; }
+.texto-cinza { color: #7c7c8a; }
+
+.barra-kpi.segmentada {
+    display: flex;
+}
+
+#kpiFrota b {
+    font-size: 28px;
+    margin-right: 4px;
+}
+
+#kpiFrota small {
+    font-size: 11px;
+    margin-right: 14px;
+}
+
+/* legenda da tabela */
+.legenda {
+    margin-left: 12px;
+}
+
+.ponto {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin: 0 4px 0 8px;
+}
+
+.ponto.cinza { background: #7c7c8a; }
+.ponto.laranja { background: #F59E0B; }
+.ponto.vermelho { background: #ff1a1a; }
+
+/* TABELAS */
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tabela th {
+    text-align: left;
+    color: #7c7c8a;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 8px;
+    border-bottom: 1px solid #2b2b30;
+}
+
+.tabela th small {
+    display: block;
+    font-size: 8px;
+    margin-top: 2px;
+}
+
+.tabela td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #222226;
+    color: #e5e7eb;
+}
+
+.tabela td small {
+    display: block;
+    color: #7c7c8a;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.tabela .destaque {
+    background: #1c1c20;
+}
+
+.uso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.uso .trilho {
+    width: 50px;
+    height: 5px;
+    background: #303035;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.uso .trilho div {
+    height: 100%;
+    background: #a6a6af;
+}
+
+.uso.atencao .trilho div { background: #F59E0B; }
+.uso.atencao b { color: #F59E0B; }
+.uso.limite .trilho div { background: #ff1a1a; }
+.uso.limite b { color: #ff1a1a; }
+
+.situacao {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.situacao.super { background: #1e1b4b; color: #818cf8; }
+.situacao.adequado { background: #052e1b; color: #13aa63; }
+.situacao.limite { background: #3b0707; color: #ff525b; }
+
+.compra-agora {
+    color: #ff1a1a;
+    font-weight: bold;
+}
+
+/* INSIGHTS */
+.insight {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #1a0b0b;
+    border-left: 3px solid #d10404;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #e5e7eb;
+    line-height: 1.5;
+}
+
+.insight:empty {
+    display: none;
+}
+
+.insight span {
+    color: #ff525b;
+    font-weight: bold;
+    font-size: 10px;
+    margin-right: 6px;
+}
+
+/* RESPONSIVIDADE (mesmos pontos da dashSLA.css) */
+@media (max-width: 1200px) {
+    .indicadores.tres {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    #sidebar {
+        width: 210px;
+        padding: 30px 15px;
+    }
+
+    .pagina {
+        margin-left: 210px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    #sidebar {
+        display: none;
+    }
+
+    .pagina {
+        margin-left: 0;
+    }
+
+    .cabecalho,
+    .titulo-painel {
+        flex-wrap: wrap;
+    }
+}
