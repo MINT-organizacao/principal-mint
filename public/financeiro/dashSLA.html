@@ -369,7 +369,11 @@ function atualizarDashboard(dados) {
     criarGraficoHospitais(dados);
     atualizarPlanoAcao(dados);
     atualizarDivisaoSlas(dados);
-let limiteOrcamento = dados.kpis.limite_orcamento;
+let limiteOrcamento = 0;
+
+if (hospitalSelecionado != null) {
+    limiteOrcamento = dados.kpis.limite_orcamento || 0;
+}
 
 document.getElementById("limiteOrcamento").innerText =
     limiteOrcamento > 0
