@@ -105,7 +105,7 @@ function criarGraficoHospitais(dados) {
     hospitais = [];
     // visao geral
     if (hospitalSelecionado == null) {
-        for (let item of dados.prejuizo_por_hospital) {
+        for (let item of dados.prejuizo_por_hospital.slice(0, 6)) { 
             hospitais.push({
                 id: item.id_hospital,
                 nome: item.hospital,
