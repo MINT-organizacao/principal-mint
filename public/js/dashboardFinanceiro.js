@@ -43,8 +43,17 @@ function dataCurta(texto) { // "2026-12-01" -> "01/12"
     return partes[2] + "/" + partes[1];
 }
 
+function escapar(texto) { // nomes vêm do banco: não podem virar HTML
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function nomeCurto(nome) {
-    return nome ? nome.replace("Hospital ", "") : "—";
+    return nome ? escapar(nome.replace("Hospital ", "")) : "—";
 }
 
 function capacidade(valor, unidade) {
@@ -190,7 +199,7 @@ function celulaCompra(acao) {
         return `<span class="texto-cinza">Nenhuma prevista</span>`;
     }
 
-    let texto = acao.item ? acao.item : acao.categoria;
+    let texto = escapar(acao.item ? acao.item : acao.categoria);
     let quando = acao.agora ? "agora" : rotuloMes(acao.mes);
     let valor = acao.categoria == "CPU" ? "" : `<small>${brl(acao.valor)}</small>`;
 
@@ -213,7 +222,7 @@ function renderizarFrota(dados, idHospital) {
             let disco = t.disco_total_gb == null ? "sem dados" : (t.disco_total_gb / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " TB";
 
             html += `<tr>
-                <td>${t.nome}<small>${nomeCurto(t.hospital)}</small></td>
+                <td>${escapar(t.nome)}<small>${nomeCurto(t.hospital)}</small></td>
                 <td>${capacidade(t.cpu_threads, "threads")}</td>
                 <td>${capacidade(t.ram_total_gb, "GB")}</td>
                 <td>${disco}</td>
@@ -313,7 +322,7 @@ function renderizarGasto(dados, idHospital) {
 /* --------------------------- CONFIGURAÇÕES --------------------------- */
 
 function itensDaCategoria(configuracao, categoria) {
-    let nomes = configuracao.itens.filter(i => i.categoria == categoria).map(i => i.nome);
+    let nomes = configuracao.itens.filter(i => i.categoria == categoria).map(i => escapar(i.nome));
     return nomes.length ? nomes.join(" + ") : "sem dados";
 }
 
@@ -406,8 +415,8 @@ function montarInsights(dados) {
 
 /* ------------------------------ EXPORTAR ------------------------------ */
 
-function pegar(id) {
-    return document.getElementById(id).textContent.trim().replace(/\s+/g, " ");
+function pegar(id) { // texto da tela, escapado porque vai para document.write
+    return escapar(document.getElementById(id).textContent.trim().replace(/\s+/g, " "));
 }
 
 function exportarPDF() { // mesmo jeito da tela da Helena: janela limpa + imprimir
@@ -417,8 +426,8 @@ function exportarPDF() { // mesmo jeito da tela da Helena: janela limpa + imprim
 
     let terminais = "";
     dadosDashboard.terminais.forEach(function (t) {
-        let acao = t.proxima_acao ? (t.proxima_acao.item || t.proxima_acao.categoria) + " · " + (t.proxima_acao.agora ? "agora" : rotuloMes(t.proxima_acao.mes)) : "Nenhuma prevista";
-        terminais += `<li><b>${t.nome}</b> (${nomeCurto(t.hospital)}) — ${t.situacao || "sem dados"} — próxima compra: ${acao}</li>`;
+        let acao = t.proxima_acao ? escapar(t.proxima_acao.item || t.proxima_acao.categoria) + " · " + (t.proxima_acao.agora ? "agora" : rotuloMes(t.proxima_acao.mes)) : "Nenhuma prevista";
+        terminais += `<li><b>${escapar(t.nome)}</b> (${nomeCurto(t.hospital)}) — ${t.situacao || "sem dados"} — próxima compra: ${acao}</li>`;
     });
 
     let meses = "";
