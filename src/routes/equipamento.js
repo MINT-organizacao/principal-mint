@@ -20,4 +20,8 @@ router.put("/atualizarStatus/:id", function (req, res) {
     equipamentoController.atualizarStatus(req, res);
 });
 
+router.get("/buscarTerminais", function (req, res) {
+    equipamentoController.buscarTerminais(req, res);
+})
+
 module.exports = router;
