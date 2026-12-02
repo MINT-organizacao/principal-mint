@@ -65,9 +65,6 @@
         Custos de equipamentos ↗
     </a>
 
-    <button class="btn-exportar" onclick="exportarExcel()">
-        EXPORTAR
-    </button>
 </div>
 
             </header>
@@ -169,6 +166,10 @@
         <div class="titulo-painel">
             <h2>Distribuição de custos por hospital</h2>
         </div>
+
+        <button id="btnVoltarGeral" onclick="voltarVisaoGeral()" style="display: none;">
+    ←
+</button>
 
         <div class="area-grafico">
             <canvas id="graficoHospitais"></canvas>
@@ -354,6 +355,12 @@ function buscarDadosDashboard() {
 
 
 function atualizarDashboard(dados) {
+
+    if (hospitalSelecionado == null) {
+        btnVoltarGeral.style.display = "none";
+    } else {
+        btnVoltarGeral.style.display = "block";
+    }
 
     criarGraficoPrevisao(dados);
     criarGraficoHospitais(dados);
@@ -550,42 +557,9 @@ function atualizarCoresKpis(kpis) {
     } else {sla.classList.add("normal");}
 }
 
-function exportarExcel() {
-    if (dadosDashboard == null) {
-        alert("Os dados ainda não foram carregados.");
-        return;
-    }
-    let excel = XLSX.utils.book_new();
-
-    // indicadores
-    let indicadores = XLSX.utils.json_to_sheet([
-        dadosDashboard.kpis
-    ]);
-    // historico de custos
-    let historico = XLSX.utils.json_to_sheet(
-        dadosDashboard.historico_prejuizos
-    );
-    // previsao
-    let previsao = XLSX.utils.json_to_sheet(
-        dadosDashboard.previsao_prejuizos
-    );
-    // custos por hospital
-    let hospitais = XLSX.utils.json_to_sheet(
-        dadosDashboard.prejuizo_por_hospital
-    );
-    // custos por sla
-    let slas = XLSX.utils.json_to_sheet(
-        dadosDashboard.divisao_slas
-    );
-
-    // adiciona as abas no excel
-    XLSX.utils.book_append_sheet(excel, indicadores, "Indicadores");
-    XLSX.utils.book_append_sheet(excel, historico, "Histórico");
-    XLSX.utils.book_append_sheet(excel, previsao, "Previsão");
-    XLSX.utils.book_append_sheet(excel, hospitais, "Hospitais");
-    XLSX.utils.book_append_sheet(excel, slas, "SLAs");
-    // baixa o arquivo
-    XLSX.writeFile(excel, "Relatorio_Financeiro_MINT.xlsx");
+function voltarVisaoGeral() {
+    hospitalSelecionado = null;
+    atualizarVisao();
 }
 
 
