@@ -134,8 +134,15 @@ function criarGraficoHospitais(dados) {
                 key: "valor",
                 groups: ["nome"],
                 backgroundColor: function(contexto) {
-                    return cores[contexto.dataIndex % cores.length];
-                },
+
+    let indice = contexto.dataIndex;
+
+    let percentual = indice / Math.max(hospitais.length - 1, 1);
+
+    let indiceCor = Math.round(percentual * (cores.length - 1));
+
+    return cores[indiceCor];
+},
                 borderColor: "#151619",
                 borderWidth: 4,
                 labels: {
