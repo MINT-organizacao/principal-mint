@@ -24,3 +24,27 @@ FROM (
 ) AS simulados
 JOIN hospital h ON h.nome = simulados.hospital
 WHERE NOT EXISTS (SELECT 1 FROM equipamento e WHERE e.mac_address = simulados.mac);
+
+-- ---------------------------------------------------------------------
+-- Capacidade instalada dos terminais (usada no cálculo da capacidade ociosa)
+-- Os componentes quantidade_nucleos, memoria_total_gb e disco_total_gb já existem
+-- no script-bd.sql; aqui só corrigimos a conversão para GB (era / 10243, o certo
+-- é / 1024**3) e ligamos os três aos terminais reais.
+-- limite_max alto: capacidade não é métrica de alerta e não deve abrir chamado.
+-- ---------------------------------------------------------------------
+UPDATE componente_monitorado
+SET comando = 'lambda: round(psutil.virtual_memory().total / 1024**3, 2)'
+WHERE identificador = 'memoria_total_gb';
+
+UPDATE componente_monitorado
+SET comando = 'lambda: round(psutil.disk_usage("/").total / 1024**3, 2)'
+WHERE identificador = 'disco_total_gb';
+
+INSERT INTO equip_comp (fk_equipamento, fk_componente, limite_min, limite_max, situacao)
+SELECT e.id, c.id, 0, 999999, 'ativo'
+FROM equipamento e
+JOIN componente_monitorado c ON c.identificador IN ('quantidade_nucleos', 'memoria_total_gb', 'disco_total_gb')
+WHERE e.mac_address NOT LIKE '02:00:00:00:00:%'
+AND NOT EXISTS (
+    SELECT 1 FROM equip_comp ec WHERE ec.fk_equipamento = e.id AND ec.fk_componente = c.id
+);
