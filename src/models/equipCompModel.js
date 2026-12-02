@@ -14,9 +14,8 @@ function cadastrar(fk_equipamento, fk_componente, limite_minimo, limite_maximo) 
         INSERT INTO equip_comp (
         fk_equipamento,
         fk_componente,
-        limite,
-        limite_minimo,
-        limite_maximo,
+        limite_min,
+        limite_max,
         situacao
     )
     VALUES (
@@ -29,8 +28,8 @@ function cadastrar(fk_equipamento, fk_componente, limite_minimo, limite_maximo) 
     )
     ON DUPLICATE KEY UPDATE
         limite = VALUES(limite),
-        limite_minimo = VALUES(limite_minimo),
-        limite_maximo = VALUES(limite_maximo),
+        limite_min = VALUES(limite_minimo),
+        limite_max = VALUES(limite_maximo),
         situacao = 1;
 `;
 
@@ -47,9 +46,8 @@ function listar() {
             ec.fk_componente,
             cm.nome AS nome_componente,
             cm.tipo_valor,
-            ec.limite,
-            ec.limite_minimo,
-            ec.limite_maximo,
+            ec.limite_min,
+            ec.limite_max,
             ec.situacao
         FROM equip_comp ec
         INNER JOIN componente_monitorado cm
@@ -87,11 +85,11 @@ function salvar(idTerminal, componentes) {
         }
 
         var valores = componentes.map(function (c) {
-            return `(${id}, ${Number(c.fk_componente)}, ${Number(c.limite_maximo)}, ${Number(c.limite_minimo)}, ${Number(c.limite_maximo)})`;
+            return `(${id}, ${Number(c.fk_componente)}, ${Number(c.limite_minimo)}, ${Number(c.limite_maximo)})`;
         }).join(",");
 
         return database.executar(`
-            INSERT INTO equip_comp (fk_equipamento, fk_componente, limite, limite_minimo, limite_maximo)
+            INSERT INTO equip_comp (fk_equipamento, fk_componente, limite_min, limite_max)
             VALUES ${valores};
         `);
     });
