@@ -30,7 +30,7 @@ async function buscarDashboard(idEmpresa) { //async funcao assincrona - pode dem
     let dados = JSON.parse(arquivo);
 
 
-    // busca o limite orcamentario no banco
+    // busca o limite orcamento no banco
     let instrucaoSql = `
         SELECT SUM(limite_orcamento) AS limite_orcamento
         FROM sla_contrato
@@ -38,9 +38,34 @@ async function buscarDashboard(idEmpresa) { //async funcao assincrona - pode dem
         AND CURDATE() BETWEEN data_inicio AND data_fim;
     `;
 
-    let resultado = await database.executar(instrucaoSql);
+    let resultado = await database.executar(instrucaoSql); // espera resposta antes de continuar
 
     dados.kpis.limite_orcamento = Number(resultado[0].limite_orcamento);
+
+    // prcura custo de cada hosp
+let sqlHospitais = `
+    SELECT fk_hospital, SUM(limite_orcamento) AS limite_orcamento
+    FROM sla_contrato
+    WHERE fk_empresa = ${idEmpresa}
+    AND CURDATE() BETWEEN data_inicio AND data_fim
+    GROUP BY fk_hospital;
+`;
+
+let orcamentos = await database.executar(sqlHospitais); // espera resposta antes de continuar
+
+for (let hospital of dados.dados_hospitais) {
+
+    hospital.kpis.limite_orcamento = 0;
+
+    for (let orcamento of orcamentos) {
+
+        if (hospital.id_hospital == orcamento.fk_hospital) {
+
+            hospital.kpis.limite_orcamento = Number(orcamento.limite_orcamento);
+
+        }
+    }
+}
 
     return dados;
 }
