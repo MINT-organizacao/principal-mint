@@ -6,12 +6,16 @@ function criarGraficoPrevisao(dados) {
     let meses = [];
     let historico = [];
     let previsao = [];
+    
+    
 
-    // add os dados historicos
-    for (let item of dados.historico_prejuizos) {
-        meses.push(item.mes);
-        historico.push(item.prejuizo);
-        previsao.push(null);}
+
+    // add os dados dos ultimos 6 meses
+for (let item of dados.historico_prejuizos.slice(-6)) { //pega os ultimos 6 da lista
+    meses.push(item.mes);
+    historico.push(item.prejuizo);
+    previsao.push(null);
+}
 
     //ultimo custo registrado com a previsao
     if (dados.previsao_prejuizos.length > 0 && historico.length > 0) {
