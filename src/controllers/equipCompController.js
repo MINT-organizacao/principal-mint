@@ -85,10 +85,28 @@ function salvar(req, res) {
         });
 }
 
+function buscarComponentesPorTerminal(req, res) {
+    fk_equipamento = req.params.idTerminal;
+    if(fk_equipamento == undefined){
+        res.status(400).send("Seu fk_equipamento está undefined!")
+    }
+
+    equipCompModel.buscarComponentesPorTerminal(fk_equipamento)
+        .then(function(resultado) {
+            res.json(resultado);
+        })
+        .catch(function(erro) {
+            console.log("Erro ao listar componentes:", erro);
+            res.status(500).json(erro.sqlMessage);
+        });
+
+}
+
 
 module.exports = {
     cadastrar,
     listar,
     deletar,
-    salvar
+    salvar,
+    buscarComponentesPorTerminal
 };
