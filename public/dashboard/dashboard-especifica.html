@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINT - Histórico e Análise Aprofundada</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/dashboard-especifica.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+  <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon" />
+  <script src="../js/sessao.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <input type="checkbox" id="check-nav-menu" />
+    <label for="check-nav-menu" class="btn-menu">☰</label>
+    <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="../dashboard/dashboard-especifica.html">HISTÓRICO</a></li>
+        <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
+        <li><a href="../dashboard/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
+        <li><a href="../login.html" onclick="sair(); return false;">SAIR</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside id="sidebar">
+    <div>
+      <div class="logoSide">
+        <img src="../assets/img/logo-horizontal.png" class="logo-md" />
+        <p>Monitoring & Infrastructure Technology</p>
+        <div class="linha"></div>
+      </div>
+      <ul class="menu">
+        <a href="../dashboard/dashboard.html">
+          <li class="ativo">Histórico e Análises</li>
+        </a>
+        <a href="../dashboard/cadastro.html">
+          <li>Gerenciar Usuários</li>
+        </a>
+        <a href="../dashboard/cadastro-hospital.html">
+          <li>Gerenciar Hospitais</li>
+        </a>
+      </ul>
+    </div>
+    <div class="perfil">
+      <img src="../assets/img/helena.png" class="icon" />
+      <div class="nome-cargo">
+        <h6>Helena Costa</h6>
+        <p>Gestora</p>
+      </div>
+      <img src="../assets/img/sair.png" class="icon" onclick="sair()" />
+    </div>
+  </aside>
+
+  <main id="campo" class="container hist-page">
+    <section class="hist-hero">
+      <!-- Aqui, mudar para sessionStorage -->
+      <div>
+        <h2>Olá, Helena Costa!</h2>
+        <h1>Hospital São Donato</h1>
+        <p>Análise aprofundada do histórico operacional</p>
+      </div>
+
+      <div class="hist-hero-filter">
+        <label class="hist-label" for="filtrar_terminal">Terminal</label>
+        <select id="filtrar_terminal" class="hist-select">
+          <!-- BD - terminais do hospital X -->
+          <!-- <option value="T01" selected>Terminal 01</option>
+          <option value="T02">Terminal 02</option>
+          <option value="T03">Terminal 03</option> -->
+        </select>
+        <label class="hist-label" for="filtrar_componente">Componente</label>
+        <select id="filtrar_componente" class="hist-select">
+          <!-- BD - componentes -->
+          <!-- <option value="RAM" selected>RAM</option>
+          <option value="CPU">CPU</option>
+          <option value="DISCO">Disco</option> -->
+        </select>
+      </div>
+    </section>
+
+    <section class="hist-kpi-grid">
+      <article class="hist-card hist-kpi estado-atencao" id="kpi-cap-card">
+        <div class="hist-kpi-body">
+          <div class="hist-kpi-head">
+            <!-- (RAM) muda conforme o componente de option -->
+            <div class="hist-kpi-title" id="kpi-cap-title">Capacidade Mensal (RAM)</div>
+            <span class="hist-kpi-badge" id="kpi-cap-badge">ATENÇÃO</span>
+          </div>
+          <!-- média de consumo (S3 cálculo (perguntar para o murilo como faz)) 
+            adicionar um / zona crítica pequenininho 
+          -->
+          <div class="hist-kpi-value" id="kpi-cap-value">78,4% <span>↑ 6,2% vs. Outubro</span></div>
+          <!-- Recomendação como if? -->
+          <p class="hist-kpi-desc" id="kpi-cap-desc">
+            Média mensal próxima do limite. Recomenda-se avaliar upgrade de memória para evitar gargalos em horários de
+            pico.
+          </p>
+        </div>
+        <div class="hist-kpi-icon" id="kpi-cap-icon">
+          <img src="../assets/img/monitoramento.png" alt="Capacidade" />
+        </div>
+        <div class="hist-kpi-bar"></div>
+      </article>
+
+      <article class="hist-card hist-kpi estado-atencao" id="kpi-est-card">
+        <div class="hist-kpi-body">
+          <div class="hist-kpi-head">
+            <div class="hist-kpi-title" id="kpi-est-title">Índice de Estabilidade Operacional (RAM)</div>
+            <span class="hist-kpi-badge" id="kpi-est-badge">ATENÇÃO</span>
+          </div>
+          <div class="hist-kpi-value" id="kpi-est-value">94,2% <span>↓ 2,1% vs. Outubro</span></div>
+          <p class="hist-kpi-desc" id="kpi-est-desc">
+            Cálculo baseado no tempo fora da zona crítica e no volume de incidentes abertos no período.
+          </p>
+        </div>
+        <div class="hist-kpi-icon" id="kpi-est-icon">
+          <img src="../assets/img/terminal.png" alt="Estabilidade" />
+        </div>
+        <div class="hist-kpi-bar"></div>
+      </article>
+    </section>
+
+    <section class="hist-charts">
+      <article class="hist-card hist-chart-card">
+        <div class="hist-card-head">
+          <div>
+            <h3>Uso do Componente ao longo do dia</h3>
+            <p class="hist-sub" id="sub-grafico-terminal">Terminal 01 em análise com projeção de 5h</p>
+          </div>
+        </div>
+        <div class="hist-chart-wrap">
+          <canvas id="graficoPredicao"></canvas>
+        </div>
+        <div class="hist-chart-note">
+          <span class="hist-dot hist-dot-normal"></span> real até AGORA
+          <span class="hist-dot hist-dot-warning"></span> projeção +5h
+          <span class="hist-dot hist-dot-critical"></span> zona crítica (>= 85%)
+        </div>
+      </article>
+
+      <article class="hist-card hist-chart-card">
+        <div class="hist-card-head">
+          <div>
+            <h3>Distribuição de Recursos por Processo</h3>
+            <p class="hist-sub" id="sub-grafico-processos">Composição de uso de RAM ao longo do dia</p>
+          </div>
+        </div>
+        <div class="hist-chart-wrap">
+          <canvas id="graficoAreaEmpilhada"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="hist-card hist-alerts-card">
+      <div class="hist-alerts-head">
+        <div>
+          <h3>Alertas e Incidentes Recentes</h3>
+          <p class="hist-sub" id="sub-feed-alertas">Ocorrências recentes de todos os terminais</p>
+        </div>
+        <div class="hist-alerts-legend">
+          <span><span class="hist-dot hist-dot-critical"></span> Crítico</span>
+          <span><span class="hist-dot hist-dot-warning"></span> Atenção</span>
+          <span><span class="hist-dot hist-dot-normal"></span> Normalizado</span>
+          <span class="hist-alerts-counter" id="alerta-contador">0 ocorrências</span>
+        </div>
+      </div>
+      <div class="hist-alerts-list" id="feed-alertas-terminal"></div>
+    </section>
+  </main>
+
+  <script>
+    let idEquipamentoAtual = null;
+    // Preciso de sessionStorage idHospital, nomeHospital e do mac do terminal selecionado no select
+    // precisa atualizar o terminal automáticamente, mas o hospital deve ser constante
+    // data precisa ser a hora atual
+
+
+
+    //Só front
+    Chart.defaults.color = '#9ca3af';
+    Chart.defaults.font.family = 'Montserrat, sans-serif';
+    Chart.defaults.font.size = 11;
+    // Só front, acho que não vai ter o "bom"
+    const corEstado = {
+      bom: '#13aa63',
+      atencao: '#f59e0b',
+      critico: '#ff1a1a',
+    };
+
+    // Dados mockados de exemplo
+    const dadosComponentes = {
+      RAM: {
+        capacidade: {
+          valor: 78.4,
+          variacao: 6.2,
+          comparativo: 'Outubro',
+          estado: 'atencao',
+          recomendacao: 'Média mensal próxima do limite. Recomenda-se avaliar upgrade de memória para evitar gargalos em horários de pico.',
+        },
+        estabilidade: {
+          valor: 94.2,
+          variacao: -2.1,
+          comparativo: 'Outubro',
+          estado: 'atencao',
+          explicacao: 'Cálculo baseado no tempo fora da zona crítica e no volume de incidentes abertos no período.',
+        },
+        processos: {
+          labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+          series: {
+            SO: [24, 25, 24, 23, 23, 22, 22, 22, 21, 21, 20],
+            Telemetria: [6, 6, 7, 7, 8, 8, 9, 9, 9, 10, 10],
+            DICOM: [10, 12, 15, 18, 22, 24, 28, 31, 33, 35, 36],
+          },
+        },
+      },
+      CPU: {
+        capacidade: {
+          valor: 54.1,
+          variacao: -1.4,
+          comparativo: 'Outubro',
+          estado: 'bom',
+          recomendacao: 'Processamento dentro da faixa ideal ao longo do mês, sem necessidade de intervenção de hardware.',
+        },
+        estabilidade: {
+          valor: 97.1,
+          variacao: 0.6,
+          comparativo: 'Outubro',
+          estado: 'bom',
+          explicacao: 'Cálculo baseado no tempo fora da zona crítica e no volume de incidentes abertos no período.',
+        },
+        processos: {
+          labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+          series: {
+            SO: [26, 25, 25, 24, 24, 23, 23, 22, 22, 21, 21],
+            Telemetria: [9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12],
+            DICOM: [8, 9, 10, 10, 11, 11, 12, 12, 13, 14, 15],
+          },
+        },
+      },
+      DISCO: {
+        capacidade: {
+          valor: 89.2,
+          variacao: 7.8,
+          comparativo: 'Outubro',
+          estado: 'critico',
+          recomendacao: 'Armazenamento local próximo da saturação pelo volume de imagens DICOM. Expansão ou limpeza de retenção recomendada.',
+        },
+        estabilidade: {
+          valor: 88.7,
+          variacao: -4.0,
+          comparativo: 'Outubro',
+          estado: 'critico',
+          explicacao: 'Cálculo baseado no tempo fora da zona crítica e no volume de incidentes abertos no período.',
+        },
+        processos: {
+          labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+          series: {
+            SO: [14, 14, 15, 15, 15, 15, 15, 16, 16, 16, 16],
+            Telemetria: [10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 13],
+            DICOM: [34, 36, 40, 45, 49, 52, 56, 59, 62, 64, 66],
+          },
+        },
+      },
+    };
+
+    // Vai sair com o back
+    const ajustesTerminais = {
+      T01: { kpiCap: 0, kpiEst: 0, serie: 0 },
+      T02: { kpiCap: -2.1, kpiEst: 0.9, serie: -4 },
+      T03: { kpiCap: 3.6, kpiEst: -3.8, serie: 5 },
+    };
+
+    // Dados mockados
+    const dadosTerminais = {
+      T01: {
+        nome: 'Terminal 01',
+        labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+        agoraIndex: 5,
+        usoReal: [52, 56, 61, 68, 74, 78],
+        projecao: [81, 84, 87, 89, 90],
+        faixaInferior: [null, null, null, null, null, 78, 79, 81, 83, 84, 85],
+        faixaSuperior: [null, null, null, null, null, 78, 82, 86, 89, 91, 93],
+      },
+      T02: {
+        nome: 'Terminal 02',
+        labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+        agoraIndex: 5,
+        usoReal: [38, 41, 45, 49, 52, 54],
+        projecao: [56, 58, 60, 61, 62],
+        faixaInferior: [null, null, null, null, null, 54, 55, 56, 57, 58, 58],
+        faixaSuperior: [null, null, null, null, null, 54, 57, 60, 62, 64, 65],
+      },
+      T03: {
+        nome: 'Terminal 03',
+        labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+        agoraIndex: 5,
+        usoReal: [60, 64, 69, 74, 79, 83],
+        projecao: [86, 88, 91, 93, 95],
+        faixaInferior: [null, null, null, null, null, 83, 84, 86, 87, 88, 89],
+        faixaSuperior: [null, null, null, null, null, 83, 87, 90, 93, 95, 97],
+      },
+    };
+
+    // Dados mockados
+    const alertasPorTerminal = {
+      T01: [
+        {
+          severidade: 'critico',
+          terminal: 'Terminal 01',
+          processo: 'dicom_viewer.exe',
+          pid: 4812,
+          horario: 'Hoje, 14:42',
+          descricao: 'Consumo de RAM acima de 85% por 15 min. Análise imediata recomendada.',
+        },
+        {
+          severidade: 'atencao',
+          terminal: 'Terminal 01',
+          processo: 'telemetria_srv.exe',
+          pid: 2031,
+          horario: 'Hoje, 12:10',
+          descricao: 'Fila de telemetria acima da média e com tendência de crescimento no período.',
+        },
+        {
+          severidade: 'normalizado',
+          terminal: 'Terminal 01',
+          processo: 'so_windows',
+          pid: 0,
+          horario: 'Hoje, 09:25',
+          descricao: 'Oscilação curta de CPU estabilizada após reprocessamento automático.',
+        },
+      ],
+      T02: [
+        {
+          severidade: 'atencao',
+          terminal: 'Terminal 02',
+          processo: 'dicom_cache.exe',
+          pid: 2710,
+          horario: 'Hoje, 13:18',
+          descricao: 'Pico temporário de disco em gravação de imagens, sem perda de performance aparente.',
+        },
+        {
+          severidade: 'normalizado',
+          terminal: 'Terminal 02',
+          processo: 'sync_agent.exe',
+          pid: 1904,
+          horario: 'Hoje, 11:06',
+          descricao: 'Latência de rede voltou ao padrão após sincronização com o servidor central.',
+        },
+        {
+          severidade: 'normalizado',
+          terminal: 'Terminal 02',
+          processo: 'viewer_shell.exe',
+          pid: 1184,
+          horario: 'Ontem, 18:40',
+          descricao: 'Sessão de usuário finalizada sem persistência de alertas ativos.',
+        },
+      ],
+      T03: [
+        {
+          severidade: 'critico',
+          terminal: 'Terminal 03',
+          processo: 'render_dicom.exe',
+          pid: 5044,
+          horario: 'Hoje, 15:02',
+          descricao: 'CPU atingiu faixa crítica durante fila de laudos com renderização simultânea.',
+        },
+        {
+          severidade: 'atencao',
+          terminal: 'Terminal 03',
+          processo: 'backup_local.exe',
+          pid: 2201,
+          horario: 'Hoje, 10:44',
+          descricao: 'Backup incremental estendeu o uso de disco acima do previsto por 18 min.',
+        },
+        {
+          severidade: 'normalizado',
+          terminal: 'Terminal 03',
+          processo: 'telemetria_srv.exe',
+          pid: 2031,
+          horario: 'Ontem, 17:15',
+          descricao: 'Repasse de métricas regularizado após reinício do agente local.',
+        },
+      ],
+    };
+
+    let graficoPredicao;
+    let graficoAreaEmpilhada;
+    // Vai estar relacionado ao SessionStorage (card da tela anterior)
+    let componenteAtual = 'RAM';
+    // Vai estar relacionado ao SessionStorage (card da tela anterior)
+    let terminalAtual = 'T01';
+
+    // Só para o front
+    function formatarPercentual(valor) {
+      return `${Number(valor).toFixed(1).replace('.', ',')}%`;
+    }
+
+    // só para o front
+    function formatarVariacao(valor, comparativo) {
+      const seta = valor >= 0 ? '↑' : '↓';
+      return `${seta} ${Math.abs(valor).toFixed(1).replace('.', ',')}% vs. ${comparativo}`;
+    }
+
+    // só para o front
+    function textoEstado(estado) {
+      if (estado === 'critico') return 'CRÍTICO';
+      if (estado === 'bom') return 'NORMAL';
+      return 'ATENÇÃO';
+    }
+
+    //só para front
+    function classeEstado(estado) {
+      if (estado === 'critico') return 'estado-critico';
+      if (estado === 'bom') return 'estado-bom';
+      return 'estado-atencao';
+    }
+    //só para front
+    function corDoEstado(estado) {
+      return corEstado[estado] || corEstado.atencao;
+    }
+
+    //não precisa refatorar
+    function calcularLinhaReal(labels, dadosTerminal) {
+      return labels.map((_, index) => (index <= dadosTerminal.agoraIndex ? dadosTerminal.usoReal[index] : dadosTerminal.projecao[index - dadosTerminal.agoraIndex - 1]));
+    }
+
+    //Função só para o front
+    function atualizarKpi(prefixo, info) {
+      const card = document.getElementById(`${prefixo}-card`);
+      const icon = document.getElementById(`${prefixo}-icon`);
+      const badge = document.getElementById(`${prefixo}-badge`);
+      const value = document.getElementById(`${prefixo}-value`);
+      const title = document.getElementById(`${prefixo}-title`);
+      const desc = document.getElementById(`${prefixo}-desc`);
+      const indicator = value.querySelector('span');
+      const estado = classeEstado(info.estado);
+      const cor = corDoEstado(info.estado);
+
+      card.className = `hist-card hist-kpi ${estado}`;
+      icon.style.backgroundColor = cor;
+      badge.textContent = textoEstado(info.estado);
+      badge.style.backgroundColor = cor;
+      title.textContent = prefixo === 'kpi-cap' ? `Capacidade Mensal (${componenteAtual})` : `Índice de Estabilidade Operacional (${componenteAtual})`;
+      value.firstChild.nodeValue = `${formatarPercentual(info.valor)} `;
+      indicator.textContent = formatarVariacao(info.variacao, info.comparativo);
+      indicator.style.color = cor;
+      desc.textContent = prefixo === 'kpi-cap' ? info.recomendacao : info.explicacao;
+    }
+
+    // Remover
+    function obterKpiAjustado(base, chave, ajusteTerminal) {
+      const delta = chave === 'capacidade' ? ajusteTerminal.kpiCap : ajusteTerminal.kpiEst;
+      const valor = Math.max(0, Math.min(100, base.valor + delta));
+      const variacao = base.variacao + (chave === 'capacidade' ? ajusteTerminal.kpiCap / 2 : ajusteTerminal.kpiEst / 2);
+      return { ...base, valor, variacao };
+    }
+
+    // Só front end
+    function ajustarRotulosDosEixos(grafico, tamanho) {
+      const compacto = tamanho.height < 210 || tamanho.width < 420;
+      grafico.options.scales.x.ticks.maxTicksLimit = compacto ? 6 : 11;
+      grafico.options.scales.y.ticks.maxTicksLimit = compacto ? 5 : 11;
+    }
+
+    // function renderizarGraficoPredicao() {
+    //   // Nome: através do banco pelo mac
+    //   // (horários) for para pegar só as primeiras duas labels: []
+
+    //   //       T01: {
+    //   //   nome: 'Terminal 01',
+    //   //   labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
+    //   //   agoraIndex: 5,
+    //   //   usoReal: [52, 56, 61, 68, 74, 78],
+    //   //   projecao: [81, 84, 87, 89, 90],
+    //   //   faixaInferior: [null, null, null, null, null, 78, 79, 81, 83, 84, 85],
+    //   //   faixaSuperior: [null, null, null, null, null, 78, 82, 86, 89, 91, 93],
+    //   // },
+
+
+    //   // const dadosTerminal = dadosTerminais[terminalAtual];
+    //   const dadosTerminal = dadosTerminais[terminalAtual];
+    //   const labels = dadosTerminal.labels;
+    //   const dadosLinha = calcularLinhaReal(labels, dadosTerminal);
+    //   const corLinha = terminalAtual === 'T03' ? '#ff1a1a' : terminalAtual === 'T02' ? '#f59e0b' : '#ff4d4d';
+    //   const corFaixa = terminalAtual === 'T03' ? 'rgba(255, 26, 26, 0.12)' : terminalAtual === 'T02' ? 'rgba(245, 158, 11, 0.12)' : 'rgba(255, 77, 77, 0.12)';
+    //   const ctx = document.getElementById('graficoPredicao').getContext('2d');
+
+    //   if (graficoPredicao) {
+    //     graficoPredicao.destroy();
+    //   }
+
+    //   graficoPredicao = new Chart(ctx, {
+    //     type: 'line',
+    //     data: {
+    //       labels,
+    //       datasets: [
+    //         {
+    //           label: 'Faixa de confiança',
+    //           data: dadosTerminal.faixaInferior,
+    //           borderColor: 'transparent',
+    //           backgroundColor: corFaixa,
+    //           fill: '+1',
+    //           pointRadius: 0,
+    //           tension: 0.35,
+    //           order: 1,
+    //         },
+    //         {
+    //           label: 'Faixa de confiança',
+    //           data: dadosTerminal.faixaSuperior,
+    //           borderColor: 'transparent',
+    //           backgroundColor: corFaixa,
+    //           fill: false,
+    //           pointRadius: 0,
+    //           tension: 0.35,
+    //           order: 1,
+    //         },
+    //         {
+    //           label: 'Uso do componente (%)',
+    //           data: dadosLinha,
+    //           borderColor: corLinha,
+    //           backgroundColor: corLinha,
+    //           pointBackgroundColor: corLinha,
+    //           pointRadius: 2,
+    //           tension: 0.35,
+    //           segment: {
+    //             borderDash: (ctx) => (ctx.p0DataIndex >= dadosTerminal.agoraIndex ? [7, 6] : undefined),
+    //           },
+    //           order: 2,
+    //         },
+    //       ],
+    //     },
+    //     options: {
+    //       responsive: true,
+    //       onResize: ajustarRotulosDosEixos,
+    //       maintainAspectRatio: false,
+    //       animation: false,
+    //       interaction: {
+    //         mode: 'index',
+    //         intersect: false,
+    //       },
+    //       scales: {
+    //         y: {
+    //           beginAtZero: true,
+    //           max: 100,
+    //           ticks: { color: '#9ca3af' },
+    //           grid: { color: 'rgba(255,255,255,0.05)' },
+    //         },
+    //         x: {
+    //           ticks: { color: '#9ca3af' },
+    //           grid: { display: false },
+    //         },
+    //       },
+    //       plugins: {
+    //         legend: { display: false },
+    //         annotation: {
+    //           annotations: {
+    //             agora: {
+    //               type: 'line',
+    //               xMin: labels[dadosTerminal.agoraIndex],
+    //               xMax: labels[dadosTerminal.agoraIndex],
+    //               borderColor: 'rgba(255,255,255,0.65)',
+    //               borderWidth: 2,
+    //               borderDash: [6, 6],
+    //               label: {
+    //                 display: true,
+    //                 content: 'AGORA',
+    //                 backgroundColor: '#ffffff',
+    //                 color: '#000000',
+    //                 font: { size: 10, weight: 'bold' },
+    //               },
+    //             },
+    //             critica: {
+    //               type: 'box',
+    //               yMin: 85,
+    //               yMax: 100,
+    //               backgroundColor: 'rgba(255,26,26,0.12)',
+    //               borderColor: 'rgba(255,26,26,0.4)',
+    //               borderWidth: 1,
+    //               label: {
+    //                 display: true,
+    //                 content: 'ZONA CRÍTICA (>= 85%)',
+    //                 position: 'start',
+    //                 backgroundColor: 'transparent',
+    //                 color: '#ff6b6b',
+    //                 font: { size: 10, weight: 'bold' },
+    //               },
+    //             },
+    //           },
+    //         },
+    //         tooltip: {
+    //           callbacks: {
+    //             label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(1).replace('.', ',')}%`,
+    //           },
+    //         },
+    //       },
+    //     },
+    //   });
+    // }
+    function renderizarGraficoPredicao(dados) {
+      const ctx = document.getElementById('graficoPredicao').getContext('2d');
+      if (graficoPredicao) graficoPredicao.destroy();
+
+      if (!dados || !dados.timestamps || !dados.timestamps.length) {
+        // Sem dados: mostra estado vazio
+        graficoPredicao = new Chart(ctx, {
+          type: 'line',
+          data: { datasets: [] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+            },
+          },
+        });
+        return;
+      }
+
+      const ultimoReal = dados.usoReal[dados.usoReal.length - 1];
+      const corLinha =
+        ultimoReal >= 85 ? '#ff1a1a' :
+          ultimoReal >= 70 ? '#f59e0b' :
+            '#13aa63';
+      const corFaixa =
+        ultimoReal >= 85 ? 'rgba(255,26,26,0.12)' :
+          ultimoReal >= 70 ? 'rgba(245,158,11,0.12)' :
+            'rgba(19,170,99,0.12)';
+
+      // Datasets no formato {x, y}
+      const dataReal = dados.timestamps.map((ts, i) => ({ x: ts, y: dados.usoReal[i] }));
+
+      const ancora = [{ x: dados.agoraTimestamp, y: ultimoReal }];
+
+      const dataProjecao = [
+        ...ancora,
+        ...dados.timestampsProjecao.map((ts, i) => ({ x: ts, y: dados.projecao[i] })),
+      ];
+      const dataFaixaInf = [
+        ...ancora,
+        ...dados.timestampsProjecao.map((ts, i) => ({ x: ts, y: dados.faixaInferior[i] })),
+      ];
+      const dataFaixaSup = [
+        ...ancora,
+        ...dados.timestampsProjecao.map((ts, i) => ({ x: ts, y: dados.faixaSuperior[i] })),
+      ];
+
+      graficoPredicao = new Chart(ctx, {
+        type: 'line',
+        data: {
+          datasets: [
+            {
+              label: 'Faixa de confiança',
+              data: dataFaixaInf,
+              borderColor: 'transparent',
+              backgroundColor: corFaixa,
+              fill: '+1',
+              pointRadius: 0,
+              tension: 0.2,
+              order: 1,
+            },
+            {
+              label: 'Faixa de confiança',
+              data: dataFaixaSup,
+              borderColor: 'transparent',
+              backgroundColor: corFaixa,
+              fill: false,
+              pointRadius: 0,
+              tension: 0.2,
+              order: 1,
+            },
+            {
+              label: 'Uso real',
+              data: dataReal,
+              borderColor: corLinha,
+              backgroundColor: corLinha,
+              pointRadius: 0,
+              borderWidth: 2,
+              tension: 0.2,
+              order: 2,
+            },
+            {
+              label: 'Projeção +5h',
+              data: dataProjecao,
+              borderColor: corLinha,
+              backgroundColor: corLinha,
+              pointRadius: 0,
+              borderDash: [7, 6],
+              borderWidth: 2,
+              tension: 0.2,
+              order: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              type: 'time',
+              time: {
+                unit: 'hour',
+                displayFormats: { hour: 'HH:mm' },
+                tooltipFormat: 'dd/MM HH:mm',
+              },
+              ticks: {
+                color: '#9ca3af',
+                maxTicksLimit: 10,
+              },
+              grid: { display: false },
+            },
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#9ca3af' },
+              grid: { color: 'rgba(255,255,255,0.05)' },
+            },
+          },
+          plugins: {
+            legend: { display: false },
+            annotation: {
+              annotations: {
+                agora: {
+                  type: 'line',
+                  xMin: dados.agoraTimestamp,
+                  xMax: dados.agoraTimestamp,
+                  borderColor: 'rgba(255,255,255,0.65)',
+                  borderWidth: 2,
+                  borderDash: [6, 6],
+                  label: {
+                    display: true,
+                    content: 'AGORA',
+                    backgroundColor: '#ffffff',
+                    color: '#000000',
+                    font: { size: 10, weight: 'bold' },
+                  },
+                },
+                critica: {
+                  type: 'box',
+                  yMin: 85,
+                  yMax: 100,
+                  backgroundColor: 'rgba(255,26,26,0.12)',
+                  borderColor: 'rgba(255,26,26,0.4)',
+                  borderWidth: 1,
+                  label: {
+                    display: true,
+                    content: 'ZONA CRÍTICA (>= 85%)',
+                    position: 'start',
+                    backgroundColor: 'transparent',
+                    color: '#ff6b6b',
+                    font: { size: 10, weight: 'bold' },
+                  },
+                },
+              },
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) =>
+                  `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(1).replace('.', ',')}%`,
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function renderizarGraficoProcessos() {
+      const dados = dadosComponentes[componenteAtual].processos;
+      const ajuste = ajustesTerminais[terminalAtual] || ajustesTerminais.T01;
+      const offset = ajuste.serie;
+      const ajustarSerie = (serie) => serie.map((valor) => Math.max(0, Math.min(100, valor + offset)));
+      const ctx = document.getElementById('graficoAreaEmpilhada').getContext('2d');
+
+      if (graficoAreaEmpilhada) {
+        graficoAreaEmpilhada.destroy();
+      }
+
+      graficoAreaEmpilhada = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dados.labels,
+          datasets: [
+            {
+              label: 'Sistema Operacional (SO)',
+              data: ajustarSerie(dados.series.SO),
+              backgroundColor: 'rgba(100,116,139,0.45)',
+              borderColor: '#64748b',
+              borderWidth: 1.5,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 2,
+            },
+            {
+              label: 'Telemetria',
+              data: ajustarSerie(dados.series.Telemetria),
+              backgroundColor: 'rgba(0,247,255,0.35)',
+              borderColor: '#00f7ff',
+              borderWidth: 1.5,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 2,
+            },
+            {
+              label: 'DICOM',
+              data: ajustarSerie(dados.series.DICOM),
+              backgroundColor: 'rgba(239,68,68,0.45)',
+              borderColor: '#ef4444',
+              borderWidth: 1.5,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          onResize: ajustarRotulosDosEixos,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          scales: {
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#9ca3af' },
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              title: {
+                display: true,
+                text: 'Composição de Uso (%)',
+                color: '#9ca3af',
+              },
+            },
+            x: {
+              ticks: { color: '#9ca3af' },
+              grid: { display: false },
+            },
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#ffffff',
+                usePointStyle: true,
+                boxWidth: 8,
+              },
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(1).replace('.', ',')}%`,
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function renderizarAlertas() {
+      const feed = document.getElementById('feed-alertas-terminal');
+      const contador = document.getElementById('alerta-contador');
+      const alertas = Object.values(alertasPorTerminal).flat();
+
+      contador.textContent = `${alertas.length} ocorrência${alertas.length === 1 ? '' : 's'}`;
+
+      if (!alertas.length) {
+        feed.innerHTML = '<div class="hist-empty">Nenhum alerta recente disponível.</div>';
+        return;
+      }
+
+      feed.innerHTML = alertas.map((alerta) => {
+        const classe = `estado-${alerta.severidade}`;
+        const tag = alerta.severidade === 'critico' ? 'CRÍTICO' : alerta.severidade === 'atencao' ? 'ATENÇÃO' : 'NORMALIZADO';
+
+        return `
+          <div class="hist-alert-item ${classe}">
+            <div class="hist-alert-top">
+              <div class="hist-alert-meta">
+                <span class="hist-alert-tag ${classe}">${tag}</span>
+                <span class="hist-alert-terminal">[${alerta.terminal}]</span>
+              </div>
+              <span class="hist-alert-time">${alerta.horario}</span>
+            </div>
+            <div class="hist-alert-title">${alerta.processo} (PID ${alerta.pid})</div>
+            <div class="hist-alert-desc">${alerta.descricao}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // async function atualizarTela() {
+    //   const idEmpresa = sessionStorage.ID_EMPRESA;
+    //   // const idHospital = sessionStorage.ID_HOSPITAL;
+    //   const idHospital = 1;
+    //   // const mac = terminalAtual;
+    //   const mac = "68:17:29:82:AE:5B";
+    //   // const componente = componenteAtual;
+    //   const componente = "ram_percent"
+    //   // const data = new Date().toISOString().slice(0, 10);
+    //   const data = "2026-12-01"
+
+
+    //   // vai ser um fetch agora
+    //   // const dadosComponente = dadosComponentes[componenteAtual];
+    //   // const ajusteTerminal = ajustesTerminais[terminalAtual] || ajustesTerminais.T01;
+    //   // document.getElementById('sub-grafico-processos').textContent = `Composição de uso de ${componenteAtual} ao longo do dia`;
+    //   // document.getElementById('sub-grafico-terminal').textContent = `${dadosTerminais[terminalAtual].nome} em análise com projeção de 5h`;
+    //   // document.getElementById('sub-feed-alertas').textContent = 'Ocorrências recentes de todos os terminais';
+    //   // atualizarKpi('kpi-cap', obterKpiAjustado(dadosComponente.capacidade, 'capacidade', ajusteTerminal));
+    //   // atualizarKpi('kpi-est', obterKpiAjustado(dadosComponente.estabilidade, 'estabilidade', ajusteTerminal));
+
+    //   try {
+    //     const res = await fetch(
+    //   `/dashConsumoHelena/getJson/${idEmpresa}/${mac}` +
+    //   `?idHospital=${idHospital}&componente=${componente}&data=${data}`
+    //     );
+
+
+    //     if (res.status == 404) {
+    //       renderizarGraficoPredicao(null);
+    //       return;
+    //     }
+
+    //     const dados = await res.json();
+
+
+    //     document.getElementById('sub-grafico-terminal').textContent = 
+    //     `${mac} em análise com projeção de 5h`;
+
+    //     renderizarGraficoPredicao(dados);
+
+    //     // renderizarGraficoProcessos();
+    //     // renderizarAlertas();
+    //   } catch(erro) {
+    //     console.error("Erro ao atualizar: ", erro)
+    //   }
+
+
+    // }
+async function atualizarTela() {
+  const idEmpresa = sessionStorage.ID_EMPRESA;
+  const idHospital = sessionStorage.ID_HOSPITAL;
+  
+  // Nomes e MACs exatos do S3 que acabamos de gerar
+  const mac = terminalAtual;
+  const componente = componenteAtual; 
+  const data = new Date().toISOString().slice(0, 10);
+
+  if(!mac || !componente) {
+    console.warn("Terminal ou componente não selecionado");
+    return;
+  }
+
+
+  try {
+    // O backend vai transformar o ":" em "-" e a "/" em "-"
+    const res = await fetch(
+      `/dashConsumoHelena/getJson/${idEmpresa}/${mac}` +
+      `?idHospital=${idHospital}&componente=${componente}&data=${data}`,
+      { cache: "no-store" }
+    );
+
+    if (res.status == 404) {
+      console.log("JSON não encontrado no S3");
+      renderizarGraficoPredicao(null);
+      document.getElementById('sub-grafico-terminal').textContent = `${mac} sem dados para hoje.`;
+      return;
+    }
+
+    if (!res.ok) {
+        throw new Error("Erro na requisição: " + res.status);
+    }
+
+    const dados = await res.json();
+    
+    document.getElementById('sub-grafico-terminal').textContent = 
+      `${mac} em análise com projeção de 5h`;
+      
+    renderizarGraficoPredicao(dados);
+    
+  } catch(erro) {
+    console.error("Erro ao atualizar: ", erro);
+  }
+}
+
+async function carregarFiltros(idHospital) {
+  try {
+    const idEmpresa = sessionStorage.ID_EMPRESA;
+    const resTerminais = await fetch(`/equipamento/buscarTerminais?fk_hospital=${idHospital}&fk_empresa=${idEmpresa}`);    
+    const terminais = await resTerminais.json();
+    
+    const selectTerminal = document.getElementById('filtrar_terminal');
+    selectTerminal.innerHTML = '';
+    
+    terminais.forEach(t => {
+      selectTerminal.innerHTML += `<option value="${t.mac_address}" data-id="${t.id}">${t.mac_address}</option>`;
+    });
+    
+    if (terminais.length > 0) {
+      terminalAtual = terminais[0].mac_address;
+      idEquipamentoAtual = terminais[0].id; 
+    }
+
+    if (idEquipamentoAtual) {
+      const resComp = await fetch(`/equipComps/buscarComponentesPorTerminal/${idEquipamentoAtual}`);
+      const componentes = await resComp.json();
+      
+      const selectComp = document.getElementById('filtrar_componente');
+      selectComp.innerHTML = '';
+      
+      componentes.forEach(c => {
+        selectComp.innerHTML += `<option value="${c.identificador}">${c.nome}</option>`;
+      });
+      
+      if (componentes.length > 0) {
+        componenteAtual = componentes[0].identificador;
+      }
+    }
+
+  } catch (erro) {
+    console.error("Erro ao carregar filtros:", erro);
+  }
+}
+
+    async function iniciar() {
+      const idHospital = sessionStorage.ID_HOSPITAL;
+      if (!idHospital) {
+        window.location = "../dashboard/dashboard.html";
+        return;
+      }
+
+      await carregarFiltros(idHospital);
+
+      atualizarTela();
+
+      document.getElementById('filtrar_componente').addEventListener('change', (event) => {
+        componenteAtual = event.target.value;
+        atualizarTela();
+      });
+
+      document.getElementById('filtrar_terminal').addEventListener('change', async (event) => {
+        terminalAtual = event.target.value;
+        const opcaoSelecionada = event.target.options[event.target.selectedIndex];
+        idEquipamentoAtual = opcaoSelecionada.getAttribute("data-id")
+        
+        try{
+          const resComp = await fetch(`/equipComps/buscarComponentesPorTerminal/${idEquipamentoAtual}`);
+          const componentes = await resComp.json();
+
+          const selectComp = document.getElementById('filtrar_componente');
+          selectComp.innerHTML = "";
+
+          componentes.forEach(c =>{
+            selectComp.innerHTML += `<option value="${c.identificador}">${c.nome}</option>`
+          });
+
+          if(componentes.length > 0) {
+            componenteAtual = componentes[0].identificador;
+          }
+        } catch(e) {
+          console.error("Erro ao trocar terminal:", e)
+        }
+
+        atualizarTela()
+      });
+
+      setInterval(() =>{
+        atualizarTela();
+      }, 5 * 60 * 1000);
+    }
+
+    function sair() {
+      sessionStorage.clear();
+      window.location = '../login.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', iniciar);
+  </script>
+</body>
+
+</html>
