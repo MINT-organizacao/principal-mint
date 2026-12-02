@@ -1,4 +1,5 @@
 let graficoPrevisao = null;
+let hospitalSelecionado = null;
 
 function criarGraficoPrevisao(dados) {
 
@@ -99,10 +100,12 @@ function criarGraficoHospitais(dados) {
     hospitais = [];
     // preenche com dado do gold
     for (let item of dados.prejuizo_por_hospital) {
-        hospitais.push({
-            nome: item.hospital,
-            valor: item.prejuizo
-        });}
+    hospitais.push({
+        id: item.id_hospital,
+        nome: item.hospital,
+        valor: item.prejuizo
+    });
+}
     // apagar o grafico anterior
     if (graficoHospitais != null) {
         graficoHospitais.destroy();}
