@@ -142,6 +142,14 @@ function criarGraficoHospitais(dados) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            onHover: function(evento, elementos) {
+
+    if (elementos.length > 0) {
+        evento.native.target.style.cursor = "pointer";
+    } else {
+        evento.native.target.style.cursor = "default";
+    }
+},
             onClick: function(evento, elementos) {
 
     if (elementos.length > 0) { //verifica se clicou em algo
