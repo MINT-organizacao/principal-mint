@@ -510,7 +510,24 @@ if (limiteOrcamento > 0) {
             document.getElementById("metaSla").style.color = corSla;
 }
 
+function atualizarVisao() {
 
+    if (dadosDashboard == null) {
+        return;}
+    if (hospitalSelecionado == null) {
+        atualizarDashboard(dadosDashboard);
+    } else {
+        // procura hospital clicado
+        for (let hospital of dadosDashboard.dados_hospitais) {
+            if (hospital.id_hospital == hospitalSelecionado) {
+                atualizarDashboard(hospital);
+                return;
+            }
+        }// se nao encontra o hospital
+        hospitalSelecionado = null;
+        atualizarDashboard(dadosDashboard);
+    }
+}
 
 
 function atualizarCoresKpis(kpis) {
