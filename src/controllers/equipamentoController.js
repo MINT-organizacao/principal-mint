@@ -98,9 +98,32 @@ function atualizarStatus(req, res) {
         });
 }
 
+function buscarTerminais(req, res){
+    // MUDANÇA AQUI: Lendo de req.query em vez de req.body
+    var fk_hospital = req.query.fk_hospital;
+    var fk_empresa = req.query.fk_empresa; 
+
+    if (fk_hospital == undefined) {
+        return res.status(400).send("fk_hospital está undefined!");
+    }
+    if (fk_empresa == undefined) {
+        return res.status(400).send("fk_empresa está undefined!");
+    }
+
+    equipamentoModel.buscarTerminais(fk_empresa, fk_hospital)
+        .then(function (resultado) {
+            res.json(resultado);
+        })
+        .catch(function(erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage)
+        })
+}
+
 module.exports = {
     cadastrar,
     listar,
     deletar,
-    atualizarStatus
+    atualizarStatus,
+    buscarTerminais
 }
