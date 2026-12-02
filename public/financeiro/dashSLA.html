@@ -363,9 +363,10 @@ function atualizarDashboard(dados) {
     criarGraficoHospitais(dados);
     atualizarPlanoAcao(dados);
     atualizarDivisaoSlas(dados);
+
 let limiteOrcamento = 0;
 
-if (hospitalSelecionado != null) {
+if (hospitalSelecionado == null) {
     limiteOrcamento = dados.kpis.limite_orcamento || 0;
 }
 
@@ -536,7 +537,7 @@ function atualizarCoresKpis(kpis) {
     sla.classList.remove("normal", "atencao", "critico");
 
     //custo acumulado
-    if (kpis.limite_orcamento > 0) {
+    if (hospitalSelecionado == null && kpis.limite_orcamento > 0) {
     if (kpis.prejuizo_total <= kpis.limite_orcamento * 0.8) {custo.classList.add("normal");
     } else if (kpis.prejuizo_total <= kpis.limite_orcamento) {custo.classList.add("atencao");
     } else {custo.classList.add("critico");
