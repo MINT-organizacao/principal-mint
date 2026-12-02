@@ -95,10 +95,20 @@ function salvar(idTerminal, componentes) {
     });
 }
 
+function buscarComponentesPorTerminal(fk_equipamento){
+    var instrucaoSql = `select cm.nome, cm.identificador from equip_comp ec join componente_monitorado cm on
+fk_componente = cm.id where cm.nome NOT IN ('Uptime', 'Disco total', 'Memoria total', 'Disco disponivel', 
+'Memoria disponivel', 'Pacotes descartados', 'Erros entrada', 'Erros saida', 'Quantidade de nucleos',
+ 'Bytes enviados', 'Bytes recebidos', 'Processos CPU', 'Disco utilizado') AND ec.fk_equipamento = ${fk_equipamento};`
+ 
+ return database.executar(instrucaoSql);
+}
+
 
 module.exports = {
     cadastrar,
     listar,
     deletar,
-    salvar
+    salvar,
+    buscarComponentesPorTerminal
 };
