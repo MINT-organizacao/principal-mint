@@ -7,6 +7,7 @@
     <title>Gerenciar Terminais</title>
     <link rel="stylesheet" href="../css/telaTerminal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -64,7 +65,22 @@
                 Adicionar terminal
             </button>
         </div>
-
+        <section class="kpis">
+            <div class="kpi kpi-critico">
+                <small>HOSPITAL COM MAIS TERMINAIS CRÍTICOS</small>
+                <div id="kpiCritico"></div>
+            </div>
+            <div class="kpi kpi-offline">
+                <small>HOSPITAL COM MAIS TERMINAIS FORA DE OPERAÇÃO</small>
+                <div id="kpiOffline"></div>
+            </div>
+        </section>
+        <section class="grafico-status">
+            <h3>DISTRIBUIÇÃO DOS TERMINAIS POR STATUS</h3>
+            <div class="grafico-canvas">
+                <canvas id="graficoStatus"></canvas>
+            </div>
+        </section>
         <!-- pesquisa -->
         <div class="filtros">
 
@@ -348,6 +364,9 @@
 
                     equipamentosCarregados = equipamentos;
 
+                    atualizarKpis();
+                    atualizarGrafico();
+
                     // Exibe os terminais imediatamente
                     filtrarTerminais();
 
@@ -374,7 +393,95 @@
                 });
         }
 
+        function hospitalComMais(lista) {
+            var contagem = {};
+            lista.forEach(function (eq) {
+                var nome = eq.nome_hospital || "Hospital não informado";
+                contagem[nome] = (contagem[nome] || 0) + 1;
+            });
 
+            var topo = null;
+            Object.keys(contagem).forEach(function (nome) {
+                if (!topo || contagem[nome] > topo.qtd) {
+                    topo = { nome: nome, qtd: contagem[nome] };
+                }
+            });
+            return topo;
+        }
+
+        function preencherKpi(id, topo) {
+            var el = document.getElementById(id);
+            if (!topo) {
+                el.innerHTML = "<strong>—</strong><span>Nenhum terminal</span>";
+                return;
+            }
+            el.innerHTML = `<strong>${topo.nome}</strong>
+                    <span>${topo.qtd} ${topo.qtd === 1 ? "terminal" : "terminais"}</span>`;
+        }
+
+        function atualizarKpis() {
+            var criticos = equipamentosCarregados.filter(function (eq) {
+                return eq.status_conexao === "Online" && eq.situacao === "Critico";
+            });
+            var foraDeOperacao = equipamentosCarregados.filter(function (eq) {
+                return eq.status_conexao !== "Online";
+            });
+
+            preencherKpi("kpiCritico", hospitalComMais(criticos));
+            preencherKpi("kpiOffline", hospitalComMais(foraDeOperacao));
+        }
+
+        var graficoStatus = null;
+
+        function atualizarGrafico() {
+            var online = 0, alerta = 0, offline = 0;
+
+            equipamentosCarregados.forEach(function (eq) {
+                if (eq.status_conexao !== "Online") offline++;
+                else if (eq.situacao === "Atencao" || eq.situacao === "Critico") alerta++;
+                else online++;
+            });
+
+            var total = equipamentosCarregados.length;
+
+            if (graficoStatus) graficoStatus.destroy();
+            if (total === 0) return;
+
+            var series = [
+                { nome: "Online", qtd: online, cor: "#16a34a" },
+                { nome: "Em alerta", qtd: alerta, cor: "#f59e0b" },
+                { nome: "Offline", qtd: offline, cor: "#71717a" }
+            ];
+
+            graficoStatus = new Chart(document.getElementById("graficoStatus"), {
+                type: "bar",
+                data: {
+                    labels: [""],
+                    datasets: series.map(function (s) {
+                        return {
+                            label: s.nome + ": " + s.qtd + " (" + Math.round(s.qtd / total * 100) + "%)",
+                            data: [s.qtd / total * 100],
+                            backgroundColor: s.cor,
+                            borderWidth: 0,
+                            barThickness: 30
+                        };
+                    })
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, min: 0, max: 100, display: false },
+                        y: { stacked: true, display: false }
+                    },
+                    plugins: {
+                        legend: { position: "bottom", labels: { color: "#9a9a9f", boxWidth: 10 } },
+                        tooltip: { callbacks: { label: function (c) { return c.dataset.label; } } }
+                    }
+                }
+            });
+        }
 
         function filtrarTerminais() {
 
