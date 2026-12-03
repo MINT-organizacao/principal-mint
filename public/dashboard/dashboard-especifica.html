@@ -470,146 +470,11 @@
       grafico.options.scales.y.ticks.maxTicksLimit = compacto ? 5 : 11;
     }
 
-    // function renderizarGraficoPredicao() {
-    //   // Nome: através do banco pelo mac
-    //   // (horários) for para pegar só as primeiras duas labels: []
-
-    //   //       T01: {
-    //   //   nome: 'Terminal 01',
-    //   //   labels: ['09h', '10h', '11h', '12h', '13h', '14h', '15h', '16h', '17h', '18h', '19h'],
-    //   //   agoraIndex: 5,
-    //   //   usoReal: [52, 56, 61, 68, 74, 78],
-    //   //   projecao: [81, 84, 87, 89, 90],
-    //   //   faixaInferior: [null, null, null, null, null, 78, 79, 81, 83, 84, 85],
-    //   //   faixaSuperior: [null, null, null, null, null, 78, 82, 86, 89, 91, 93],
-    //   // },
-
-
-    //   // const dadosTerminal = dadosTerminais[terminalAtual];
-    //   const dadosTerminal = dadosTerminais[terminalAtual];
-    //   const labels = dadosTerminal.labels;
-    //   const dadosLinha = calcularLinhaReal(labels, dadosTerminal);
-    //   const corLinha = terminalAtual === 'T03' ? '#ff1a1a' : terminalAtual === 'T02' ? '#f59e0b' : '#ff4d4d';
-    //   const corFaixa = terminalAtual === 'T03' ? 'rgba(255, 26, 26, 0.12)' : terminalAtual === 'T02' ? 'rgba(245, 158, 11, 0.12)' : 'rgba(255, 77, 77, 0.12)';
-    //   const ctx = document.getElementById('graficoPredicao').getContext('2d');
-
-    //   if (graficoPredicao) {
-    //     graficoPredicao.destroy();
-    //   }
-
-    //   graficoPredicao = new Chart(ctx, {
-    //     type: 'line',
-    //     data: {
-    //       labels,
-    //       datasets: [
-    //         {
-    //           label: 'Faixa de confiança',
-    //           data: dadosTerminal.faixaInferior,
-    //           borderColor: 'transparent',
-    //           backgroundColor: corFaixa,
-    //           fill: '+1',
-    //           pointRadius: 0,
-    //           tension: 0.35,
-    //           order: 1,
-    //         },
-    //         {
-    //           label: 'Faixa de confiança',
-    //           data: dadosTerminal.faixaSuperior,
-    //           borderColor: 'transparent',
-    //           backgroundColor: corFaixa,
-    //           fill: false,
-    //           pointRadius: 0,
-    //           tension: 0.35,
-    //           order: 1,
-    //         },
-    //         {
-    //           label: 'Uso do componente (%)',
-    //           data: dadosLinha,
-    //           borderColor: corLinha,
-    //           backgroundColor: corLinha,
-    //           pointBackgroundColor: corLinha,
-    //           pointRadius: 2,
-    //           tension: 0.35,
-    //           segment: {
-    //             borderDash: (ctx) => (ctx.p0DataIndex >= dadosTerminal.agoraIndex ? [7, 6] : undefined),
-    //           },
-    //           order: 2,
-    //         },
-    //       ],
-    //     },
-    //     options: {
-    //       responsive: true,
-    //       onResize: ajustarRotulosDosEixos,
-    //       maintainAspectRatio: false,
-    //       animation: false,
-    //       interaction: {
-    //         mode: 'index',
-    //         intersect: false,
-    //       },
-    //       scales: {
-    //         y: {
-    //           beginAtZero: true,
-    //           max: 100,
-    //           ticks: { color: '#9ca3af' },
-    //           grid: { color: 'rgba(255,255,255,0.05)' },
-    //         },
-    //         x: {
-    //           ticks: { color: '#9ca3af' },
-    //           grid: { display: false },
-    //         },
-    //       },
-    //       plugins: {
-    //         legend: { display: false },
-    //         annotation: {
-    //           annotations: {
-    //             agora: {
-    //               type: 'line',
-    //               xMin: labels[dadosTerminal.agoraIndex],
-    //               xMax: labels[dadosTerminal.agoraIndex],
-    //               borderColor: 'rgba(255,255,255,0.65)',
-    //               borderWidth: 2,
-    //               borderDash: [6, 6],
-    //               label: {
-    //                 display: true,
-    //                 content: 'AGORA',
-    //                 backgroundColor: '#ffffff',
-    //                 color: '#000000',
-    //                 font: { size: 10, weight: 'bold' },
-    //               },
-    //             },
-    //             critica: {
-    //               type: 'box',
-    //               yMin: 85,
-    //               yMax: 100,
-    //               backgroundColor: 'rgba(255,26,26,0.12)',
-    //               borderColor: 'rgba(255,26,26,0.4)',
-    //               borderWidth: 1,
-    //               label: {
-    //                 display: true,
-    //                 content: 'ZONA CRÍTICA (>= 85%)',
-    //                 position: 'start',
-    //                 backgroundColor: 'transparent',
-    //                 color: '#ff6b6b',
-    //                 font: { size: 10, weight: 'bold' },
-    //               },
-    //             },
-    //           },
-    //         },
-    //         tooltip: {
-    //           callbacks: {
-    //             label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(1).replace('.', ',')}%`,
-    //           },
-    //         },
-    //       },
-    //     },
-    //   });
-    // }
     function renderizarGraficoPredicao(dados) {
       const ctx = document.getElementById('graficoPredicao').getContext('2d');
       if (graficoPredicao) graficoPredicao.destroy();
 
       if (!dados || !dados.timestamps || !dados.timestamps.length) {
-        // Sem dados: mostra estado vazio
         graficoPredicao = new Chart(ctx, {
           type: 'line',
           data: { datasets: [] },
@@ -625,16 +490,22 @@
       }
 
       const ultimoReal = dados.usoReal[dados.usoReal.length - 1];
-      const corLinha =
+
+      const corProjecao =
         ultimoReal >= 85 ? '#ff1a1a' :
           ultimoReal >= 70 ? '#f59e0b' :
             '#13aa63';
+      // const corLinha =
+      //   ultimoReal >= 85 ? '#ff1a1a' :
+      //     ultimoReal >= 70 ? '#f59e0b' :
+      //       '#13aa63';
       const corFaixa =
         ultimoReal >= 85 ? 'rgba(255,26,26,0.12)' :
           ultimoReal >= 70 ? 'rgba(245,158,11,0.12)' :
             'rgba(19,170,99,0.12)';
 
-      // Datasets no formato {x, y}
+      const corLinhaReal = "#13aa63";
+
       const dataReal = dados.timestamps.map((ts, i) => ({ x: ts, y: dados.usoReal[i] }));
 
       const ancora = [{ x: dados.agoraTimestamp, y: ultimoReal }];
@@ -679,8 +550,8 @@
             {
               label: 'Uso real',
               data: dataReal,
-              borderColor: corLinha,
-              backgroundColor: corLinha,
+              borderColor: corLinhaReal,
+              backgroundColor: corLinhaReal,
               pointRadius: 0,
               borderWidth: 2,
               tension: 0.2,
@@ -689,8 +560,8 @@
             {
               label: 'Projeção +5h',
               data: dataProjecao,
-              borderColor: corLinha,
-              backgroundColor: corLinha,
+              borderColor: corProjecao,
+              backgroundColor: corProjecao,
               pointRadius: 0,
               borderDash: [7, 6],
               borderWidth: 2,
@@ -773,63 +644,53 @@
       });
     }
 
-    function renderizarGraficoProcessos() {
-      const dados = dadosComponentes[componenteAtual].processos;
-      const ajuste = ajustesTerminais[terminalAtual] || ajustesTerminais.T01;
-      const offset = ajuste.serie;
-      const ajustarSerie = (serie) => serie.map((valor) => Math.max(0, Math.min(100, valor + offset)));
+    function renderizarGraficoProcessos(dados) {
       const ctx = document.getElementById('graficoAreaEmpilhada').getContext('2d');
+      if (graficoAreaEmpilhada) graficoAreaEmpilhada.destroy();
 
-      if (graficoAreaEmpilhada) {
-        graficoAreaEmpilhada.destroy();
+      if (!dados || !dados.series || Object.keys(dados.series).length === 0) {
+        graficoAreaEmpilhada = new Chart(ctx, {
+          type: 'line',
+          data: { datasets: [] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+        });
+        return;
       }
+
+      const cores = [
+        { bg: 'rgba(100,116,139,0.45)', border: '#64748b' }, // Cinza (Outros)
+        { bg: 'rgba(0,247,255,0.35)', border: '#00f7ff' },   // Ciano
+        { bg: 'rgba(239,68,68,0.45)', border: '#ef4444' },   // Vermelho
+        { bg: 'rgba(245,158,11,0.45)', border: '#f59e0b' },  // Laranja
+        { bg: 'rgba(19,170,99,0.45)', border: '#13aa63' },   // Verde
+        { bg: 'rgba(168,85,247,0.45)', border: '#a855f7' }   // Roxo
+      ];
+
+      const datasets = Object.keys(dados.series).map((nome, index) => {
+        const cor = cores[index % cores.length];
+        return {
+          label: nome,
+          data: dados.series[nome],
+          backgroundColor: cor.bg,
+          borderColor: cor.border,
+          borderWidth: 1.5,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 2,
+        };
+      });
 
       graficoAreaEmpilhada = new Chart(ctx, {
         type: 'line',
         data: {
           labels: dados.labels,
-          datasets: [
-            {
-              label: 'Sistema Operacional (SO)',
-              data: ajustarSerie(dados.series.SO),
-              backgroundColor: 'rgba(100,116,139,0.45)',
-              borderColor: '#64748b',
-              borderWidth: 1.5,
-              fill: true,
-              tension: 0.3,
-              pointRadius: 2,
-            },
-            {
-              label: 'Telemetria',
-              data: ajustarSerie(dados.series.Telemetria),
-              backgroundColor: 'rgba(0,247,255,0.35)',
-              borderColor: '#00f7ff',
-              borderWidth: 1.5,
-              fill: true,
-              tension: 0.3,
-              pointRadius: 2,
-            },
-            {
-              label: 'DICOM',
-              data: ajustarSerie(dados.series.DICOM),
-              backgroundColor: 'rgba(239,68,68,0.45)',
-              borderColor: '#ef4444',
-              borderWidth: 1.5,
-              fill: true,
-              tension: 0.3,
-              pointRadius: 2,
-            },
-          ],
+          datasets: datasets,
         },
         options: {
           responsive: true,
-          onResize: ajustarRotulosDosEixos,
           maintainAspectRatio: false,
           animation: false,
-          interaction: {
-            mode: 'index',
-            intersect: false,
-          },
+          interaction: { mode: 'index', intersect: false },
           scales: {
             y: {
               stacked: true,
@@ -837,11 +698,7 @@
               max: 100,
               ticks: { color: '#9ca3af' },
               grid: { color: 'rgba(255,255,255,0.05)' },
-              title: {
-                display: true,
-                text: 'Composição de Uso (%)',
-                color: '#9ca3af',
-              },
+              title: { display: true, text: 'Composição de Uso (%)', color: '#9ca3af' },
             },
             x: {
               ticks: { color: '#9ca3af' },
@@ -851,11 +708,7 @@
           plugins: {
             legend: {
               position: 'bottom',
-              labels: {
-                color: '#ffffff',
-                usePointStyle: true,
-                boxWidth: 8,
-              },
+              labels: { color: '#ffffff', usePointStyle: true, boxWidth: 8 },
             },
             tooltip: {
               callbacks: {
@@ -899,139 +752,210 @@
       }).join('');
     }
 
-    // async function atualizarTela() {
-    //   const idEmpresa = sessionStorage.ID_EMPRESA;
-    //   // const idHospital = sessionStorage.ID_HOSPITAL;
-    //   const idHospital = 1;
-    //   // const mac = terminalAtual;
-    //   const mac = "68:17:29:82:AE:5B";
-    //   // const componente = componenteAtual;
-    //   const componente = "ram_percent"
-    //   // const data = new Date().toISOString().slice(0, 10);
-    //   const data = "2026-12-01"
+    function renderizarAlertasReais(alertas) {
+      if(!alertas) alertas = [];
+      
+      const feed = document.getElementById('feed-alertas-terminal');
+      const contador = document.getElementById('alerta-contador');
 
+      contador.textContent = `${alertas.length} ocorrência${alertas.length === 1 ? '' : 's'}`;
 
-    //   // vai ser um fetch agora
-    //   // const dadosComponente = dadosComponentes[componenteAtual];
-    //   // const ajusteTerminal = ajustesTerminais[terminalAtual] || ajustesTerminais.T01;
-    //   // document.getElementById('sub-grafico-processos').textContent = `Composição de uso de ${componenteAtual} ao longo do dia`;
-    //   // document.getElementById('sub-grafico-terminal').textContent = `${dadosTerminais[terminalAtual].nome} em análise com projeção de 5h`;
-    //   // document.getElementById('sub-feed-alertas').textContent = 'Ocorrências recentes de todos os terminais';
-    //   // atualizarKpi('kpi-cap', obterKpiAjustado(dadosComponente.capacidade, 'capacidade', ajusteTerminal));
-    //   // atualizarKpi('kpi-est', obterKpiAjustado(dadosComponente.estabilidade, 'estabilidade', ajusteTerminal));
+      if (!alertas || alertas.length === 0) {
+        feed.innerHTML = '<div class="hist-empty">Nenhum incidente recente detectado. Terminal operando normalmente.</div>';
+        return;
+      }
 
-    //   try {
-    //     const res = await fetch(
-    //   `/dashConsumoHelena/getJson/${idEmpresa}/${mac}` +
-    //   `?idHospital=${idHospital}&componente=${componente}&data=${data}`
-    //     );
+      // Inverte para mostrar o mais recente primeiro
+      const alertasOrdenados = [...alertas].reverse();
 
+      feed.innerHTML = alertasOrdenados.map((alerta) => {
+        console.log("Alerta recebido: ", alerta)
+        // Define a cor com base no motivo (se for travado, é crítico; se for uso, é atenção)
+        const isCritico = alerta.motivo.includes("travado") || alerta.motivo.includes("stopped") || alerta.motivo.includes("zombie");
+        const classe = isCritico ? 'estado-critico' : 'estado-atencao';
+        const tag = isCritico ? 'CRÍTICO' : 'ATENÇÃO';
 
-    //     if (res.status == 404) {
-    //       renderizarGraficoPredicao(null);
-    //       return;
-    //     }
+        // Formata o horário
+        const horarioExibicao = alerta.horario_inicio === alerta.horario_fim
+          ? `Hoje, ${alerta.horario_inicio}`
+          : `Hoje, ${alerta.horario_inicio} até ${alerta.horario_fim}`;
 
-    //     const dados = await res.json();
-
-
-    //     document.getElementById('sub-grafico-terminal').textContent = 
-    //     `${mac} em análise com projeção de 5h`;
-
-    //     renderizarGraficoPredicao(dados);
-
-    //     // renderizarGraficoProcessos();
-    //     // renderizarAlertas();
-    //   } catch(erro) {
-    //     console.error("Erro ao atualizar: ", erro)
-    //   }
-
-
-    // }
-async function atualizarTela() {
-  const idEmpresa = sessionStorage.ID_EMPRESA;
-  const idHospital = sessionStorage.ID_HOSPITAL;
-  
-  // Nomes e MACs exatos do S3 que acabamos de gerar
-  const mac = terminalAtual;
-  const componente = componenteAtual; 
-  const data = new Date().toISOString().slice(0, 10);
-
-  if(!mac || !componente) {
-    console.warn("Terminal ou componente não selecionado");
-    return;
-  }
-
-
-  try {
-    // O backend vai transformar o ":" em "-" e a "/" em "-"
-    const res = await fetch(
-      `/dashConsumoHelena/getJson/${idEmpresa}/${mac}` +
-      `?idHospital=${idHospital}&componente=${componente}&data=${data}`,
-      { cache: "no-store" }
-    );
-
-    if (res.status == 404) {
-      console.log("JSON não encontrado no S3");
-      renderizarGraficoPredicao(null);
-      document.getElementById('sub-grafico-terminal').textContent = `${mac} sem dados para hoje.`;
-      return;
+        return `
+      <div class="hist-alert-item ${classe}">
+        <div class="hist-alert-top">
+          <div class="hist-alert-meta">
+            <span class="hist-alert-tag ${classe}">${tag}</span>
+              ${alerta.mac ? `<span class="hist-alert-terminal">[${alerta.mac}]</span>` : ''}            <span class="hist-alert-title">${alerta.processo}</span>
+          </div>
+          <span class="hist-alert-time">${horarioExibicao}</span>
+        </div>
+        <div class="hist-alert-desc">${alerta.motivo}</div>
+      </div>
+    `;
+      }).join('');
     }
+    
+    async function atualizarTela() {
+      const idEmpresa = sessionStorage.ID_EMPRESA;
+      const idHospital = sessionStorage.ID_HOSPITAL;
+      const mac = terminalAtual;
+      const componente = componenteAtual;
+      const hoje = new Date();
+      const ano = hoje.getFullYear();
+      const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+      const dia = String(hoje.getDate()).padStart(2, '0');
+      const data = `${ano}-${mes}-${dia}`;
 
-    if (!res.ok) {
-        throw new Error("Erro na requisição: " + res.status);
-    }
+      if (!mac || !componente) {
+        console.warn("Terminal ou componente não selecionado");
+        return;
+      }
 
-    const dados = await res.json();
-    
-    document.getElementById('sub-grafico-terminal').textContent = 
-      `${mac} em análise com projeção de 5h`;
-      
-    renderizarGraficoPredicao(dados);
-    
-  } catch(erro) {
-    console.error("Erro ao atualizar: ", erro);
-  }
-}
 
-async function carregarFiltros(idHospital) {
-  try {
-    const idEmpresa = sessionStorage.ID_EMPRESA;
-    const resTerminais = await fetch(`/equipamento/buscarTerminais?fk_hospital=${idHospital}&fk_empresa=${idEmpresa}`);    
-    const terminais = await resTerminais.json();
-    
-    const selectTerminal = document.getElementById('filtrar_terminal');
-    selectTerminal.innerHTML = '';
-    
-    terminais.forEach(t => {
-      selectTerminal.innerHTML += `<option value="${t.mac_address}" data-id="${t.id}">${t.mac_address}</option>`;
-    });
-    
-    if (terminais.length > 0) {
-      terminalAtual = terminais[0].mac_address;
-      idEquipamentoAtual = terminais[0].id; 
-    }
+      try {
 
-    if (idEquipamentoAtual) {
-      const resComp = await fetch(`/equipComps/buscarComponentesPorTerminal/${idEquipamentoAtual}`);
-      const componentes = await resComp.json();
-      
-      const selectComp = document.getElementById('filtrar_componente');
-      selectComp.innerHTML = '';
-      
-      componentes.forEach(c => {
-        selectComp.innerHTML += `<option value="${c.identificador}">${c.nome}</option>`;
-      });
-      
-      if (componentes.length > 0) {
-        componenteAtual = componentes[0].identificador;
+        const res = await fetch(
+          `/dashConsumoHelena/getJson/${idEmpresa}/${mac}` +
+          `?idHospital=${idHospital}&componente=${componente}&data=${data}`,
+          { cache: "no-store" }
+        );
+
+        if (res.status == 404) {
+          console.log("JSON não encontrado no S3");
+          renderizarGraficoPredicao(null);
+          document.getElementById('sub-grafico-terminal').textContent = `${mac} sem dados para hoje.`;
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error("Erro na requisição: " + res.status);
+        }
+
+        const dados = await res.json();
+
+        document.getElementById('sub-grafico-terminal').textContent =
+          `${mac} em análise com projeção de 5h`;
+
+        renderizarGraficoPredicao(dados);
+
+        const resKpis = await fetch(`/dashConsumoHelena/getKpisMensais/${idEmpresa}/${mac}?idHospital=${idHospital}&componente=${componente}`, { cache: "no-store" });
+        if (resKpis.ok) {
+          const kpis = await resKpis.json();
+
+          let estadoCap = 'bom';
+          let estadoEst = 'bom';
+
+          if (kpis.media_mensal >= kpis.limite_max) estadoCap = 'critico';
+          else if (kpis.media_mensal >= (kpis.limite_max * 0.85)) estadoCap = 'atencao'; // 85% do limite
+
+          if (kpis.estabilidade < 90) estadoEst = 'critico';
+          else if (kpis.estabilidade < 95) estadoEst = 'atencao';
+
+          // Atualiza o Card 1
+          atualizarKpi('kpi-cap', {
+            valor: parseFloat(kpis.media_mensal),
+            variacao: 0,
+            comparativo: 'Neste mês',
+            estado: estadoCap,
+            recomendacao: estadoCap === 'critico' ? 'Média no limite crítico. Avalie upgrade de hardware.' : 'Média dentro do esperado.',
+          });
+
+          // Atualiza o Card 2
+          atualizarKpi('kpi-est', {
+            valor: parseFloat(kpis.estabilidade),
+            variacao: 0,
+            comparativo: 'Neste mês',
+            estado: estadoEst,
+            explicacao: 'Cálculo baseado no tempo fora da zona de estresse neste mês.',
+          });
+        }
+
+
+        if (componente === 'memoria_usada_pct' || componente === 'cpu_usada_pct' || componente === 'memoria_percent' ||
+          componente === 'cpu_percent' || componente === 'frequencia_cpu_ghz'
+        ) {
+          const resProcessos = await fetch(`/dashConsumoHelena/getProcessos/${idEmpresa}/${mac}` +
+            `?idHospital=${idHospital}&data=${data}`,
+            { cache: "no-store" }
+          )
+
+          if (resProcessos.ok) {
+            const dadosProcessos = await resProcessos.json();
+            const nomeRecurso = (componenteAtual.includes('memoria') || componenteAtual.includes('ram')) ? 'RAM' : 'CPU';
+            document.getElementById('sub-grafico-processos').textContent =
+              `Composição do uso de ${nomeRecurso} por processo`;
+
+            renderizarGraficoProcessos(dadosProcessos);
+          } else {
+            renderizarGraficoProcessos(null);
+            document.getElementById('sub-grafico-processos').textContent =
+              `Sem dados de processos para hoje`;
+          }
+        } else {
+          if (graficoAreaEmpilhada) {
+            graficoAreaEmpilhada.destroy();
+            graficoAreaEmpilhada = null;
+          }
+          document.getElementById('sub-grafico-processos').textContent =
+            `Análise de processos disponível apenas para RAM e CPU`;
+        }
+
+        const resAlertas = await fetch(
+          `/dashConsumoHelena/getTodosAlertas/${idEmpresa}/${idHospital}`,
+          { cache: "no-store" }
+        );
+
+        if(resAlertas.ok) {
+          const dadosAlertas = await resAlertas.json();
+          renderizarAlertasReais(dadosAlertas);
+        } else{
+          renderizarAlertasReais([]);
+        }
+
+
+      } catch (erro) {
+        console.error("Erro ao atualizar: ", erro);
       }
     }
 
-  } catch (erro) {
-    console.error("Erro ao carregar filtros:", erro);
-  }
-}
+    async function carregarFiltros(idHospital) {
+      try {
+        const idEmpresa = sessionStorage.ID_EMPRESA;
+        const resTerminais = await fetch(`/equipamento/buscarTerminais?fk_hospital=${idHospital}&fk_empresa=${idEmpresa}`);
+        const terminais = await resTerminais.json();
+
+        const selectTerminal = document.getElementById('filtrar_terminal');
+        selectTerminal.innerHTML = '';
+
+        terminais.forEach(t => {
+          selectTerminal.innerHTML += `<option value="${t.mac_address}" data-id="${t.id}">${t.mac_address}</option>`;
+        });
+
+        if (terminais.length > 0) {
+          terminalAtual = terminais[0].mac_address;
+          idEquipamentoAtual = terminais[0].id;
+        }
+
+        if (idEquipamentoAtual) {
+          const resComp = await fetch(`/equipComps/buscarComponentesPorTerminal/${idEquipamentoAtual}`);
+          const componentes = await resComp.json();
+
+          const selectComp = document.getElementById('filtrar_componente');
+          selectComp.innerHTML = '';
+
+          componentes.forEach(c => {
+            selectComp.innerHTML += `<option value="${c.identificador}">${c.nome}</option>`;
+          });
+
+          if (componentes.length > 0) {
+            componenteAtual = componentes[0].identificador;
+          }
+        }
+
+      } catch (erro) {
+        console.error("Erro ao carregar filtros:", erro);
+      }
+    }
 
     async function iniciar() {
       const idHospital = sessionStorage.ID_HOSPITAL;
@@ -1053,29 +977,29 @@ async function carregarFiltros(idHospital) {
         terminalAtual = event.target.value;
         const opcaoSelecionada = event.target.options[event.target.selectedIndex];
         idEquipamentoAtual = opcaoSelecionada.getAttribute("data-id")
-        
-        try{
+
+        try {
           const resComp = await fetch(`/equipComps/buscarComponentesPorTerminal/${idEquipamentoAtual}`);
           const componentes = await resComp.json();
 
           const selectComp = document.getElementById('filtrar_componente');
           selectComp.innerHTML = "";
 
-          componentes.forEach(c =>{
+          componentes.forEach(c => {
             selectComp.innerHTML += `<option value="${c.identificador}">${c.nome}</option>`
           });
 
-          if(componentes.length > 0) {
+          if (componentes.length > 0) {
             componenteAtual = componentes[0].identificador;
           }
-        } catch(e) {
+        } catch (e) {
           console.error("Erro ao trocar terminal:", e)
         }
 
         atualizarTela()
       });
 
-      setInterval(() =>{
+      setInterval(() => {
         atualizarTela();
       }, 5 * 60 * 1000);
     }
