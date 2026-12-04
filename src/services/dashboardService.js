@@ -1,7 +1,5 @@
 // Lê o JSON da dashboard já processado pela ETL no bucket Gold (S3).
 
-// O Gold não gera textos: ele manda só os dados do CSV. O front monta as frases.
-
 var AWS = require("@aws-sdk/client-s3");
 
 var CACHE_MS = 2 * 60 * 1000;
