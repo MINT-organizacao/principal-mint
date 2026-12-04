@@ -5,10 +5,10 @@ Registro da implementação da dashboard da Helena Costa. O contrato de requisit
 ## 1. Arquivos envolvidos
 
 ### 1.1 Criados
-- `src/models/dashboardModel.js` — consultas MySQL: `listarHospitais(idEmpresa)`, `buscarMetaSla(idEmpresa)` e `buscarLimiteAlertas(idEmpresa)`. Hoje só `listarHospitais` ainda é usado pela rota `/dashboard/hospitais/:idEmpresa`.
+- `src/models/dashboardModel.js` — consultas MySQL: `listarHospitais(idEmpresa)`, `buscarMetaSla(idEmpresa)` e `buscarLimiteAlertas(idEmpresa)`. Removido em 04/12/2026: a tela passou a ler hospitais e metas do JSON Gold.
 - `src/services/dashboardService.js` — leitura do JSON Gold no S3
 - `src/controllers/dashboardController.js` — chama o service, devolve o JSON e tem `dadosFallback()` numérico.
-- `src/routes/dashboard.js` — `GET /dashboard/dados/:idEmpresa` e `GET /dashboard/hospitais/:idEmpresa`.
+- `src/routes/dashboard.js` — `GET /dashboard/dados/:idEmpresa` (a rota `/dashboard/hospitais/:idEmpresa` foi removida em 04/12/2026).
 - `public/assets/img/clock_branco.png` — ícone do KPI de MTTR.
 - `planejamento-jira.md` e `planejamento-dashboard.md` — registros da implementação.
 
@@ -34,7 +34,7 @@ Registro da implementação da dashboard da Helena Costa. O contrato de requisit
 | Meta SLA (90 min) e limite de alertas (10/mês)              | Provenientes do `sla_regra` via ETL, embutidos no JSON Gold             |
 | Nome da persona e empresa                                   | `sessionStorage.NOME_USUARIO` / `ID_EMPRESA` (gravados no login)        |
 | Estado, cor, descrições e insights                          | **Calculados no front** por `montarDescricoes()` e `montarInsights()`   |
-| Lista de hospitais via MySQL                                | Rota `/dashboard/hospitais/:idEmpresa` existe, mas a tela não a usa     |
+| Lista de hospitais via MySQL                                | Model e rota removidos em 04/12/2026; hospitais vêm do JSON Gold       |
 
 O Node não conversa com o Jira. A cadeia é: **Jira → coletor Python → ETL Gold → S3 → Node → front**.
 
