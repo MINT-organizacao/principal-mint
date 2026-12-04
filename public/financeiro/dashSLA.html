@@ -61,6 +61,21 @@
                     <p>Acompanhe os custos contratuais, identifique desvios operacionais e antecipe riscos financeiros.</p>
                 </div>
 
+                <div class="filtro-periodo">
+
+    <svg width="13" height="13" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M16 3v4 M8 3v4 M3 10h18"/>
+    </svg>
+
+    <select id="semestre" onchange="filtrarSemestre()">
+        <option value="1">Jan – Jun/2026</option>
+        <option value="2" selected>Jul – Dez/2026</option>
+    </select>
+
+</div>
+
 
             </header>
 
@@ -316,6 +331,15 @@ if (nomeUsuario) {
 
     document.getElementById("nome").innerText = nomeUsuario;
     document.getElementById("cargo").innerText = cargoUsuario;
+}
+
+function filtrarSemestre() {
+    let semestre = document.getElementById("semestre");
+
+    if (semestre.value != "2") {
+        alert("Não existem dados para o período selecionado.");
+        semestre.value = "2";
+    }
 }
 
 //dados da dash

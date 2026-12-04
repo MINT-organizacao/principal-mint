@@ -773,6 +773,34 @@ h2 {
     color: #d10404;
 }
 
+.filtro-periodo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #303030;
+    border-radius: 6px;
+    background: #111111;
+    color: #e5e5e5;
+    width: fit-content;
+}
+
+.filtro-periodo select {
+    background: transparent;
+    color: inherit;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.filtro-periodo option {
+    background: #1c1c1c;
+    color: #e5e5e5;
+}
+
 
 
 
