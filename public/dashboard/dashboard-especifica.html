@@ -470,7 +470,7 @@
       grafico.options.scales.y.ticks.maxTicksLimit = compacto ? 5 : 11;
     }
 
-    function renderizarGraficoPredicao(dados) {
+    function renderizarGraficoPredicao(dados, limiteMax = 85) {
       const ctx = document.getElementById('graficoPredicao').getContext('2d');
       if (graficoPredicao) graficoPredicao.destroy();
 
@@ -591,6 +591,7 @@
             },
             y: {
               beginAtZero: true,
+              min: 0,
               max: 100,
               ticks: { color: '#9ca3af' },
               grid: { color: 'rgba(255,255,255,0.05)' },
@@ -617,14 +618,14 @@
                 },
                 critica: {
                   type: 'box',
-                  yMin: 85,
+                  yMin: limiteMax,
                   yMax: 100,
                   backgroundColor: 'rgba(255,26,26,0.12)',
                   borderColor: 'rgba(255,26,26,0.4)',
                   borderWidth: 1,
                   label: {
                     display: true,
-                    content: 'ZONA CRÍTICA (>= 85%)',
+                    content: `ZONA CRÍTICA (>= ${limiteMax}%)`,
                     position: 'start',
                     backgroundColor: 'transparent',
                     color: '#ff6b6b',
@@ -819,29 +820,26 @@
           `?idHospital=${idHospital}&componente=${componente}&data=${data}`,
           { cache: "no-store" }
         );
-
-        if (res.status == 404) {
-          console.log("JSON não encontrado no S3");
+        let dadosGrafico = null;
+        if(res.ok) {
+          dadosGrafico = await res.json();
+        } else if (res.status == 404) {
+          console.log("JSON não encontrado para hoje");
           renderizarGraficoPredicao(null);
           document.getElementById('sub-grafico-terminal').textContent = `${mac} sem dados para hoje.`;
-          return;
-        }
-
-        if (!res.ok) {
+        } else {
           throw new Error("Erro na requisição: " + res.status);
         }
 
-        const dados = await res.json();
 
         document.getElementById('sub-grafico-terminal').textContent =
           `${mac} em análise com projeção de 5h`;
 
-        renderizarGraficoPredicao(dados);
-
         const resKpis = await fetch(`/dashConsumoHelena/getKpisMensais/${idEmpresa}/${mac}?idHospital=${idHospital}&componente=${componente}`, { cache: "no-store" });
+        let limiteMax = 85
         if (resKpis.ok) {
           const kpis = await resKpis.json();
-
+          limiteMax = kpis.limite_max;
           let estadoCap = 'bom';
           let estadoEst = 'bom';
 
@@ -869,6 +867,8 @@
             explicacao: 'Cálculo baseado no tempo fora da zona de estresse neste mês.',
           });
         }
+        renderizarGraficoPredicao(dadosGrafico, limiteMax);
+        document.querySelector('.hist-dot-critical').parentElement.innerHTML = `<span class="hist-dot hist-dot-critical"></span> zona crítica (>= ${limiteMax}%)`;
 
 
         if (componente === 'memoria_usada_pct' || componente === 'cpu_usada_pct' || componente === 'memoria_percent' ||
