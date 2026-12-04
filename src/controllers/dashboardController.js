@@ -1,30 +1,6 @@
-// É o orquestrador da dashboard. É ele quem recebe o pedido do front e decide de onde vêm os dados: hospitais vêm do MySQL, o resto vem do S3. Depois ele devolve tudo pronto, e se o S3 falhar, entrega um dado zerado pra tela não quebrar.
+// É o orquestrador da dashboard. Recebe o pedido do front, busca os dados no S3 Gold pelo service e devolve tudo pronto. Se o S3 falhar, entrega um dado zerado pra tela não quebrar.
 
-var dashboardModel = require("../models/dashboardModel");
 var dashboardService = require("../services/dashboardService");
-
-// Ele chama o model e pega a lista do banco dos hospitais com terminais
- 
-function listarHospitais(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-
-    if (idEmpresa == undefined) {
-        res.status(400).send("Seu id de empresa está undefined!");
-    } else {
-        dashboardModel.listarHospitais(idEmpresa)
-            .then(function (resultado) {
-                res.json(resultado);
-            })
-            .catch(function (erro) {
-                console.log(erro);
-                console.log(
-                    "\nHouve um erro ao listar os hospitais da dashboard! Erro: ",
-                    erro.sqlMessage
-                );
-                res.status(500).json(erro.sqlMessage);
-            });
-    }
-}
 
 // Payload mínimo se o Gold estiver indisponível.
 // Continua sem textos: o front que monta descrições e insights.
@@ -87,6 +63,5 @@ function buscarDados(req, res) {
 }
 
 module.exports = {
-    listarHospitais,
     buscarDados
 };
