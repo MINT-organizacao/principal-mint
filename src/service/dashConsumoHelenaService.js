@@ -55,7 +55,7 @@ async function getKpisMensais(idEmpresa, idHospital, mac, componente) {
     
 
     const macFormatado = mac.replace(/:/g, '-');
-    const prefixo = `bucket-gold/empresa_${idEmpresa}/hospital_${idHospital}/${macFormatado}/${ano}/${mes}/`;
+    const prefixo = `bucket-gold/gestor/empresa_${idEmpresa}/hospital_${idHospital}/${macFormatado}/${ano}/${mes}/`;
     
     const listCommand = new ListObjectsV2Command({ Bucket: process.env.NOME_BUCKET, Prefix: prefixo });
     const listResponse = await s3.send(listCommand);
@@ -137,7 +137,7 @@ async function getProcessos(nomeDoArquivo) {
 
 async function getTodosAlertas(idEmpresa, idHospital) {
   // 1. Listar todas as pastas de terminais que existem no hospital
-  const prefixoTerminais = `bucket-gold/empresa_${idEmpresa}/hospital_${idHospital}/`;
+  const prefixoTerminais = `bucket-gold/gestor/empresa_${idEmpresa}/hospital_${idHospital}/`;
   const listCommand = new ListObjectsV2Command({ Bucket: process.env.NOME_BUCKET, Prefix: prefixoTerminais, Delimiter: '/' });
   const listResponse = await s3.send(listCommand);
 
@@ -150,7 +150,7 @@ async function getTodosAlertas(idEmpresa, idHospital) {
   // 2. Iterar sobre cada pasta de terminal encontrada
   for (const prefixo of listResponse.CommonPrefixes) {
     // prefixo.Prefix vem como "bucket-gold/empresa_1/hospital_1/68-17-29-82-AE-5B/"
-    const macFormatado = prefixo.Prefix.split('/')[3]; // Pega apenas "68-17-29-82-AE-5B"
+    const macFormatado = prefixo.Prefix.split('/')[4]; // Pega apenas "68-17-29-82-AE-5B"
     
     const hoje = new Date();
     const ano = hoje.getFullYear();
