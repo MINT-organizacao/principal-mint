@@ -83,8 +83,3 @@ Assim o front ainda consegue montar textos ("sem hospital identificado", "estáv
 
 - **Node:** precisa de `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` (opcional), `AWS_DEFAULT_REGION` e `NOME_BUCKET` no `.env.dev`.
 
-## 8. Banco de dados
-
-`src/database/script-bd.sql` foi corrigido em 27/11/2026: insere os 3 terminais (`E0:D5...` → São Donato, `5C:62...` → Barão de Lucena, `EC:91...` → Regional Norte), com FKs válidas em `equip_comp`. Foi validado em banco temporário e reaplicado no `db_mint` com backup prévio.
-
-O `dashboardModel.js` continua existindo, mas hoje só atende `GET /dashboard/hospitais/:idEmpresa`; a tela pega os hospitais do próprio JSON Gold.
