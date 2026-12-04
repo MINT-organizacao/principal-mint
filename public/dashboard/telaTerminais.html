@@ -413,7 +413,17 @@
 
                 for (const eq of equipamentosCarregados) {
 
-                    const novoStatus = equipamentosSemCaptura.includes(Number(eq.id))
+                    const possuiComponentes = componentesPorTerminal.some(function (item) {
+
+                        return Number(item.fk_equipamento) === Number(eq.id);
+
+                    });
+
+                    const semCaptura = equipamentosSemCaptura.includes(
+                        Number(eq.id)
+                    );
+
+                    const novoStatus = (!possuiComponentes || semCaptura)
                         ? "Offline"
                         : "Online";
 
@@ -422,6 +432,7 @@
                         await atualizarStatusBanco(eq.id, novoStatus);
 
                         eq.status_conexao = novoStatus;
+
                     }
 
                 }
@@ -429,7 +440,6 @@
                 equipamentosEmAlerta = (
                     dadosS3.equipamentos_em_alerta || []
                 ).map(Number);
-
 
                 await atualizarKpis();
 
