@@ -67,7 +67,7 @@
         </div>
         <section class="kpis">
             <div class="kpi kpi-critico">
-                <small>HOSPITAL COM MAIS TERMINAIS CRÍTICOS</small>
+                <small>HOSPITAL COM MAIS TERMINAIS EM ALERTA</small>
                 <div id="kpiCritico"></div>
             </div>
             <div class="kpi kpi-offline">
@@ -81,7 +81,6 @@
                 <canvas id="graficoStatus"></canvas>
             </div>
         </section>
-        <!-- pesquisa -->
         <div class="filtros">
 
             <div class="pesquisa">
@@ -94,16 +93,15 @@
                 <option value="">Todos os hospitais</option>
             </select>
 
-            <select id="filtroCriticidade" onchange="filtrarTerminais()">
-                <option value="">Todas as criticidades</option>
-                <option value="Critico">Crítico</option>
-                <option value="Atencao">Atenção</option>
+            <select id="filtroStatus" onchange="filtrarTerminais()">
+                <option value="">Todos os status</option>
+                <option value="Alerta">Alerta</option>
+                <option value="Offline">Offline</option>
                 <option value="Normal">Normal</option>
             </select>
 
         </div>
 
-        <!-- lista-->
         <section class="terminais-lista" id="listaTerminal">
 
             <div class="terminal-card">
@@ -269,6 +267,7 @@
         var componentesDisponiveis = [];
         var componentesPorTerminal = [];
         var componentesSelecionados = [];
+        var equipamentosEmAlerta = [];
 
         function validarmac() {
             const campo = document.getElementById('mac_address');
@@ -349,49 +348,104 @@
                 });
         }
 
+        async function atualizarStatusBanco(id, novoStatus) {
 
+            try {
 
-        function listarEq() {
-
-            fetch("/equipamento/listar")
-                .then(function (resposta) {
-                    if (!resposta.ok) {
-                        throw new Error("Erro ao buscar terminais");
-                    }
-                    return resposta.json();
-                })
-                .then(function (equipamentos) {
-
-                    equipamentosCarregados = equipamentos;
-
-                    atualizarKpis();
-                    atualizarGrafico();
-
-                    // Exibe os terminais imediatamente
-                    filtrarTerminais();
-
-                    // Busca os componentes vinculados
-                    return fetch("/equipComps/listar");
-                })
-                .then(function (resposta) {
-                    if (!resposta.ok) {
-                        throw new Error("Erro ao buscar componentes: " + resposta.status);
-                    }
-                    return resposta.json();
-                })
-                .then(function (componentes) {
-
-                    console.log("Componentes recebidos:", componentes);
-
-                    componentesPorTerminal = componentes;
-
-                    // Atualiza os cards com os componentes
-                    filtrarTerminais();
-                })
-                .catch(function (erro) {
-                    console.error("Erro ao carregar dados:", erro);
+                const resposta = await fetch(`/equipamento/atualizarStatus/${id}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        status_conexao: novoStatus
+                    })
                 });
+
+                if (!resposta.ok) {
+                    throw new Error(`Erro ao atualizar terminal ${id}`);
+                }
+
+                console.log(`Terminal ${id} atualizado para ${novoStatus}`);
+
+            } catch (erro) {
+
+                console.error("Erro ao atualizar status no banco:", erro);
+                throw erro;
+
+            }
+
         }
+
+        async function listarEq() {
+
+            try {
+
+                const respostaEquipamentos = await fetch("/equipamento/listar");
+
+                if (!respostaEquipamentos.ok) {
+                    throw new Error("Erro ao buscar terminais");
+                }
+
+                equipamentosCarregados = await respostaEquipamentos.json();
+
+
+                const respostaComponentes = await fetch("/equipComps/listar");
+
+                if (!respostaComponentes.ok) {
+                    throw new Error("Erro ao buscar componentes");
+                }
+
+                componentesPorTerminal = await respostaComponentes.json();
+
+
+                const respostaS3 = await fetch("/equipamento/dadosTelaTerminais");
+
+                if (!respostaS3.ok) {
+                    throw new Error("Erro ao buscar dados do S3");
+                }
+
+                const dadosS3 = await respostaS3.json();
+
+                const equipamentosSemCaptura = (
+                    dadosS3.equipamentos_sem_captura_recente || []
+                ).map(Number);
+
+                for (const eq of equipamentosCarregados) {
+
+                    const novoStatus = equipamentosSemCaptura.includes(Number(eq.id))
+                        ? "Offline"
+                        : "Online";
+
+                    if (eq.status_conexao !== novoStatus) {
+
+                        await atualizarStatusBanco(eq.id, novoStatus);
+
+                        eq.status_conexao = novoStatus;
+                    }
+
+                }
+
+                equipamentosEmAlerta = (
+                    dadosS3.equipamentos_em_alerta || []
+                ).map(Number);
+
+
+                await atualizarKpis();
+
+                await atualizarGrafico();
+
+                filtrarTerminais();
+
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar dados:", erro);
+
+            }
+
+        }
+
 
         function hospitalComMais(lista) {
             var contagem = {};
@@ -419,75 +473,254 @@
                     <span>${topo.qtd} ${topo.qtd === 1 ? "terminal" : "terminais"}</span>`;
         }
 
-        function atualizarKpis() {
-            var criticos = equipamentosCarregados.filter(function (eq) {
-                return eq.status_conexao === "Online" && eq.situacao === "Critico";
-            });
+
+        async function atualizarKpiCritico() {
+
+            try {
+
+                const resposta = await fetch("/equipamento/dadosTelaTerminais");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar indicadores");
+                }
+
+                const dados = await resposta.json();
+
+                equipamentosEmAlerta =
+                    (dados.equipamentos_em_alerta || []).map(Number);
+
+                const equipamentosCriticos = equipamentosCarregados.filter(function (eq) {
+
+                    return eq.status_conexao === "Online" &&
+                        equipamentosEmAlerta.includes(Number(eq.id));
+
+                });
+
+                const elemento = document.getElementById("kpiCritico");
+
+                if (equipamentosCriticos.length === 0) {
+
+                    elemento.innerHTML = `
+                <strong>—</strong>
+                <span>Nenhum terminal em alerta online</span>
+            `;
+
+                    return;
+                }
+
+                const contagem = {};
+
+                equipamentosCriticos.forEach(function (eq) {
+
+                    const nome = eq.nome_hospital || "Hospital não informado";
+
+                    contagem[nome] = (contagem[nome] || 0) + 1;
+
+                });
+
+                let topo = null;
+
+                Object.keys(contagem).forEach(function (nome) {
+
+                    if (!topo || contagem[nome] > topo.qtd) {
+
+                        topo = {
+                            nome: nome,
+                            qtd: contagem[nome]
+                        };
+
+                    }
+
+                });
+
+                elemento.innerHTML = `
+            <strong>${topo.nome}</strong>
+            <span>${topo.qtd} ${topo.qtd === 1 ? "terminal" : "terminais"}</span>
+        `;
+
+            } catch (erro) {
+
+                console.error("Erro ao atualizar KPI crítico:", erro);
+
+            }
+
+        }
+
+
+        async function atualizarKpis() {
+
+
+            await atualizarKpiCritico();
+
             var foraDeOperacao = equipamentosCarregados.filter(function (eq) {
-                return eq.status_conexao !== "Online";
+                return eq.status_conexao === "Offline";
             });
 
-            preencherKpi("kpiCritico", hospitalComMais(criticos));
             preencherKpi("kpiOffline", hospitalComMais(foraDeOperacao));
+
         }
+
+
 
         var graficoStatus = null;
 
-        function atualizarGrafico() {
-            var online = 0, alerta = 0, offline = 0;
 
-            equipamentosCarregados.forEach(function (eq) {
-                if (eq.status_conexao !== "Online") offline++;
-                else if (eq.situacao === "Atencao" || eq.situacao === "Critico") alerta++;
-                else online++;
-            });
 
-            var total = equipamentosCarregados.length;
+        var graficoStatus = null;
 
-            if (graficoStatus) graficoStatus.destroy();
-            if (total === 0) return;
+        async function atualizarGrafico() {
 
-            var series = [
-                { nome: "Online", qtd: online, cor: "#16a34a" },
-                { nome: "Em alerta", qtd: alerta, cor: "#f59e0b" },
-                { nome: "Offline", qtd: offline, cor: "#71717a" }
-            ];
+            try {
 
-            graficoStatus = new Chart(document.getElementById("graficoStatus"), {
-                type: "bar",
-                data: {
-                    labels: [""],
-                    datasets: series.map(function (s) {
-                        return {
-                            label: s.nome + ": " + s.qtd + " (" + Math.round(s.qtd / total * 100) + "%)",
-                            data: [s.qtd / total * 100],
-                            backgroundColor: s.cor,
-                            borderWidth: 0,
-                            barThickness: 30
-                        };
-                    })
-                },
-                options: {
-                    indexAxis: "y",
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        x: { stacked: true, min: 0, max: 100, display: false },
-                        y: { stacked: true, display: false }
-                    },
-                    plugins: {
-                        legend: { position: "bottom", labels: { color: "#9a9a9f", boxWidth: 10 } },
-                        tooltip: { callbacks: { label: function (c) { return c.dataset.label; } } }
-                    }
+                const resposta = await fetch("/equipamento/dadosTelaTerminais");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar dados do S3");
                 }
-            });
+
+                const dadosS3 = await resposta.json();
+
+                const equipamentosEmAlerta = (dadosS3.equipamentos_em_alerta || [])
+                    .map(Number);
+
+                var onlineNormal = 0;
+                var onlineCritico = 0;
+                var offline = 0;
+
+                equipamentosCarregados.forEach(function (eq) {
+
+                    if (eq.status_conexao === "Offline") {
+
+                        offline++;
+
+                    } else if (eq.status_conexao === "Online") {
+
+                        if (equipamentosEmAlerta.includes(Number(eq.id))) {
+                            onlineCritico++;
+                        } else {
+                            onlineNormal++;
+                        }
+
+                    }
+
+                });
+
+                var total = offline + onlineNormal + onlineCritico;
+
+                if (graficoStatus) {
+                    graficoStatus.destroy();
+                    graficoStatus = null;
+                }
+
+                if (total === 0) return;
+
+                var series = [
+                    {
+                        nome: "Normal",
+                        qtd: onlineNormal,
+                        cor: "#16a34a"
+                    },
+                    {
+                        nome: "Alerta",
+                        qtd: onlineCritico,
+                        cor: "#ed3030"
+                    },
+                    {
+                        nome: "Offline",
+                        qtd: offline,
+                        cor: "#71717a"
+                    }
+                ];
+
+                graficoStatus = new Chart(
+                    document.getElementById("graficoStatus"),
+                    {
+                        type: "bar",
+
+                        data: {
+                            labels: ["Terminais"],
+
+                            datasets: series.map(function (s) {
+                                return {
+                                    label: s.nome + ": " + s.qtd +
+                                        " (" + Math.round(s.qtd / total * 100) + "%)",
+
+                                    data: [s.qtd / total * 100],
+                                    backgroundColor: s.cor,
+                                    borderWidth: 0,
+                                    barThickness: 30
+                                };
+                            })
+                        },
+
+                        options: {
+                            indexAxis: "y",
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            scales: {
+                                x: {
+                                    stacked: true,
+                                    min: 0,
+                                    max: 100,
+                                    display: false
+                                },
+
+                                y: {
+                                    stacked: true,
+                                    display: false
+                                }
+                            },
+
+                            plugins: {
+                                legend: {
+                                    position: "bottom",
+                                    labels: {
+                                        color: "#9a9a9f",
+                                        boxWidth: 10
+                                    }
+                                },
+
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (c) {
+                                            return c.dataset.label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                );
+
+            } catch (erro) {
+                console.error("Erro ao atualizar gráfico:", erro);
+            }
         }
+
+        function obterPrioridadeStatus(equipamento) {
+
+            if (equipamento.status_conexao === "Offline") {
+                return 2;
+            }
+
+            const estaEmAlerta = equipamentosEmAlerta.includes(
+                Number(equipamento.id)
+            );
+
+            if (estaEmAlerta) {
+                return 1;
+            }
+
+            return 3;
+        }
+
 
         function filtrarTerminais() {
 
             var pesquisa = document.getElementById("pesquisaTerminal").value.toLowerCase().trim();
             var hospital = document.getElementById("filtroHospital").value;
-            var criticidade = document.getElementById("filtroCriticidade").value;
+            var statusFiltro = document.getElementById("filtroStatus").value;
 
             var lista = document.getElementById("listaTerminal");
 
@@ -506,12 +739,51 @@
                     nomeHospital.includes(pesquisa);
 
                 var correspondeHospital =
-                    hospital === "" || String(equipamento.fk_hospital) === hospital;
+                    hospital === "" ||
+                    String(equipamento.fk_hospital) === hospital;
 
-                var correspondeCriticidade =
-                    criticidade === "" || equipamento.situacao === criticidade;
+                var offline = equipamento.status_conexao === "Offline";
 
-                return correspondePesquisa && correspondeHospital && correspondeCriticidade;
+                var estaEmAlerta = equipamentosEmAlerta.includes(
+                    Number(equipamento.id)
+                );
+
+                var status = offline
+                    ? "Offline"
+                    : estaEmAlerta
+                        ? "Alerta"
+                        : "Normal";
+
+                var correspondeStatus =
+                    statusFiltro === "" || status === statusFiltro;
+
+                return correspondePesquisa &&
+                    correspondeHospital &&
+                    correspondeStatus;
+            });
+
+            var prioridade = {
+                "Alerta": 1,
+                "Offline": 2,
+                "Normal": 3
+            };
+
+            terminaisFiltrados.sort(function (a, b) {
+
+                function obterStatus(equipamento) {
+
+                    if (equipamento.status_conexao === "Offline") {
+                        return "Offline";
+                    }
+
+                    if (equipamentosEmAlerta.includes(Number(equipamento.id))) {
+                        return "Alerta";
+                    }
+
+                    return "Normal";
+                }
+
+                return prioridade[obterStatus(a)] - prioridade[obterStatus(b)];
             });
 
             if (terminaisFiltrados.length === 0) {
@@ -519,32 +791,44 @@
                 return;
             }
 
-            for (var i = 0; i < terminaisFiltrados.length; i++) {
+            terminaisFiltrados.forEach(function (equipamento) {
 
-                var equipamento = terminaisFiltrados[i];
+                var offline = equipamento.status_conexao === "Offline";
 
-                var situacao = equipamento.situacao;
+                var estaEmAlerta = equipamentosEmAlerta.includes(
+                    Number(equipamento.id)
+                );
 
-                var cor = situacao === "Normal" ? "verde" :
-                    situacao === "Atencao" ? "amarelo" :
-                        situacao === "Critico" ? "vermelho" : "";
+                var possuiComponentes = componentesPorTerminal.some(function (item) {
+                    return Number(item.fk_equipamento) === Number(equipamento.id);
+                });
 
-                var status = equipamento.status_conexao;
-                var cor2 = status === "Online" ? "online" : "offline";
+                var situacao = offline
+                    ? "Offline"
+                    : estaEmAlerta
+                        ? "Alerta"
+                        : "Normal";
 
-                if (status !== "Online") {
-                    cor = "offline";
-                }
+                var cor = situacao === "Alerta"
+                    ? "vermelho"
+                    : situacao === "Offline"
+                        ? "offline"
+                        : "verde";
+
+                var classeBotao = situacao === "Alerta"
+                    ? "critico"
+                    : situacao === "Offline"
+                        ? "offline"
+                        : "normal";
 
                 lista.innerHTML += `
             <div class="terminal-card">
 
                 <div class="terminal-principal">
 
-                    <button class="btn-status ${cor2}"
-                        onclick="alternarStatus(this, ${equipamento.id})">
-                        ${status}
-                    </button>
+                    <span class="btn-status ${classeBotao}">
+                        ${situacao}
+                    </span>
 
                     <div class="terminal-icone">
                         <i class="fa-solid fa-server ${cor}"></i>
@@ -556,6 +840,13 @@
                             <span class="status-bolinha ${cor}"></span>
                             <span>Terminal ${equipamento.id}</span>
                         </div>
+
+                        ${!possuiComponentes ? `
+    <span class="sem-componentes">
+        <i class="fa-solid fa-circle-info"></i>
+        Componentes não cadastrados
+    </span>
+` : ""}
 
                         <p>
                             <i class="fa-solid fa-fingerprint"></i>
@@ -572,26 +863,32 @@
 
                 <div class="terminal-acoes">
 
-<button
-    type="button"
-    class="btn-atualizar"
-    onclick="abrirPopupComponentes(${equipamento.id})">
-    <i class="fa-solid fa-pen-to-square"></i>
-    Atualizar componentes
-</button>
+                    <button
+                        type="button"
+                        class="btn-atualizar"
+                        onclick="abrirPopupComponentes(${equipamento.id})">
 
-                    <button class="btn-remover"
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Atualizar componentes
+
+                    </button>
+
+                    <button
+                        class="btn-remover"
                         onclick="deletar(${equipamento.id})">
+
                         <i class="fa-solid fa-trash"></i>
                         Excluir
+
                     </button>
 
                 </div>
 
             </div>
         `;
-            }
+            });
         }
+
 
         function abrirPopupCadastro() {
             document.getElementById("popup-cadastrar").style.display = "flex";
@@ -746,12 +1043,10 @@
 
             document.getElementById("id_terminal_componentes").value = id;
 
-            // Abre o popup
             popup.style.setProperty("display", "flex", "important");
             popup.style.setProperty("visibility", "visible", "important");
             popup.style.setProperty("opacity", "1", "important");
 
-            // Carrega os componentes vinculados
             componentesSelecionados = componentesPorTerminal
                 .filter(item => Number(item.fk_equipamento) === Number(id))
                 .map(item => ({

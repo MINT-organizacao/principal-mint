@@ -1019,8 +1019,6 @@ body {
     color: white;
 }
 
-
-/* ===== COMPONENTES NO CARD DO TERMINAL ===== */
 .terminal-card > h4 {
     font-size: 11px;
     font-weight: 700;
@@ -1058,7 +1056,6 @@ body {
     border-left-color: #df0000;
 }
 
-/* nome do componente (linha inteira) */
 .lista-componentes-card .componente-item span:first-child {
     flex: 0 0 100%;
     font-size: 12px;
@@ -1108,3 +1105,58 @@ body {
 .kpi small{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;color:#9a9a9f}
 .kpi strong{display:block;font-size:20px;margin-top:8px;color:#f4f4f5}
 .kpi span{display:block;font-size:13px;margin-top:2px;color:#9a9a9f}
+
+.btn-status {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    border-radius: 20px;
+    padding: 6px 12px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: default;
+}
+
+.btn-status.normal {
+    background: rgba(40, 189, 112, 0.15);
+    color: #28bd70;
+    border: 1px solid #28bd70;
+}
+
+.btn-status.critico {
+    background: rgba(237, 48, 48, 0.15);
+    color: #ed3030;
+    border: 1px solid #ed3030;
+}
+
+.btn-status.offline {
+    background: rgba(104, 104, 104, 0.15);
+    color: #c4c2c2;
+    border: 1px solid #555454;
+}
+
+.sem-componentes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 6px;
+
+    background-color: #202020;
+    border: 1px solid #393939;
+
+    color: #9a9a9f;
+    font-size: 10px;
+    font-weight: 600;
+
+    width: fit-content;
+}
+
+.sem-componentes i {
+    color: #777780;
+    font-size: 11px;
+}
