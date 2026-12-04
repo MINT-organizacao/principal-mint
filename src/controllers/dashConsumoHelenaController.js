@@ -15,8 +15,8 @@ function getJson(req, res) {
         });
     }
 
-    // Criar um novo prefixo dentro de gold, depois
-    var nomeDoArquivo = `bucket-gold/empresa_${idEmpresa}/hospital_${idHospital}/${mac}/${data}/${componente}.json`;
+
+    var nomeDoArquivo = `bucket-gold/gestor/empresa_${idEmpresa}/hospital_${idHospital}/${mac}/${data}/${componente}.json`;
 
     console.log("Buscando no s3 o arquivo: ", nomeDoArquivo)
 
@@ -63,7 +63,7 @@ function getProcessos(req, res) {
         });
     }
 
-    var nomeDoArquivo = `bucket-gold/empresa_${idEmpresa}/hospital_${idHospital}/${mac}/${data}/processos.json`;
+    var nomeDoArquivo = `bucket-gold/gestor/empresa_${idEmpresa}/hospital_${idHospital}/${mac}/${data}/processos.json`;
 
     console.log("Buscando no s3 o arquivo: ", nomeDoArquivo)
     
