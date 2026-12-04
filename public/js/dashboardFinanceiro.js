@@ -102,7 +102,6 @@ function carregarDashboard() {
         gerarFotoPerfil(nomeUsuario);
         document.getElementById("nome").innerText = nomeUsuario;
         document.getElementById("cargo").innerText = sessionStorage.CARGO || "";
-        document.getElementById("saudacao").innerText = "Olá, " + nomeUsuario + "!";
     }
 
     fetch("/financeiro/dados/" + sessionStorage.ID_EMPRESA)
@@ -128,8 +127,7 @@ function carregarDashboard() {
         })
         .catch(function (erro) {
             console.log(erro);
-            document.getElementById("baseDados").innerText = "Sem dados";
-            document.getElementById("avisos").innerText = erro.message;
+            document.getElementById("baseDados").innerText = erro.message;
         });
 }
 
@@ -142,10 +140,7 @@ function mostrarBaseDeDados(dados) {
         texto += " · Preços: sem dados";
     }
     document.getElementById("baseDados").innerText = texto;
-
-    if (dados.avisos.length > 0) {
-        document.getElementById("avisos").innerText = "⚠ " + dados.avisos.join(" · ");
-    }
+    // os avisos do ETL (ex.: terminal sem RAM total) já aparecem como "sem dados" nas células
 }
 
 function criarFiltros(dados) {

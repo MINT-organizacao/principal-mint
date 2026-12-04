@@ -152,7 +152,7 @@ body {
 /* CABEÇALHO */
 .cabecalho {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end; /* sem a recepção, só a base e o PDF, à direita */
     align-items: center;
     gap: 15px;
     min-height: 65px;
@@ -322,28 +322,12 @@ h2 {
 
 /* ===================== A MAIS NESTA TELA ===================== */
 
-.tag-pagina {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: bold;
-    color: #ff525b;
-    border: 1px solid #d10404;
-    border-radius: 5px;
-    padding: 4px 8px;
-    margin-bottom: 8px;
-}
-
 .base-dados {
     font-size: 12px;
     color: #a6a6af;
     padding: 10px 12px;
     border: 1px solid #303036;
     border-radius: 7px;
-}
-
-.avisos {
-    color: #f6bd4a;
-    margin-top: 4px;
 }
 
 /* cores usadas nas barras e números */
