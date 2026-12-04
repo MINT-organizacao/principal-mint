@@ -269,6 +269,10 @@
         var componentesSelecionados = [];
         var equipamentosEmAlerta = [];
 
+        function abrirDetalhesTerminal(id) {
+            window.location.href = `detalhesTerminal.html?id=${id}`;
+        }
+
         function validarmac() {
             const campo = document.getElementById('mac_address');
             const mac = campo.value.replace(/[^0-9A-Fa-f]/g, "").toUpperCase().slice(0, 12);
@@ -832,7 +836,9 @@
                         : "normal";
 
                 lista.innerHTML += `
-            <div class="terminal-card">
+            <div class="terminal-card"
+     onclick="abrirDetalhesTerminal(${equipamento.id})"
+     style="cursor: pointer;">
 
                 <div class="terminal-principal">
 
@@ -876,7 +882,7 @@
                     <button
                         type="button"
                         class="btn-atualizar"
-                        onclick="abrirPopupComponentes(${equipamento.id})">
+                        onclick="event.stopPropagation(); abrirPopupComponentes(${equipamento.id})">
 
                         <i class="fa-solid fa-pen-to-square"></i>
                         Atualizar componentes
@@ -885,7 +891,7 @@
 
                     <button
                         class="btn-remover"
-                        onclick="deletar(${equipamento.id})">
+                        onclick="event.stopPropagation(); deletar(${equipamento.id})">
 
                         <i class="fa-solid fa-trash"></i>
                         Excluir
