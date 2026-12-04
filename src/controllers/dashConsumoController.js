@@ -1,10 +1,10 @@
-var dashConsumoService = require("../models/dashConsumoService");
+var dashConsumoService = require("../service/dashConsumoService");
 
 function getJson(req, res) {
     var idEmpresa = req.params.idEmpresa;
     var idTerminal = req.params.idTerminal;
 
-    var nomeDoArquivo = `tecnico/${idEmpresa}/${idTerminal}.json`;
+    var nomeDoArquivo = `bucket-gold/empresa_${idEmpresa}/terminal_${idTerminal}.json`;
 
     dashConsumoService.getJson(nomeDoArquivo)  
         .then(function (resultado){
