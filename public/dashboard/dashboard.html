@@ -246,57 +246,57 @@
 
       <div class="dash-card" style="min-height: auto; max-height: none;">
         <div class="dash-card-topo" style="margin-bottom: 4px;">
-          <h3>Insights e Próximos Passos</h3>
+          <h3>Próximos Passos</h3>
         </div>
 
         <div class="dash-lista">
-          <div class="dash-item-lista">
+          <div class="dash-item-lista" data-acao="investigar">
             <div class="ponto barra laranja"></div>
             <div
               class="dash-item-info"
               style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"
             >
               <h4 id="insight-1-titulo" style="margin-bottom: 0;">
-                Sem dados para tendência de ocorrências —
+                Investigar: concentração de ocorrências e maior MTTR —
               </h4>
-              <p>Aguardando o histórico de ocorrências para gerar a projeção por hospital. Clique em "INVESTIGAR" para visualizar a regressão.</p>
+              <p>Aguardando o registro de ocorrências para indicar o hospital com maior concentração e MTTR.</p>
             </div>
-            <div
-              class="dash-tag-situacao-investigar"
-              onclick="ativarRegressao()"
-            >
-              INVESTIGAR
-            </div>
+            <div class="dash-tag-situacao-investigar">INVESTIGAR</div>
           </div>
 
-          <div class="dash-item-lista">
+          <div class="dash-item-lista" data-acao="acompanhar">
             <div class="ponto barra vermelho"></div>
             <div
               class="dash-item-info"
               style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"
             >
               <h4 id="insight-2-titulo" style="margin-bottom: 0;">
-                Sem dados de concentração por hospital —
+                Acompanhar: aumento de ocorrências —
               </h4>
-              <p>Aguardando o registro de ocorrências para comparar o desempenho das unidades.</p>
+              <p>Aguardando o histórico para apontar o hospital com mais ocorrências. Clique em ACOMPANHAR para ver a regressão.</p>
             </div>
-            <div class="dash-tag-situacao-acompanhar">ACOMPANHAR</div>
+            <div
+              class="dash-tag-situacao-acompanhar"
+              onclick="ativarRegressao()"
+            >
+              ACOMPANHAR
+            </div>
           </div>
 
-          <div class="dash-item-lista">
+          <div class="dash-item-lista" data-acao="replicar">
             <div class="ponto barra verde"></div>
             <div
               class="dash-item-info"
               style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"
             >
               <h4 id="insight-3-titulo" style="margin-bottom: 0;">
-                Sem dados de MTTR —
+                Replicar boas práticas: analisar o desempenho —
               </h4>
               <p>
-                Aguardando chamados com tempo de resolução para avaliar o cumprimento do SLA.
+                Aguardando o histórico para identificar melhorias que possam ser replicadas nas demais unidades.
               </p>
             </div>
-            <div class="dash-tag-situacao-manter">MANTER</div>
+            <div class="dash-tag-situacao-replicar">REPLICAR</div>
           </div>
         </div>
       </div>
@@ -591,7 +591,7 @@
         graficoEvolucao.update();
       }
 
-      // Ativa o modo de regressão ao clicar em INVESTIGAR
+      // Ativa o modo de regressão ao clicar em ACOMPANHAR
       function ativarRegressao() {
         modoRegressaoAtivo = true;
 
@@ -898,10 +898,17 @@
         return (valor > 0 ? "+" : "") + valor;
       }
 
-      // Mesma lógica de diferença absoluta, adaptada para o tempo (minutos)
+      // Variação de tempo com direção explícita: "a mais" / "a menos"
       function formatarVariacaoHoras(minutos) {
         const valor = Number(minutos);
-        return (valor > 0 ? "+" : "") + rotuloHoras(Math.abs(valor));
+        const duracao = rotuloHoras(Math.abs(valor));
+        if (valor > 0) {
+          return duracao + " a mais";
+        }
+        if (valor < 0) {
+          return duracao + " a menos";
+        }
+        return duracao;
       }
 
       // Regras de apresentação (textos/cores) ficam no front; a ETL envia só números
@@ -924,9 +931,9 @@
           corEstado = "vermelho";
           detalheEstado = "ocorrências e tempo acima da meta";
         } else if (variacao < -10 || mttr <= metaSlaMin) {
-          estado = "Excelente";
+          estado = "Bom";
           corEstado = "verde";
-          detalheEstado = "ocorrências e tempo sob controle";
+          detalheEstado = "ocorrências e tempo dentro do esperado";
         }
 
         let descricaoResumo = "";
@@ -939,8 +946,8 @@
             nomeMaiorMttr + " apresenta o maior MTTR (" + rotuloHoras(minutosMaiorMttr) + ").";
           if (estado === "Ruim") {
             descricaoResumo = "Atenção: " + nucleo + " Tempo de resolução acima da meta.";
-          } else if (estado === "Excelente") {
-            descricaoResumo = "Operação sob controle: " + nucleo;
+          } else if (estado === "Bom") {
+            descricaoResumo = "Bom desempenho: " + nucleo;
           } else {
             descricaoResumo = nucleo;
           }
@@ -973,7 +980,11 @@
         };
       }
 
-      function montarInsights(resumo) {
+      // Próximos Passos: a recomendação é escolhida conforme a "ocasião" de cada
+      // hospital (concentração/MTTR, aumento ou redução de ocorrências).
+      // O Gold envia só números; textos e ações são montados aqui no front.
+      function montarInsights(resumo, hospitais) {
+        const lista = Array.isArray(hospitais) ? hospitais : [];
         const metaSlaMin = Number(resumo.metaSlaMin);
         const mttr = Number(resumo.mttrMin);
         const variacao = Number(resumo.variacaoOcorrencias);
@@ -982,53 +993,94 @@
         const nomeMaiorMttr = resumo.hospitalMaiorMttr || "";
         const minutosMaiorMttr = Number(resumo.hospitalMaiorMttrMin || 0);
 
+        const hospitalConcentrado = lista.find(function (h) {
+          return h.nome === nomeMaiorOcorrencia;
+        });
+
+        // 1) Investigar: concentração de ocorrências e maior MTTR
         let titulo1, descricao1;
-        if (variacao > 0) {
-          titulo1 = "Ocorrências em crescimento (+" + variacao + " vs mês anterior) —";
-          descricao1 = "Abrir regressão por hospital para prever o próximo mês. Clique em INVESTIGAR";
-        } else if (variacao < 0) {
-          titulo1 = "Ocorrências em queda (" + variacao + " vs mês anterior) —";
-          descricao1 = "Investigar o que reduziu as ocorrências para replicar a prática.";
+        if (nomeMaiorOcorrencia !== "") {
+          if (nomeMaiorMttr !== "" && nomeMaiorMttr !== nomeMaiorOcorrencia) {
+            titulo1 =
+              "Investigar: concentração de ocorrências no " + nomeMaiorOcorrencia +
+              " e maior MTTR no " + nomeMaiorMttr + ".";
+          } else {
+            titulo1 =
+              "Investigar: concentração de ocorrências e maior MTTR no " +
+              nomeMaiorOcorrencia + ".";
+          }
+          const total = hospitalConcentrado
+            ? Number(hospitalConcentrado.ocorrencias || 0)
+            : totalMaiorOcorrencia;
+          descricao1 = total + " ocorrência(s) no período";
+          if (nomeMaiorMttr !== "") {
+            descricao1 += "; maior MTTR de " + rotuloHoras(minutosMaiorMttr) +
+              " no " + nomeMaiorMttr;
+          }
+          descricao1 += ". Meta de " + rotuloHoras(metaSlaMin) + ".";
         } else {
-          titulo1 = "Ocorrências estáveis (0 vs mês anterior) —";
-          descricao1 = "Abrir regressão por hospital para antecipar mudanças. Clique em INVESTIGAR";
+          titulo1 = "Investigar: concentração de ocorrências e maior MTTR —";
+          descricao1 =
+            "Os chamados do período não estão vinculados a um hospital cadastrado. " +
+            "Regularizar o vínculo para direcionar as ações da equipe.";
         }
+        const acao1 = hospitalConcentrado || nomeMaiorOcorrencia !== ""
+          ? "investigar"
+          : "acompanhar";
 
+        // 2) Acompanhar: aumento de ocorrências — mantém o botão INVESTIGAR (regressão)
+        const comAumento = lista
+          .filter(function (h) { return Number(h.variacao) > 0; })
+          .sort(function (a, b) { return Number(b.variacao) - Number(a.variacao); })[0];
         let titulo2, descricao2;
-        if (nomeMaiorOcorrencia === "") {
-          titulo2 = "Sem concentração de ocorrências por hospital —";
-          descricao2 = "Os chamados do período não estão vinculados a um hospital cadastrado.";
-        } else {
-          titulo2 = nomeMaiorOcorrencia + " concentra " + totalMaiorOcorrencia + " ocorrência(s) —";
+        if (comAumento) {
+          titulo2 = "Acompanhar: aumento de ocorrências no " + comAumento.nome + ".";
           descricao2 =
-            "MTTR registrado de " + rotuloHoras(minutosMaiorMttr) +
-            " vs. meta de " + rotuloHoras(metaSlaMin) + ". ";
-          descricao2 += "Acompanhar a evolução das ocorrências neste hospital.";
-        }
-
-        let titulo3, descricao3, acao3;
-        if (mttr > metaSlaMin) {
-          titulo3 =
-            "MTTR acima do SLA (" + rotuloHoras(mttr) +
-            " vs. " + rotuloHoras(metaSlaMin) + ") —";
-          descricao3 = "Revisar a escala da equipe para reduzir o tempo de resolução.";
-          acao3 = "atuar";
+            Number(comAumento.variacao) + " ocorrência(s) a mais vs. mês anterior (" +
+            Number(comAumento.ocorrencias || 0) +
+            " no período). Clique em ACOMPANHAR para ver a regressão e projetar o próximo mês.";
         } else {
-          titulo3 =
-            "MTTR dentro do SLA (" + rotuloHoras(mttr) +
-            " vs. " + rotuloHoras(metaSlaMin) + ") —";
-          descricao3 = "Manter a escala e a rotina de atendimento atuais no próximo mês.";
-          acao3 = "manter";
+          titulo2 = "Acompanhar: aumento de ocorrências —";
+          descricao2 = variacao > 0
+            ? variacao + " ocorrência(s) a mais vs. mês anterior. " +
+              "Clique em ACOMPANHAR para ver a regressão e projetar o próximo mês."
+            : "Nenhum hospital registrou crescimento vs. mês anterior. " +
+              "Manter o monitoramento para antecipar mudanças.";
         }
+        const acao2 = "acompanhar";
+
+        // 3) Replicar boas práticas: analisar o hospital que reduziu ocorrências
+        const comReducao = lista
+          .filter(function (h) { return Number(h.variacao) < 0; })
+          .sort(function (a, b) { return Number(a.variacao) - Number(b.variacao); })[0];
+        let titulo3, descricao3;
+        if (comReducao) {
+          titulo3 =
+            "Replicar boas práticas: analisar o desempenho do " +
+            comReducao.nome + ".";
+          descricao3 =
+            Math.abs(Number(comReducao.variacao)) +
+            " ocorrência(s) a menos vs. mês anterior. Identificar melhorias " +
+            "que possam ser replicadas nas demais unidades.";
+        } else {
+          titulo3 = "Replicar boas práticas: analisar o desempenho da operação —";
+          descricao3 = variacao < 0
+            ? Math.abs(variacao) + " ocorrência(s) a menos vs. mês anterior. " +
+              "Identificar melhorias que possam ser replicadas nas demais unidades."
+            : "Nenhum hospital registrou queda vs. mês anterior. Manter a rotina de " +
+              "acompanhamento, com MTTR de " + rotuloHoras(mttr) +
+              " e meta de " + rotuloHoras(metaSlaMin) + ".";
+        }
+        const acao3 = "replicar";
 
         return [
-          { acao: "acompanhar", titulo: titulo2, descricao: descricao2 },
-          { acao: "investigar", titulo: titulo1, descricao: descricao1 },
-          { acao: acao3, titulo: titulo3, descricao: descricao3 }
+          { acao: acao1, titulo: titulo1, descricao: descricao1, regressao: false },
+          { acao: acao2, titulo: titulo2, descricao: descricao2, regressao: true },
+          { acao: acao3, titulo: titulo3, descricao: descricao3, regressao: false }
         ];
       }
 
-      // Cada insight carrega uma ação: investigar, acompanhar ou manter
+      // Cada insight carrega uma ação: investigar, acompanhar, replicar ou manter
       const ACCOES_INSIGHT = {
         investigar: {
           classe: "dash-tag-situacao-investigar",
@@ -1037,6 +1089,10 @@
         acompanhar: {
           classe: "dash-tag-situacao-acompanhar",
           texto: "ACOMPANHAR"
+        },
+        replicar: {
+          classe: "dash-tag-situacao-replicar",
+          texto: "REPLICAR"
         },
         manter: {
           classe: "dash-tag-situacao-manter",
@@ -1094,7 +1150,8 @@
           .then(function (dados) {
             const resumo = dados.resumo;
             Object.assign(resumo, montarDescricoes(resumo)); // textos dos 3 KPIs
-            dados.insights = montarInsights(resumo); // títulos e ações (INVESTIGAR / ACOMPANHAR / MANTER)
+            // títulos e ações (ATUAR / INVESTIGAR / ACOMPANHAR) conforme a situação de cada hospital
+            dados.insights = montarInsights(resumo, dados.hospitais);
             const hospitais = ordenarHospitaisPorCriticidade(dados.hospitais); // mais ocorrências primeiro, desempate por MTTR
             const metaSlaMin = Number(resumo.metaSlaMin);
 
@@ -1225,10 +1282,8 @@
               if (tag) {
                 tag.className = acao.classe;
                 tag.textContent = acao.texto;
-                tag.onclick =
-                  acao.classe === "dash-tag-situacao-investigar"
-                    ? ativarRegressao
-                    : null;
+                // A regressão é acionada pela tag ACOMPANHAR (item de aumento de ocorrências)
+                tag.onclick = insight.regressao ? ativarRegressao : null;
               }
             }
           })
