@@ -1,4 +1,4 @@
-import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
+const { S3Client, GetObjectCommand } = require("@aws-sdk/client-s3");
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
@@ -11,11 +11,10 @@ const s3 = new S3Client({
 
 async function getJson(nomeDoArquivo) {
   const comando = new GetObjectCommand({
-    Bucket: process.env.NOME_DO_BUCKET,
+    Bucket: process.env.NOME_DO_BUCKET, 
     Key: nomeDoArquivo, // Ex: "relatorios/janeiro.pdf"
   });
 
-  // Gera o link válido por 3600 segundos (1 hora)
   const resposta = await s3.send(comando);
 
   const conteudo = await resposta.Body.transformToString();
