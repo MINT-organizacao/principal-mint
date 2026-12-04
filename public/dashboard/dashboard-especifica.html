@@ -91,18 +91,12 @@
         <div class="hist-kpi-body">
           <div class="hist-kpi-head">
             <!-- (RAM) muda conforme o componente de option -->
-            <div class="hist-kpi-title" id="kpi-cap-title">Capacidade Mensal (RAM)</div>
-            <span class="hist-kpi-badge" id="kpi-cap-badge">ATENÇÃO</span>
+            <div class="hist-kpi-title" id="kpi-cap-title">Capacidade Mensal</div>
+            <span class="hist-kpi-badge" id="kpi-cap-badge">--</span>
           </div>
-          <!-- média de consumo (S3 cálculo (perguntar para o murilo como faz)) 
-            adicionar um / zona crítica pequenininho 
-          -->
-          <div class="hist-kpi-value" id="kpi-cap-value">78,4% <span>↑ 6,2% vs. Outubro</span></div>
+          <div class="hist-kpi-value" id="kpi-cap-value">-- <span>--</span></div>
           <!-- Recomendação como if? -->
-          <p class="hist-kpi-desc" id="kpi-cap-desc">
-            Média mensal próxima do limite. Recomenda-se avaliar upgrade de memória para evitar gargalos em horários de
-            pico.
-          </p>
+          <p class="hist-kpi-desc" id="kpi-cap-desc">Carregando...</p>
         </div>
         <div class="hist-kpi-icon" id="kpi-cap-icon">
           <img src="../assets/img/monitoramento.png" alt="Capacidade" />
@@ -113,13 +107,11 @@
       <article class="hist-card hist-kpi estado-atencao" id="kpi-est-card">
         <div class="hist-kpi-body">
           <div class="hist-kpi-head">
-            <div class="hist-kpi-title" id="kpi-est-title">Índice de Estabilidade Operacional (RAM)</div>
-            <span class="hist-kpi-badge" id="kpi-est-badge">ATENÇÃO</span>
+            <div class="hist-kpi-title" id="kpi-est-title">Índice de Estabilidade Operacional</div>
+            <span class="hist-kpi-badge" id="kpi-est-badge">--</span>
           </div>
-          <div class="hist-kpi-value" id="kpi-est-value">94,2% <span>↓ 2,1% vs. Outubro</span></div>
-          <p class="hist-kpi-desc" id="kpi-est-desc">
-            Cálculo baseado no tempo fora da zona crítica e no volume de incidentes abertos no período.
-          </p>
+          <div class="hist-kpi-value" id="kpi-est-value">-- <span>--</span></div>
+          <p class="hist-kpi-desc" id="kpi-est-desc">Carregando...</p>
         </div>
         <div class="hist-kpi-icon" id="kpi-est-icon">
           <img src="../assets/img/terminal.png" alt="Estabilidade" />
@@ -133,7 +125,7 @@
         <div class="hist-card-head">
           <div>
             <h3>Uso do Componente ao longo do dia</h3>
-            <p class="hist-sub" id="sub-grafico-terminal">Terminal 01 em análise com projeção de 5h</p>
+            <p class="hist-sub" id="sub-grafico-terminal">Carregando análise...</p>
           </div>
         </div>
         <div class="hist-chart-wrap">
@@ -150,7 +142,7 @@
         <div class="hist-card-head">
           <div>
             <h3>Distribuição de Recursos por Processo</h3>
-            <p class="hist-sub" id="sub-grafico-processos">Composição de uso de RAM ao longo do dia</p>
+            <p class="hist-sub" id="sub-grafico-processos">Carregando composição...</p>
           </div>
         </div>
         <div class="hist-chart-wrap">
@@ -645,7 +637,7 @@
       });
     }
 
-    function renderizarGraficoProcessos(dados) {
+    function renderizarGraficoProcessos(dados, dadosGrafico) {
       const ctx = document.getElementById('graficoAreaEmpilhada').getContext('2d');
       if (graficoAreaEmpilhada) graficoAreaEmpilhada.destroy();
 
@@ -680,6 +672,21 @@
           pointRadius: 2,
         };
       });
+
+      if(dadosGrafico && dadosGrafico.usoReal){
+        datasets.push({
+          label: 'Uso Total do Componente',
+          data: dadosGrafico.usoReal,
+          borderColor: '#ffffff', 
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [5, 5], 
+          fill: false,
+          pointRadius: 0,
+          tension: 0.3,
+          order: 0, 
+        });
+      }
 
       graficoAreaEmpilhada = new Chart(ctx, {
         type: 'line',
@@ -812,6 +819,15 @@
         return;
       }
 
+      if(graficoPredicao) {
+        graficoPredicao.destroy();
+        graficoPredicao = null;
+      }
+      if(graficoAreaEmpilhada) {
+        graficoAreaEmpilhada.destroy();
+        graficoAreaEmpilhada = null;
+      }
+
 
       try {
 
@@ -885,7 +901,7 @@
             document.getElementById('sub-grafico-processos').textContent =
               `Composição do uso de ${nomeRecurso} por processo`;
 
-            renderizarGraficoProcessos(dadosProcessos);
+            renderizarGraficoProcessos(dadosProcessos, dadosGrafico);
           } else {
             renderizarGraficoProcessos(null);
             document.getElementById('sub-grafico-processos').textContent =
