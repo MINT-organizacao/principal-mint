@@ -51,7 +51,7 @@ O Gold envia **só números**. Quem monta frases, estado, cores e insights é o 
 {
   hospitais: [ { id, nome, ocorrencias, mttrMin, variacao } ],
   resumo: {
-    metaSlaMin, limiteAlertas, totalOcorrencias,
+    metaSlaMin, totalOcorrencias,
     variacaoOcorrencias,          // absoluta, não percentual
     mttrMin, variacaoMttr,        // minutos
     hospitalMaiorOcorrencia, hospitalMaiorOcorrenciaTotal,
@@ -73,9 +73,9 @@ O Gold envia **só números**. Quem monta frases, estado, cores e insights é o 
 
 `dadosFallback()` devolve:
 - `hospitais: []`;
-- `resumo` com `metaSlaMin: 90`, `limiteAlertas: 10`, totais e variações em `0` e nomes vazios;
+- `resumo` com `metaSlaMin: 90`, totais e variações em `0` e nomes vazios;
 - `periodos` Mensal (3 rótulos `—`) e Semanal (`Sem. 1` a `Sem. 4`) zerados;
-- `regressao: {}`, `labelsRegressao: ["—","—","—","— (Prev.)"]`, `comparacao: "—"`.
+- `regressao: {}`, `labelsRegressao: ["—","— (Prev.)"]`, `comparacao: "—"`.
 
 Assim o front ainda consegue montar textos ("sem hospital identificado", "estável", etc.) em vez de quebrar. O problema é o erro síncrono descrito em §4.
 
