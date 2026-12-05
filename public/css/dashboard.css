@@ -391,6 +391,13 @@ body {
     background-color: #F59E0B;
 }
 
+/* Amarelo = mesmo âmbar da paleta, usado para aumentos de ocorrências */
+.dash-kpi-icone.amarelo,
+.dash-kpi-barra.amarelo,
+.ponto.amarelo {
+    background-color: #F59E0B;
+}
+
 .dash-kpi-valor {
     display: flex;
     flex-direction: row;
@@ -417,7 +424,8 @@ body {
     color: #4f5bff;
 }
 
-.dash-kpi-valor span.laranja {
+.dash-kpi-valor span.laranja,
+.dash-kpi-valor span.amarelo {
     color: #F59E0B;
 }
 
@@ -792,7 +800,8 @@ body {
     letter-spacing: 0.4px;
 }
 
-.dash-item-num.laranja strong {
+.dash-item-num.laranja strong,
+.dash-item-num.amarelo strong {
     color: #F59E0B;
 }
 
@@ -848,7 +857,8 @@ body {
     color: #ff1a1a;
 }
 
-.dash-item-num.laranja .seta {
+.dash-item-num.laranja .seta,
+.dash-item-num.amarelo .seta {
     color: #F59E0B;
 }
 
