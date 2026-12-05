@@ -56,17 +56,17 @@ Node.js/Express + MySQL API for monitoring X-ray console hardware (MINT — Moni
   - Badge de período comparado (`#comparacao`) e botão `exportarPDF()` (`#btn-exportar`), que abre uma janela limpa de impressão (`window.open`) lendo os textos atuais do DOM e os datasets ativos do `graficoEvolucao`.
 - **3 Cards de KPI (`.dash-kpis`):**
   1. **Resumo da operação:** `#kpi-resumo-valor` e `#kpi-resumo-desc`.
-  2. **Status dos alertas:** `#kpi-status-valor` e `#kpi-status-desc` (com variação percentual e limite mensal de referência).
+  2. **Status dos alertas:** `#kpi-status-valor` e `#kpi-status-desc` (variação absoluta vs. mês anterior; **sem limite mensal** — `limiteAlertas` não vem mais no Gold).
   3. **MTTR (Tempo de resolução dos chamados):** `#kpi-mttr-valor` e `#kpi-mttr-desc` (comparado à meta SLA configurada dinamicamente).
 - **Gráfico Principal (`<canvas id="graficoEvolucao">`) — Dois Modos Alternáveis:**
   - **Modo 1 — Evolução da Operação (Padrão):** Filtro `#filtrar_periodo` (`Mensal` / `Semanal`). Exibe barras vermelhas (`Ocorrências`, eixo `y`), linha ciano (`MTTR (min)`, eixo `y1`) e linha tracejada verde (`Meta SLA`, eixo `y1`).
-  - **Modo 2 — Regressão Linear por Hospital (`ativarRegressao()`):** Acionado ao clicar na tag `.dash-tag-situacao-investigar` (`INVESTIGAR`). Oculta `#filtrar_periodo`, exibe `#filtrar_hospital` (populado dinamicamente com os hospitais da empresa) e o botão `#btn-acao-grafico` (`voltarGraficoOriginal()`). Plota pontos reais (`scatter` vermelho), tendência histórica (`line` ciano), predição tracejada para o próximo mês (`line` laranja `#F59E0B`) e o plugin customizado `linhaAgoraPlugin` marcando `"Agora"` no mês atual.
+  - **Modo 2 — Regressão Linear por Hospital (`ativarRegressao()`):** Acionado ao clicar na tag `.dash-tag-situacao-acompanhar` (`ACOMPANHAR`). Oculta `#filtrar_periodo`, exibe `#filtrar_hospital` (populado dinamicamente com os hospitais da empresa) e o botão `#btn-acao-grafico` (`voltarGraficoOriginal()`). Plota pontos reais (`scatter` vermelho), tendência histórica (`line` ciano), predição tracejada (`line` laranja `#F59E0B`) e o plugin customizado `faixaPredicaoPlugin` destacando a faixa da previsão com o rótulo `"PREDIÇÃO"` (sem marcador de mês atual). A posição da previsão é descoberta pelo rótulo `(Prev.)` em `labelsRegressao` (o Gold envia 2 ou 3 meses reais + 1 previsto).
 - **Card Lateral (`Desempenho por Hospital`):**
-  - Lista ordenada por criticidade (renderizada dinamicamente sem gráfico de rosca/donut), exibindo nome do hospital, MTTR médio, total de ocorrências e percentual sobre o total.
+  - Lista em hierarquia de cor (renderizada dinamicamente sem gráfico de rosca/donut): primeiro os vermelhos (aumento ≥ 30), depois os amarelos (aumento) e por fim os verdes (queda ou sem variação, ex.: Hospital Pedro); dentro de cada cor, ordena por quantidade de ocorrências. Exibe nome do hospital, MTTR médio, total de ocorrências e variação vs. mês anterior.
 - **Card Inferior (`Insights`):**
   - Três itens acionáveis (`#insight-1-titulo`, `#insight-2-titulo`, `#insight-3-titulo`) com tags de status `.dash-tag-situacao-investigar`, `.dash-tag-situacao-acompanhar` e `.dash-tag-situacao-manter`.
 
-## Arquitetura de Dados Dinâmicos — atual (S3 Gold + MySQL residual)
+## Arquitetura de Dados Dinâmicos — atual (somente S3 Gold)
 A tela `public/dashboard/dashboard.html` não contém dados fixos ao abrir: ela faz **um único `fetch`** em `GET /dashboard/dados/:idEmpresa`, seguindo o fluxo `src/routes/dashboard.js` -> `src/controllers/dashboardController.js` -> `src/services/dashboardService.js` -> bucket S3. O JSON do Gold traz **somente números**; textos, cores e insights são montados no front.
 
 1. **Fonte principal — bucket S3 Gold (`src/services/dashboardService.js`):**
@@ -74,16 +74,13 @@ A tela `public/dashboard/dashboard.html` não contém dados fixos ao abrir: ela 
    - O pipeline Python/ETL consolida telemetria + chamados do Jira nesse JSON: `hospitais`, `resumo` (KPIs), `periodos` (`Mensal` e `Semanal`), `regressao`, `labelsRegressao` e `comparacao`.
    - `buscarDadosDashboard()` usa um `S3Client` singleton, **cache em memória por empresa de 2 minutos** (`CACHE_MS`), valida a estrutura (`hospitais` como array, `resumo` e `periodos` presentes) e, em caso de erro, limpa a entrada do cache e relança a exceção.
    - Uma única chamada devolve tudo o que a tela precisa; não há consulta ao banco na abertura da dashboard.
-2. **Fonte secundária — MySQL (`src/models/dashboardModel.js`):**
-   - Endpoint `GET /dashboard/hospitais/:idEmpresa` -> `dashboardController.listarHospitais()` -> `listarHospitais()` (com `INNER JOIN equipamento`, filtrando por `fk_empresa`).
-   - A página `dashboard.html` **não consome esse endpoint**: os hospitais já vêm dentro do JSON do S3, ordenados pelo front por criticidade.
-   - `buscarMetaSla()` e `buscarLimiteAlertas()` existem no model (tabelas `sla_regra` / `sla_contrato`), mas hoje **não são chamadas** — as metas vêm do Gold.
-   - Regra: inspecionar `src/database/script-bd.sql` antes de criar queries e seguir o padrão dos models (interpolação SQL manual e retorno para o controller).
-3. **Jira (via ETL, não via Node):** os timestamps de criação/resolução dos chamados alimentam o **MTTR médio**, o **MTTR por hospital** e o **SLA** dentro do JSON do Gold. O Node.js não chama a API REST do Jira diretamente.
-4. **Contrato de Integração Front-end (`dashboard.html`, `<script>` ao final do arquivo):**
+2. **Jira (via ETL, não via Node):** os timestamps de criação/resolução dos chamados alimentam o **MTTR médio**, o **MTTR por hospital** e o **SLA** dentro do JSON do Gold. O Node.js não chama a API REST do Jira diretamente. As metas vêm das tabelas `sla_regra` / `sla_contrato`, lidas pelo ETL e embutidas no Gold.
+3. **Contrato de Integração Front-end (`dashboard.html`, `<script>` ao final do arquivo):**
    - `carregarDadosBanco()` lê `sessionStorage.ID_EMPRESA` (identidade vinda do login/`js/sessao.js`); sem empresa, redireciona para `../login.html`. Também preenche saudação e perfil com `NOME_USUARIO`.
    - `fetch(\`/dashboard/dados/${idEmpresa}\`)` -> valida `response.ok` -> `response.json()`.
    - No `.then`, o front monta as frases que o Gold não envia: `montarDescricoes()` (textos dos KPIs) e `montarInsights()` (títulos e ações INVESTIGAR / ACOMPANHAR / MANTER), aplica `ordenarHospitaisPorCriticidade()` e `converterPeriodoParaHoras()`. Depois atualiza `#kpi-*-valor`/`#kpi-*-desc`, `#comparacao`, `#legenda-grafico`, os datasets do `graficoEvolucao` (Chart.js), as `<option>` de `#filtrar_hospital`, a lista `.dash-lista` e `#insight-1-titulo` a `#insight-3-titulo` (com suas tags de status; a tag INVESTIGAR liga `ativarRegressao()`).
    - Os dados ficam em memória (`dadosGrafico`, `periodos`, `META_SLA_MIN`): ao alternar `#filtrar_periodo` ou `#filtrar_hospital`, **não há novo `fetch`** — o front só troca labels/datasets/legenda do gráfico. `voltarGraficoOriginal()` restaura o modo padrão.
    - `exportarPDF()` lê os textos já renderizados no DOM e os datasets ativos do `graficoEvolucao`; por isso é obrigatório preservar rigorosamente todos os IDs, classes CSS e o layout visual atual.
    - `.catch()` do front só registra no console: se o S3 falha, o controller devolve `dadosFallback()` (mesma estrutura, zerada) e a tela permanece de pé.
+
+Convenção geral (fora da dashboard): inspecionar `src/database/script-bd.sql` antes de criar queries e seguir o padrão dos models (interpolação SQL manual e retorno para o controller).
