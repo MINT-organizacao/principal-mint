@@ -124,10 +124,11 @@
             </div>
           </div>
           <div class="dash-kpi-valor" id="kpi-status-valor">
-            0<span class="laranja">0 vs mês anterior | Limite: até —/mês</span>
+            0<span class="laranja">0 vs mês anterior</span>
           </div>
           <div class="dash-kpi-desc" id="kpi-status-desc">
-            0 de 0 ocorrências se concentram no Hospital São Donato.
+            0 ocorrências no período. Nenhum hospital com destaque até os dados
+            estarem disponíveis.
           </div>
           <div class="dash-kpi-barra laranja"></div>
         </div>
@@ -180,9 +181,9 @@
               <div class="ponto vermelho"></div>
               qtd. ocorrências
               <div class="ponto azul"></div>
-              MTTR (horas)
+              MTTR (min)
               <div class="ponto verde"></div>
-              Meta SLA (1h30min)
+              Meta SLA (90min)
             </div>
           </div>
 
@@ -250,27 +251,13 @@
         </div>
 
         <div class="dash-lista">
-          <div class="dash-item-lista" data-acao="investigar">
-            <div class="ponto barra laranja"></div>
-            <div
-              class="dash-item-info"
-              style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"
-            >
-              <h4 id="insight-1-titulo" style="margin-bottom: 0;">
-                Investigar: concentração de ocorrências e maior MTTR —
-              </h4>
-              <p>Aguardando o registro de ocorrências para indicar o hospital com maior concentração e MTTR.</p>
-            </div>
-            <div class="dash-tag-situacao-investigar">INVESTIGAR</div>
-          </div>
-
           <div class="dash-item-lista" data-acao="acompanhar">
             <div class="ponto barra vermelho"></div>
             <div
               class="dash-item-info"
               style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"
             >
-              <h4 id="insight-2-titulo" style="margin-bottom: 0;">
+              <h4 id="insight-1-titulo" style="margin-bottom: 0;">
                 Acompanhar: aumento de ocorrências —
               </h4>
               <p>Aguardando o histórico para apontar o hospital com mais ocorrências. Clique em ACOMPANHAR para ver a regressão.</p>
@@ -281,6 +268,20 @@
             >
               ACOMPANHAR
             </div>
+          </div>
+
+          <div class="dash-item-lista" data-acao="investigar">
+            <div class="ponto barra laranja"></div>
+            <div
+              class="dash-item-info"
+              style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"
+            >
+              <h4 id="insight-2-titulo" style="margin-bottom: 0;">
+                Investigar: concentração de ocorrências —
+              </h4>
+              <p>Aguardando o registro de ocorrências para indicar o hospital com maior concentração.</p>
+            </div>
+            <div class="dash-tag-situacao-investigar">INVESTIGAR</div>
           </div>
 
           <div class="dash-item-lista" data-acao="replicar">
@@ -343,7 +344,7 @@
           },
           {
             type: "line",
-            label: "MTTR (h)",
+            label: "MTTR (min)",
             data: p.mttr,
             borderColor: "#22d3ee",
             backgroundColor: "#22d3ee",
@@ -358,14 +359,14 @@
             tooltip: {
               callbacks: {
                 label: function (context) {
-                  return "MTTR: " + formatarHoras(context.parsed.y);
+                  return "MTTR: " + formatarMinutos(context.parsed.y);
                 },
               },
             },
           },
           {
             type: "line",
-            label: "Meta SLA (" + rotuloHoras(META_SLA_MIN) + ")",
+            label: "Meta SLA (" + formatarMinutos(META_SLA_MIN) + ")",
             data: p.metaSla,
             borderColor: "#13aa63",
             borderWidth: 2,
@@ -378,7 +379,7 @@
             tooltip: {
               callbacks: {
                 label: function (context) {
-                  return "Meta SLA: " + formatarHoras(context.parsed.y);
+                  return "Meta SLA: " + formatarMinutos(context.parsed.y);
                 },
               },
             },
@@ -407,12 +408,12 @@
               },
               y1: {
                 beginAtZero: true,
-                suggestedMax: 2,
+                suggestedMax: 120,
                 position: "right",
                 ticks: {
                   color: "#22d3ee",
                   callback: function (valor) {
-                    return formatarHoras(valor);
+                    return formatarMinutos(valor);
                   },
                 },
                 grid: { drawOnChartArea: false },
@@ -439,19 +440,29 @@
         });
 
       let modoRegressaoAtivo = false;
+      let indiceUltimoRealGrafico = null;
+      let indicePredicaoGrafico = null;
 
-      // Marca o mês atual ("Agora") e destaca o mês seguinte como predição
-      const linhaAgoraPlugin = {
-        id: "linhaAgora",
+      // Destaca apenas a faixa do mês previsto, quaisquer que sejam as posições
+      // (o Gold pode enviar 2 ou 3 meses reais + previsão).
+      const faixaPredicaoPlugin = {
+        id: "faixaPredicao",
         beforeDatasetsDraw(chart) {
-          if (!modoRegressaoAtivo) {
+          if (
+            !modoRegressaoAtivo ||
+            indiceUltimoRealGrafico === null ||
+            indicePredicaoGrafico === null
+          ) {
             return;
           }
 
           const { ctx, chartArea, scales } = chart;
-          const xAgora = scales.x.getPixelForValue(2);
-          const xPredicao = scales.x.getPixelForValue(3);
-          const limite = (xAgora + xPredicao) / 2;
+          const xUltimoReal = scales.x.getPixelForValue(indiceUltimoRealGrafico);
+          const xPredicao = scales.x.getPixelForValue(indicePredicaoGrafico);
+          if (!isFinite(xUltimoReal) || !isFinite(xPredicao)) {
+            return;
+          }
+          const limite = (xUltimoReal + xPredicao) / 2;
 
           ctx.save();
           ctx.fillStyle = "rgba(245, 158, 11, 0.10)";
@@ -462,26 +473,15 @@
             chartArea.bottom - chartArea.top
           );
 
-          ctx.setLineDash([5, 4]);
-          ctx.strokeStyle = "#F59E0B";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(xAgora, chartArea.top);
-          ctx.lineTo(xAgora, chartArea.bottom);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
           ctx.font = "bold 10px Montserrat, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillStyle = "#7C7C8A";
-          ctx.fillText("AGORA", xAgora, chartArea.top + 12);
           ctx.fillStyle = "#F59E0B";
           ctx.fillText("PREDIÇÃO", (limite + chartArea.right) / 2, chartArea.top + 12);
           ctx.restore();
         },
       };
 
-      Chart.register(linhaAgoraPlugin);
+      Chart.register(faixaPredicaoPlugin);
 
       // Função que monta a regressão conforme o hospital escolhido
       function atualizarGraficoRegressao(hospital) {
@@ -505,29 +505,47 @@
         const linhaHistorico = serie.linhaHistorico || [];
         const linhaPredicao = serie.linhaPredicao || [];
 
-        const rotuloPrevisao =
-          dadosGrafico && dadosGrafico.labelsRegressao
-            ? dadosGrafico.labelsRegressao[3]
-            : "Dez/2026 (Prev.)";
+        // O Gold envia os rótulos já com a previsão no último lugar (ex.:
+        // ["Out/2026", "Nov/2026", "Dez/2026 (Prev.)"]). Descobrir a posição
+        // pelo rótulo evita deixar o ponto de dezembro fora do gráfico quando
+        // a quantidade de meses reais muda.
+        const rotulos =
+          dadosGrafico && Array.isArray(dadosGrafico.labelsRegressao)
+            ? dadosGrafico.labelsRegressao.slice()
+            : ["Out/2026", "Nov/2026", "Dez/2026 (Prev.)"];
+
+        let indicePredicao = rotulos.findIndex(function (rotulo) {
+          return String(rotulo).indexOf("(Prev.)") !== -1;
+        });
+        if (indicePredicao < 0) {
+          indicePredicao = rotulos.length - 1;
+        }
+        const indiceUltimoReal = Math.max(0, indicePredicao - 1);
+        indiceUltimoRealGrafico = indiceUltimoReal;
+        indicePredicaoGrafico = indicePredicao;
+
+        const rotuloPrevisao = rotulos[indicePredicao] || "Dez/2026 (Prev.)";
         const mesPredicao = String(rotuloPrevisao).replace(/\s*\(Prev\.\)/, "");
-        const valorPredito = temRegressao
-          ? linhaPredicao[linhaPredicao.length - 1]
-          : null;
+        const valorPredito =
+          temRegressao && linhaPredicao.length
+            ? linhaPredicao[Math.min(indicePredicao, linhaPredicao.length - 1)]
+            : null;
+
+        const pontosPredicao = new Array(rotulos.length).fill(null);
+        if (valorPredito !== null && valorPredito !== undefined) {
+          pontosPredicao[Math.min(indicePredicao, pontosPredicao.length - 1)] =
+            valorPredito;
+        }
 
         document.getElementById("titulo-grafico").textContent =
           "Regressão Linear - " + nomeHospital;
-        document.getElementById("subtitulo-grafico").textContent = temRegressao
-          ? "Ocorrências reais e tendência · Predição para " +
-            mesPredicao + ": " + Math.round(Number(valorPredito)) + " ocorrências"
-          : "Sem histórico suficiente para calcular a predição";
+        document.getElementById("subtitulo-grafico").textContent =
+          valorPredito !== null && valorPredito !== undefined
+            ? "Ocorrências reais e tendência · Predição para " +
+              mesPredicao + ": " + Math.round(Number(valorPredito)) + " ocorrências"
+            : "Sem histórico suficiente para calcular a predição";
 
-        graficoEvolucao.data.labels =
-          (dadosGrafico && dadosGrafico.labelsRegressao) || [
-            "Set/2026",
-            "Out/2026",
-            "Nov/2026",
-            "Dez/2026 (Prev.)",
-          ];
+        graficoEvolucao.data.labels = rotulos;
         graficoEvolucao.data.datasets = [
           {
             type: "scatter",
@@ -568,7 +586,7 @@
           {
             type: "scatter",
             label: "Predição",
-            data: temRegressao ? [null, null, null, valorPredito] : [],
+            data: pontosPredicao,
             showLine: false,
             backgroundColor: "#F59E0B",
             borderColor: "#121212",
@@ -601,13 +619,26 @@
         document.getElementById("filtrar_periodo").style.display = "none";
         const selectHospital = document.getElementById("filtrar_hospital");
         selectHospital.style.display = "inline-block";
-        const opcaoInvestigar = Array.from(selectHospital.options).find(function (o) {
-          return o.textContent.toLowerCase().indexOf("são donato") !== -1;
+
+        // A investigação parte do hospital com maior concentração de
+        // ocorrências (Hospital São José no período atual), não de um nome fixo.
+        const nomeMaiorOcorrencia =
+          dadosGrafico && dadosGrafico.resumo
+            ? dadosGrafico.resumo.hospitalMaiorOcorrencia
+            : "";
+        const opcoes = Array.from(selectHospital.options);
+        let opcaoInvestigar = opcoes.find(function (o) {
+          return nomeMaiorOcorrencia && o.textContent === nomeMaiorOcorrencia;
         });
+        if (!opcaoInvestigar) {
+          opcaoInvestigar = opcoes.find(function (o) {
+            return o.textContent.toLowerCase().indexOf("são josé") !== -1;
+          });
+        }
         selectHospital.value = opcaoInvestigar
           ? opcaoInvestigar.value
-          : selectHospital.options.length
-            ? selectHospital.options[0].value
+          : opcoes.length
+            ? opcoes[0].value
             : "";
 
         // Legenda deixa explícito que o último trecho é uma predição
@@ -622,7 +653,7 @@
         btn.textContent = "Voltar";
         btn.onclick = voltarGraficoOriginal;
 
-        atualizarGraficoRegressao("sd");
+        atualizarGraficoRegressao(selectHospital.value);
       }
 
       // Restaura o gráfico original ao clicar em Voltar
@@ -641,8 +672,8 @@
 
         document.getElementById("legenda-grafico").innerHTML = `
           <div class="ponto vermelho"></div>Ocorrências
-          <div class="ponto azul"></div>MTTR (h)
-          <div class="ponto verde"></div>Meta SLA (${rotuloHoras(META_SLA_MIN)})
+          <div class="ponto azul"></div>MTTR (min)
+          <div class="ponto verde"></div>Meta SLA (${formatarMinutos(META_SLA_MIN)})
         `;
 
         document.getElementById("btn-acao-grafico").style.display = "none";
@@ -679,7 +710,7 @@
             ": " +
             graficoEvolucao.data.datasets[0].data[i] +
             " ocorrências | MTTR " +
-            formatarHoras(graficoEvolucao.data.datasets[1].data[i]) +
+            formatarMinutos(graficoEvolucao.data.datasets[1].data[i]) +
             "</li>";
         }
 
@@ -783,7 +814,7 @@
       }
 
       // Hospitais e SLA vêm do MySQL; ocorrências e MTTR vêm da API do Jira
-      const CORES_KPI = ["verde", "vermelho", "azul", "laranja"];
+      const CORES_KPI = ["verde", "vermelho", "azul", "laranja", "amarelo"];
 
       function aplicarCorKpi(indiceCard, cor) {
         const card = document.querySelectorAll(".dash-kpi")[indiceCard];
@@ -813,11 +844,8 @@
         const corResumo = resumo.corEstado;
 
         let corAlertas;
-        if (
-          resumo.totalOcorrencias > resumo.limiteAlertas ||
-          resumo.variacaoOcorrencias > 0
-        ) {
-          corAlertas = "laranja";
+        if (resumo.variacaoOcorrencias > 0) {
+          corAlertas = "amarelo";
         } else if (resumo.variacaoOcorrencias < 0) {
           corAlertas = "verde";
         } else {
@@ -836,6 +864,22 @@
         };
       }
 
+      // Cor da listagem de hospitais pela variação de ocorrências:
+      // aumento considerável (+30) = vermelho, aumento = amarelo,
+      // queda ou sem variação (ex.: Hospital Pedro) = verde.
+      function corPorVariacao(variacao) {
+        const valor = Number(variacao || 0);
+        if (valor >= 30) {
+          return "vermelho";
+        }
+        if (valor > 0) {
+          return "amarelo";
+        }
+        return "verde";
+      }
+
+      const ORDEM_COR_HOSPITAL = { vermelho: 0, amarelo: 1, verde: 2 };
+
       function chaveHospital(nome) {
         const nomeMinusculo = String(nome).toLowerCase();
         if (nomeMinusculo.indexOf("são donato") !== -1) return "sd";
@@ -848,10 +892,6 @@
       function abrirHospital(item) {
         window.location.href =
           "dashboard-especifica.html?nome=" + encodeURIComponent(item.dataset.nome); // lê o data-nome do item clicado e converte o nome em uma URL
-      }
-
-      function minutosParaHoras(minutos) {
-        return Math.round((Number(minutos) / 60) * 10) / 10;
       }
 
       function rotuloHoras(minutos) {
@@ -876,21 +916,19 @@
         return Math.round(valor / 60) + "h";
       }
 
-      function formatarHoras(horas) {
-        return Math.round(Number(horas)) + "h";
+      function formatarMinutos(minutos) {
+        return Math.round(Number(minutos)) + "min";
       }
 
 
-      function converterPeriodoParaHoras(periodo) {
+      // O Gold já envia MTTR e meta SLA em minutos; o gráfico também fica em
+      // minutos, então as séries são apenas normalizadas (sem conversão p/ horas).
+      function usarPeriodoEmMinutos(periodo) {
         return {
           labels: periodo.labels,
           ocorrencias: periodo.ocorrencias,
-          mttr: periodo.mttr.map(function (minutos) {
-            return minutosParaHoras(minutos);
-          }),
-          metaSla: periodo.metaSla.map(function (minutos) {
-            return minutosParaHoras(minutos);
-          }),
+          mttr: periodo.mttr.map(Number),
+          metaSla: periodo.metaSla.map(Number),
         };
       }
 
@@ -912,7 +950,7 @@
       }
 
       // Regras de apresentação (textos/cores) ficam no front; a ETL envia só números
-      function montarDescricoes(resumo) {
+      function montarDescricoes(resumo, hospitais) {
         const metaSlaMin = Number(resumo.metaSlaMin);
         const total = Number(resumo.totalOcorrencias);
         const variacao = Number(resumo.variacaoOcorrencias);
@@ -921,19 +959,31 @@
         const totalMaiorOcorrencia = Number(resumo.hospitalMaiorOcorrenciaTotal || 0);
         const nomeMaiorMttr = resumo.hospitalMaiorMttr || "";
         const minutosMaiorMttr = Number(resumo.hospitalMaiorMttrMin || 0);
+        const mttrDentroDaMeta = mttr <= metaSlaMin;
+        const listaHospitais = Array.isArray(hospitais) ? hospitais : [];
+        const comMaiorAumento = listaHospitais
+          .filter(function (h) { return Number(h.variacao || 0) > 0; })
+          .sort(function (a, b) {
+            return Number(b.variacao || 0) - Number(a.variacao || 0);
+          })[0];
 
+        // O estado só é "Ruim" quando o tempo de resolução estoura a meta.
+        // Com o MTTR dentro do SLA, o aumento de ocorrências (ex.: São José)
+        // mantém a operação como "Estável", e não como "Ruim".
         let estado = "Estável";
         let corEstado = "laranja";
-        let detalheEstado = "ocorrências dentro do esperado";
+        let detalheEstado = "MTTR dentro da meta";
 
-        if (variacao > 10 || mttr > metaSlaMin) {
+        if (!mttrDentroDaMeta) {
           estado = "Ruim";
           corEstado = "vermelho";
-          detalheEstado = "ocorrências e tempo acima da meta";
-        } else if (variacao < -10 || mttr <= metaSlaMin) {
+          detalheEstado = "tempo de resolução acima da meta";
+        } else if (variacao < -10) {
           estado = "Bom";
           corEstado = "verde";
-          detalheEstado = "ocorrências e tempo dentro do esperado";
+          detalheEstado = "ocorrências em queda e MTTR dentro da meta";
+        } else if (variacao > 0) {
+          detalheEstado = "MTTR dentro da meta · aumento de ocorrências";
         }
 
         let descricaoResumo = "";
@@ -941,34 +991,55 @@
           descricaoResumo =
             "Ocorrências registradas no período, mas sem vínculo com hospital nos chamados do Jira.";
         } else {
-          const nucleo =
-            nomeMaiorOcorrencia + " concentra " + totalMaiorOcorrencia + " ocorrência(s). " +
-            nomeMaiorMttr + " apresenta o maior MTTR (" + rotuloHoras(minutosMaiorMttr) + ").";
-          if (estado === "Ruim") {
-            descricaoResumo = "Atenção: " + nucleo + " Tempo de resolução acima da meta.";
-          } else if (estado === "Bom") {
-            descricaoResumo = "Bom desempenho: " + nucleo;
+          descricaoResumo =
+            nomeMaiorOcorrencia + " concentra " + totalMaiorOcorrencia + " ocorrência(s).";
+          if (variacao > 0) {
+            descricaoResumo += " No mês, +" + variacao +
+              " ocorrência(s) vs. mês anterior.";
+          } else if (variacao < 0) {
+            descricaoResumo += " No mês, " + Math.abs(variacao) +
+              " ocorrência(s) a menos vs. mês anterior.";
           } else {
-            descricaoResumo = nucleo;
+            descricaoResumo += " Sem variação de ocorrências vs. mês anterior.";
           }
+          descricaoResumo += " MTTR de " + rotuloHoras(mttr) +
+            (mttrDentroDaMeta ? " dentro" : " acima") + " da meta de " +
+            rotuloHoras(metaSlaMin) + ".";
         }
 
         let descricaoAlertas =
-          total + " ocorrências no período, " +
-          (total > resumo.limiteAlertas ? "acima" : "dentro") +
-          " do limite de " + resumo.limiteAlertas + "/mês.";
-        descricaoAlertas += nomeMaiorOcorrencia === ""
-          ? " Sem hospital identificado nos chamados."
-          : " " + totalMaiorOcorrencia + " se concentram em " + nomeMaiorOcorrencia + ".";
+          total + " ocorrências no período" +
+          (variacao > 0
+            ? ", " + variacao + " a mais que no mês anterior"
+            : variacao < 0
+              ? ", " + Math.abs(variacao) + " a menos que no mês anterior"
+              : "") + ". ";
+        if (comMaiorAumento) {
+          descricaoAlertas += comMaiorAumento.nome + " teve aumento de " +
+            Number(comMaiorAumento.variacao) + " ocorrência(s)";
+          if (comMaiorAumento.nome === nomeMaiorOcorrencia) {
+            descricaoAlertas += " e concentra " + totalMaiorOcorrencia + " no período";
+          }
+          descricaoAlertas += ".";
+        } else if (nomeMaiorOcorrencia !== "") {
+          descricaoAlertas += totalMaiorOcorrencia + " se concentram em " +
+            nomeMaiorOcorrencia + ".";
+        } else {
+          descricaoAlertas += "Sem hospital identificado nos chamados.";
+        }
 
         let descricaoMttr =
-          "Tempo médio para a equipe resolver uma ocorrência: " + rotuloHoras(mttr) + ", ";
-        descricaoMttr += mttr > metaSlaMin
-          ? "acima da meta de " + rotuloHoras(metaSlaMin) + ". "
-          : "dentro da meta de " + rotuloHoras(metaSlaMin) + ". ";
-        descricaoMttr += nomeMaiorMttr === ""
-          ? "Nenhum hospital identificado com tempo de resolução no período."
-          : nomeMaiorMttr + " concentra o maior tempo de resolução.";
+          "Tempo médio para a equipe resolver uma ocorrência: " + rotuloHoras(mttr) +
+          ", " + (mttrDentroDaMeta ? "dentro" : "acima") + " da meta de " +
+          rotuloHoras(metaSlaMin) + ". ";
+        // Com o MTTR dentro da meta, o hospital com maior tempo (São Lucas)
+        // não entra no KPI: não há atraso a destacar.
+        descricaoMttr += mttrDentroDaMeta
+          ? "Sem hospital em destaque por atraso na resolução."
+          : nomeMaiorMttr
+            ? nomeMaiorMttr + " apresenta o maior tempo de resolução (" +
+              rotuloHoras(minutosMaiorMttr) + ")."
+            : "Nenhum hospital identificado com tempo de resolução no período.";
 
         return {
           estado: estado,
@@ -990,36 +1061,34 @@
         const variacao = Number(resumo.variacaoOcorrencias);
         const nomeMaiorOcorrencia = resumo.hospitalMaiorOcorrencia || "";
         const totalMaiorOcorrencia = Number(resumo.hospitalMaiorOcorrenciaTotal || 0);
-        const nomeMaiorMttr = resumo.hospitalMaiorMttr || "";
-        const minutosMaiorMttr = Number(resumo.hospitalMaiorMttrMin || 0);
 
         const hospitalConcentrado = lista.find(function (h) {
           return h.nome === nomeMaiorOcorrencia;
         });
 
-        // 1) Investigar: concentração de ocorrências e maior MTTR
+        // Investigar (2º item): apenas a concentração de ocorrências no hospital com
+        // maior volume (São José). O MTTR do São Lucas está dentro da meta,
+        // então não há motivo para incluí-lo nos próximos passos.
         let titulo1, descricao1;
         if (nomeMaiorOcorrencia !== "") {
-          if (nomeMaiorMttr !== "" && nomeMaiorMttr !== nomeMaiorOcorrencia) {
-            titulo1 =
-              "Investigar: concentração de ocorrências no " + nomeMaiorOcorrencia +
-              " e maior MTTR no " + nomeMaiorMttr + ".";
-          } else {
-            titulo1 =
-              "Investigar: concentração de ocorrências e maior MTTR no " +
-              nomeMaiorOcorrencia + ".";
-          }
+          titulo1 =
+            "Investigar: concentração de ocorrências no " + nomeMaiorOcorrencia + ".";
           const total = hospitalConcentrado
             ? Number(hospitalConcentrado.ocorrencias || 0)
             : totalMaiorOcorrencia;
+          const variacaoHospital = hospitalConcentrado
+            ? Number(hospitalConcentrado.variacao || 0)
+            : 0;
           descricao1 = total + " ocorrência(s) no período";
-          if (nomeMaiorMttr !== "") {
-            descricao1 += "; maior MTTR de " + rotuloHoras(minutosMaiorMttr) +
-              " no " + nomeMaiorMttr;
+          if (variacaoHospital > 0) {
+            descricao1 += ", " + variacaoHospital + " a mais que no mês anterior";
           }
-          descricao1 += ". Meta de " + rotuloHoras(metaSlaMin) + ".";
+          descricao1 += ". MTTR da operação de " + rotuloHoras(mttr) +
+            (mttr <= metaSlaMin ? ", dentro" : ", acima") +
+            " da meta de " + rotuloHoras(metaSlaMin) +
+            "; o foco é apenas o volume de chamados.";
         } else {
-          titulo1 = "Investigar: concentração de ocorrências e maior MTTR —";
+          titulo1 = "Investigar: concentração de ocorrências —";
           descricao1 =
             "Os chamados do período não estão vinculados a um hospital cadastrado. " +
             "Regularizar o vínculo para direcionar as ações da equipe.";
@@ -1028,7 +1097,7 @@
           ? "investigar"
           : "acompanhar";
 
-        // 2) Acompanhar: aumento de ocorrências — mantém o botão INVESTIGAR (regressão)
+        // Acompanhar (1º item): aumento de ocorrências — a tag ACOMPANHAR abre a regressão
         const comAumento = lista
           .filter(function (h) { return Number(h.variacao) > 0; })
           .sort(function (a, b) { return Number(b.variacao) - Number(a.variacao); })[0];
@@ -1073,9 +1142,10 @@
         }
         const acao3 = "replicar";
 
+        // ACOMPANHAR aparece acima de INVESTIGAR nos Próximos Passos.
         return [
-          { acao: acao1, titulo: titulo1, descricao: descricao1, regressao: false },
           { acao: acao2, titulo: titulo2, descricao: descricao2, regressao: true },
+          { acao: acao1, titulo: titulo1, descricao: descricao1, regressao: false },
           { acao: acao3, titulo: titulo3, descricao: descricao3, regressao: false }
         ];
       }
@@ -1104,10 +1174,18 @@
         }
       };
 
-      // Card hierárquico: quem tem mais ocorrências vem primeiro;
+      // Hierarquia do card: primeiro os vermelhos (aumento ≥ 30), depois os
+      // amarelos (aumento) e por fim os verdes (queda ou estável).
+      // Dentro de cada cor, quem tem mais ocorrências vem primeiro;
       // se empatar, quem demora mais para resolver (MTTR) vem primeiro.
       function ordenarHospitaisPorCriticidade(lista) {
         return lista.slice().sort(function (a, b) {
+          const porCor =
+            ORDEM_COR_HOSPITAL[corPorVariacao(a.variacao)] -
+            ORDEM_COR_HOSPITAL[corPorVariacao(b.variacao)];
+          if (porCor !== 0) {
+            return porCor;
+          }
           const porOcorrencias =
             Number(b.ocorrencias || 0) - Number(a.ocorrencias || 0);
           if (porOcorrencias !== 0) {
@@ -1149,7 +1227,7 @@
           })
           .then(function (dados) {
             const resumo = dados.resumo;
-            Object.assign(resumo, montarDescricoes(resumo)); // textos dos 3 KPIs
+            Object.assign(resumo, montarDescricoes(resumo, dados.hospitais)); // textos dos 3 KPIs
             // títulos e ações (ATUAR / INVESTIGAR / ACOMPANHAR) conforme a situação de cada hospital
             dados.insights = montarInsights(resumo, dados.hospitais);
             const hospitais = ordenarHospitaisPorCriticidade(dados.hospitais); // mais ocorrências primeiro, desempate por MTTR
@@ -1157,8 +1235,8 @@
 
             dadosGrafico = dados;
             META_SLA_MIN = metaSlaMin;
-            periodos.Mensal = converterPeriodoParaHoras(dados.periodos.Mensal); // minutos do JSON viram horas para exibição
-            periodos.Semanal = converterPeriodoParaHoras(dados.periodos.Semanal);
+            periodos.Mensal = usarPeriodoEmMinutos(dados.periodos.Mensal);
+            periodos.Semanal = usarPeriodoEmMinutos(dados.periodos.Semanal);
 
             const cores = aplicarCoresKpis(resumo, metaSlaMin);
 
@@ -1172,8 +1250,7 @@
               resumo.totalOcorrencias +
               '<span class="' + cores.corAlertas + '">' +
               formatarVariacao(resumo.variacaoOcorrencias) +
-              " vs mês anterior | Limite: até " +
-              resumo.limiteAlertas + "/mês</span>";
+              " vs mês anterior</span>";
             document.getElementById("kpi-status-desc").textContent =
               resumo.descricaoAlertas;
 
@@ -1190,8 +1267,8 @@
 
             document.getElementById("legenda-grafico").innerHTML = `
               <div class="ponto vermelho"></div>qtd. ocorrências
-              <div class="ponto azul"></div>MTTR (horas)
-              <div class="ponto verde"></div>Meta SLA (${rotuloHoras(metaSlaMin)})
+              <div class="ponto azul"></div>MTTR (min)
+              <div class="ponto verde"></div>Meta SLA (${formatarMinutos(metaSlaMin)})
             `;
 
             graficoEvolucao.data.labels = periodos.Mensal.labels;
@@ -1216,12 +1293,12 @@
 
             const listaHospitais = document.querySelectorAll(".dash-lista")[0];
             listaHospitais.innerHTML = "";
-            const coresHospital = ["vermelho", "laranja", "verde"];
 
-            // cor da borda de cada hospital
+            // cor da borda: aumento ≥ 30 = vermelho, aumento = amarelo,
+            // queda ou sem variação = verde
             const corBordaHospital = {
               vermelho: "#ff1a1a",
-              laranja: "#F59E0B",
+              amarelo: "#F59E0B",
               verde: "#13aa63",
             };
 
@@ -1232,9 +1309,9 @@
                 '<div class="dash-item-info"><h4>Nenhum hospital cadastrado</h4></div>';
               listaHospitais.appendChild(vazio);
             } else {
-              hospitais.forEach(function (h, i) {
+              hospitais.forEach(function (h) {
                 const chave = chaveHospital(h.nome);
-                const cor = coresHospital[i % coresHospital.length];
+                const cor = corPorVariacao(h.variacao);
                 const sufixo = chave || h.id;
 
 
