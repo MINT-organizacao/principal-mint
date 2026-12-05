@@ -9,7 +9,6 @@ function dadosFallback() {
         hospitais: [],
         resumo: {
             metaSlaMin: 90,
-            limiteAlertas: 10,
             totalOcorrencias: 0,
             variacaoOcorrencias: 0,
             mttrMin: 0,
@@ -34,7 +33,7 @@ function dadosFallback() {
             }
         },
         regressao: {},
-        labelsRegressao: ["—", "—", "—", "— (Prev.)"],
+        labelsRegressao: ["—", "— (Prev.)"],
         comparacao: "—"
     };
 }
