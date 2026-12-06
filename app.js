@@ -17,6 +17,7 @@ var app = express();
 
 var usuarioRouter = require("./src/routes/usuarios");
 var dashConsumoRouter = require("./src/routes/dashConsumo");
+var dashConsumoHelenaRouter = require("./src/routes/dashConsumoHelena")
 var empresaRouter = require("./src/routes/empresas");
 var equipamentoRouter = require("./src/routes/equipamento");
 var hospitaloRouter = require("./src/routes/hospitais");
@@ -35,6 +36,7 @@ app.use(cors());
 
 app.use("/usuarios", usuarioRouter);
 app.use("/dashConsumo", dashConsumoRouter);
+app.use("/dashConsumoHelena", dashConsumoHelenaRouter)
 app.use("/empresas", empresaRouter);
 app.use("/equipamento", equipamentoRouter);
 app.use("/hospitais", hospitaloRouter);

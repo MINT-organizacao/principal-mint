@@ -18,6 +18,11 @@ router.delete("/deletar/:id", function (req, res) {
 router.put("/salvar/:id", function (req, res) {
     equipCompController.salvar(req, res);
 });
+
+router.get("/buscarComponentesPorTerminal/:idTerminal", function (req, res) {
+    equipCompController.buscarComponentesPorTerminal(req, res)
+})
+
 module.exports = router;
 
 console.log("ROTAS EQUIP_COMP CARREGADAS");

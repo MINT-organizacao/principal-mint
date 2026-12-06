@@ -14,9 +14,8 @@ function cadastrar(fk_equipamento, fk_componente, limite_minimo, limite_maximo) 
         INSERT INTO equip_comp (
         fk_equipamento,
         fk_componente,
-        limite,
-        limite_minimo,
-        limite_maximo,
+        limite_min,
+        limite_max,
         situacao
     )
     VALUES (
@@ -29,8 +28,8 @@ function cadastrar(fk_equipamento, fk_componente, limite_minimo, limite_maximo) 
     )
     ON DUPLICATE KEY UPDATE
         limite = VALUES(limite),
-        limite_minimo = VALUES(limite_minimo),
-        limite_maximo = VALUES(limite_maximo),
+        limite_min = VALUES(limite_minimo),
+        limite_max = VALUES(limite_maximo),
         situacao = 1;
 `;
 
@@ -108,10 +107,20 @@ function salvar(idTerminal, componentes) {
     });
 }
 
+function buscarComponentesPorTerminal(fk_equipamento){
+    var instrucaoSql = `select cm.nome, cm.identificador from equip_comp ec join componente_monitorado cm on
+fk_componente = cm.id where cm.nome NOT IN ('Uptime', 'Disco total', 'Memoria total', 'Disco disponivel', 
+'Memoria disponivel', 'Pacotes descartados', 'Erros entrada', 'Erros saida', 'Quantidade de nucleos',
+ 'Bytes enviados', 'Bytes recebidos', 'Processos CPU', 'Disco utilizado') AND ec.fk_equipamento = ${fk_equipamento};`
+ 
+ return database.executar(instrucaoSql);
+}
+
 
 module.exports = {
     cadastrar,
     listar,
     deletar,
-    salvar
+    salvar,
+    buscarComponentesPorTerminal
 };
