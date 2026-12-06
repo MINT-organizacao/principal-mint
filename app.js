@@ -16,6 +16,7 @@ var HOST_APP = process.env.APP_HOST;
 var app = express();
 
 var usuarioRouter = require("./src/routes/usuarios");
+var dashConsumoRouter = require("./src/routes/dashConsumo");
 var empresaRouter = require("./src/routes/empresas");
 var equipamentoRouter = require("./src/routes/equipamento");
 var hospitaloRouter = require("./src/routes/hospitais");
@@ -30,6 +31,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(cors());
 
 app.use("/usuarios", usuarioRouter);
+app.use("/dashConsumo", dashConsumoRouter);
 app.use("/empresas", empresaRouter);
 app.use("/equipamento", equipamentoRouter);
 app.use("/hospitais", hospitaloRouter);
