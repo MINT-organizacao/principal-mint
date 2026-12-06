@@ -25,6 +25,7 @@ var enderecoRouter = require("./src/routes/enderecos");
 var componenteMonitoradoRouter = require("./src/routes/componentesMonitorados");
 var financeiroRouter = require("./src/routes/financeiro");
 var slaRouter = require("./src/routes/sla");
+var dashboardRouter = require("./src/routes/dashboard");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -42,6 +43,7 @@ app.use("/enderecos", enderecoRouter);
 app.use("/componentesMonitorados", componenteMonitoradoRouter);
 app.use("/financeiro", financeiroRouter);
 app.use("/sla", slaRouter);
+app.use("/dashboard", dashboardRouter);
 
 if (require.main === module){
       app.listen(PORTA_APP, function () {

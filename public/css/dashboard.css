@@ -12,7 +12,7 @@
 body {
     min-height: 100%;
     width: 100%;
-    background-image:linear-gradient(rgba(3, 3, 3, 0.7), rgba(0, 0, 0, 0.80)), url('../assets/img/imagem_funfo_desfocada.png');
+    background-color: #151515;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -196,10 +196,13 @@ body {
 .dash-kpi,
 .dash-card {
     border-radius: 14px;
-    border: 1px solid #232328;
     background:rgb(18, 18, 18) 100%;
     display: flex;
     flex-direction: column;
+}
+
+.dash-card {
+    border: 1px solid #232328;
 }
 
 .dash-topo,
@@ -250,6 +253,20 @@ body {
     gap: 10px;
 }
 
+.dash-btn-comparacao {
+    padding: 9px 14px;
+    border: 1px solid #2a2a30;
+    background-color: #151515;
+    color: #e8e7e7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .dash-btn {
     padding: 9px 14px;
     border: 1px solid #2a2a30;
@@ -265,6 +282,20 @@ body {
     align-items: center;
 }
 
+.insights {
+    background-color: #202020;
+    transition:  0.3s ease-in-out;
+}
+
+.insights:hover {
+    background-color: #383838;
+}
+
+#comparacao {
+    background-color: #151515;
+    border: 1px solid #2a2a30;
+}
+
 .download {
     margin-right: 5px;
     background-color: #1d1d22;
@@ -274,46 +305,10 @@ body {
     border-color: #d10404;
 }
 
-
-#filtrar_hospital,
-#filtrar_terminal {
-    font-size: 13px;
-    color: #c7c7c7;
-    border-radius: 20px;
-    background-color: #1d1d22;
-    border: none;
-    font-weight: 600;
-    appearance: none;
-    background-image: url(../assets/img/filtro.png);
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 16px; 
-    padding: 10px 45px 10px 20px; 
-    cursor: pointer;
-    width: auto;
-}
-
-#filtrar_gargalo_hospital{
-    font-size: 13px;
-    color: #c7c7c7;
-    border-radius: 20px;
-    background-color: #1d1d22;
-    border: none;
-    font-weight: 600;
-    appearance: none;
-    background-image: url(../assets/img/filtro.png);
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 16px; 
-    padding: 10px; 
-    cursor: pointer;
-    width:auto;
-    height: 40px;
-}
-
-#filtrar_periodo {
+#filtrar_periodo,
+#filtrar_hospital {
     border: 1px solid #2a2a30;
-    background-color: #151515;
+    background-color: #202020;
     color: #e8e7e7;
     border-radius: 8px;
     font-size: 13px;
@@ -331,11 +326,6 @@ body {
     padding: 10px 45px 10px 20px; 
     cursor: pointer;
     width: auto;
-}
-
-#filtrar_terminal:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
 }
 
 /* ---------- KPIs ---------- */
@@ -358,7 +348,7 @@ body {
     font-weight: 700;
     text-transform: uppercase;
     color: #a0a0ad;
-    max-width: 300px;
+    max-width: 290px;
     line-height: 1.5;
 }
 
@@ -392,7 +382,7 @@ body {
 .dash-kpi-icone.azul,
 .dash-kpi-barra.azul,
 .ponto.azul {
-    background-color: #4f5bff;
+    background-color: #22d3ee;
 }
 
 .dash-kpi-icone.laranja,
@@ -401,19 +391,28 @@ body {
     background-color: #F59E0B;
 }
 
+/* Amarelo = mesmo âmbar da paleta, usado para aumentos de ocorrências */
+.dash-kpi-icone.amarelo,
+.dash-kpi-barra.amarelo,
+.ponto.amarelo {
+    background-color: #F59E0B;
+}
+
 .dash-kpi-valor {
     display: flex;
     flex-direction: row;
     align-items: baseline;
-    gap: 8px;
+    gap: 5px;
     font-size: 40px;
     font-weight: 700;
+    width:auto;
 }
 
 .dash-kpi-valor span {
     font-size: 14px;
     font-weight: 700;
-    color: #7C7C8A;
+    color: #a8a8b5;
+    line-height: 1.35;
 }
 
 .dash-kpi-valor span.vermelho,
@@ -425,16 +424,21 @@ body {
     color: #4f5bff;
 }
 
-.dash-kpi-valor span.laranja {
+.dash-kpi-valor span.laranja,
+.dash-kpi-valor span.amarelo {
     color: #F59E0B;
+}
+
+.dash-kpi-valor span.verde {
+    color: #13aa63;
 }
 
 .dash-kpi-desc {
     font-size: 13px;
     line-height: 1.5;
-    color: #a0a0ad;
+    color: #b5b5c0;
     font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .dash-kpi-barra {
@@ -457,8 +461,8 @@ body {
     padding: 22px;
     gap: 6px;
     min-width: 0;
-    min-height: 0;
-    height: auto;
+    min-height: 440px;
+    max-height: 440px;
 }
 
 .dash-card-topo {
@@ -493,6 +497,7 @@ body {
     font-size: 15px;
     color: #c7c7c7;
     font-weight: 500;
+    margin-top: 10px;
 }
 
 .dash-grafico {
@@ -537,7 +542,7 @@ body {
 
 .dash-rosca-centro span {
     font-size: 15px;
-    color: #7C7C8A;
+    color: #a8a8b5;
 }
 
 .dash-legenda {
@@ -546,13 +551,20 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px 16px;
-    margin-bottom: 15px;
+    margin-bottom:20px;
 }
 
 .ponto {
     width: 12px;
     height: 12px;
-    border-radius: 50%;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.barra {
+    width: 10px;
+    height: 40px;
+    border-radius: 10px;
     flex-shrink: 0;
 }
 
@@ -600,7 +612,23 @@ body {
     flex-direction: column;
     gap: 15px;
     margin-top: 8px;
+    padding-right: 10px;
+    overflow-y: auto;
 }
+
+.dash-lista::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dash-lista::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dash-lista::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
 
 
 .dash-item,
@@ -613,6 +641,116 @@ body {
     border-radius: 10px;
     border: 1px solid #26262b;
     background:rgb(27, 27, 27) 100%;
+}
+
+/* Hospitais clicáveis: borda colorida ao passar o mouse (cor da criticidade) */
+.dash-item-clicavel {
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.dash-item-clicavel:hover{
+    border-color: var(--cor-borda);
+    transform: translateY(-5px);
+}
+
+.dash-tag-situacao-investigar, .dash-tag-situacao-acompanhar{
+  display: inline-block;
+  background-color: #292116; 
+  color: #e59316; 
+  border: 1px solid #e59316; 
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  transition:  0.3s ease-in-out;
+}
+
+.dash-tag-situacao-investigar:hover {
+  background-color: #e59316; 
+  color: white; 
+  cursor: pointer;
+}
+
+.dash-tag-situacao-acompanhar{
+  display: inline-block;
+  background-color: #291616; 
+  color: #d10404; 
+  border: 1px solid #d10404; 
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dash-tag-situacao-acompanhar:hover {
+  background-color: #d10404;
+  color: white;
+  cursor: pointer;
+}
+
+.dash-tag-situacao-manter{
+  display: inline-block;
+  background-color: #16291c; 
+  color: #13aa63; 
+  border: 1px solid #13aa63; 
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dash-tag-situacao-replicar{
+  display: inline-block;
+  background-color: #16291c; 
+  color: #13aa63; 
+  border: 1px solid #13aa63; 
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dash-tag-situacao-atuar{
+  display: inline-block;
+  background-color: #2b1414;
+  color: #ff4d4d;
+  border: 1px solid #ff1a1a;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Barra da linha do insight acompanha a cor da tag; o texto fica branco */
+.dash-item-lista[data-acao="acompanhar"] .ponto.barra {
+  background-color: #d10404;
+}
+
+.dash-item-lista[data-acao="investigar"] .ponto.barra {
+  background-color: #e59316;
+}
+
+.dash-item-lista[data-acao="manter"] .ponto.barra {
+  background-color: #13aa63;
+}
+
+.dash-item-lista[data-acao="replicar"] .ponto.barra {
+  background-color: #13aa63;
+}
+
+.dash-item-lista[data-acao="atuar"] .ponto.barra {
+  background-color: #ff4d4d;
+}
+
+.dash-item-lista .dash-item-info h4,
+.dash-item-lista .dash-item-info p {
+  color: #ffffff;
 }
 
 .dash-item-info {
@@ -640,7 +778,7 @@ body {
 .dash-aviso p {
     font-size: 14px;
     line-height: 1.5;
-    color: #a0a0ad;
+    color: #b5b5c0;
 }
 
 .dash-item-num {
@@ -658,15 +796,20 @@ body {
 
 .dash-item-num span {
     font-size: 13px;
-    color: #7C7C8A;
+    color: #a8a8b5;
     letter-spacing: 0.4px;
 }
 
-.dash-item-num.laranja strong {
+.dash-item-num.laranja strong,
+.dash-item-num.amarelo strong {
     color: #F59E0B;
 }
 
 .dash-item-num.verde strong {
+    color: #13aa63;
+}
+
+.verde {
     color: #13aa63;
 }
 
@@ -687,6 +830,104 @@ body {
 .dash-item-icone img {
      width: 20px;
     height: 20px;
+}
+
+/* ---------- HOSPITAIS (indicador lateral e variação) ---------- */
+
+.dash-item .ponto {
+    width: 10px;
+    height: 20px;
+    min-height: 50px;
+    align-self: stretch;
+    border-radius: 10px;
+}
+
+.linha-num {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.dash-item-num .seta {
+    font-weight: 700;
+}
+
+.dash-item-num.vermelho .seta {
+    color: #ff1a1a;
+}
+
+.dash-item-num.laranja .seta,
+.dash-item-num.amarelo .seta {
+    color: #F59E0B;
+}
+
+.dash-item-num.verde .seta {
+    color: #13aa63;
+}
+
+/* ---------- POP UP ---------- */
+
+.popup-oculto {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+.popup-oculto .conteudo {
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #232328;
+    background:rgb(18, 18, 18) 100%;
+}
+
+.popup-oculto h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.popup-oculto h5 {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #a0a0ad;
+    margin-top: 20px;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: #7C7C8A;
+}
+
+.botoes-popup {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button-popup {
+    padding: 9px 14px;
+    border: 1px solid #2a2a30;
+    background-color: #151515;
+    color: #e8e7e7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 /* ======================================== TABLET / TELAS MENORES ======================================== */
