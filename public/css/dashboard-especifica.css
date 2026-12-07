@@ -23,9 +23,7 @@ body {
   min-height: 100vh;
   width: 100%;
   color: var(--hist-text);
-  background:
-    linear-gradient(rgba(3, 3, 3, 0.72), rgba(0, 0, 0, 0.82)),
-    url('../assets/img/imagem_funfo_desfocada.png');
+  background: #080809;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

@@ -143,7 +143,7 @@
 }
 
 body {
-    background-color: #0b0b0b;
+    background-color: #080809;;
     color: white;
     min-height: 100vh;
 }
@@ -1159,4 +1159,17 @@ body {
 .sem-componentes i {
     color: #777780;
     font-size: 11px;
+}
+
+.foto-perfil {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
 }

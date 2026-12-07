@@ -27,10 +27,10 @@
 
       <nav class="nav-menu">
         <ul>
-          <li><a href="../dashboard/dashboard.html">HISTÓRICO E ANÁLISES</a></li>
-          <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
+          <li><a href="../gestor/dashboard.html">HISTÓRICO E ANÁLISES</a></li>
+          <li><a href="../crud/cadastro.html">GERENCIAR USUÁRIOS</a></li>
           <li>
-            <a href="../dashboard/cadastro-hospital.html"
+            <a href="../crud/cadastro-hospital.html"
               >GERENCIAR HOSPITAIS</a
             >
           </li>
@@ -56,25 +56,30 @@
           <div class="linha"></div>
         </div>
         <ul class="menu">
-          <a href="../dashboard/dashboard.html">
+          <a href="../gestor/dashboard.html">
             <li class="ativo">Histórico e Análises</li>
           </a>
-          <a href="../dashboard/cadastro.html">
+          <a href="../crud/cadastro.html">
             <li>Gerenciar Usuários</li>
           </a>
-          <a href="../dashboard/cadastro-hospital.html">
+          <a href="../crud/cadastro-hospital.html">
             <li>Gerenciar Hospitais</li>
           </a>
         </ul>
       </div>
-      <div class="perfil">
-        <img src="../assets/img/helena.png" class="icon" />
-        <div class="nome-cargo">
-          <h6 id="perfil-nome">Helena Costa</h6>
-          <p>Gestora</p>
+       <div class="perfil">
+            <div id="fotoPerfil" class="foto-perfil"></div> <!--**-->
+
+            <div class="nome-cargo">
+                <h6 id="nome"></h6>
+                <p id="cargo"></p>
+            </div>
+
+            <img src="../assets/img/sair.png"
+                 class="icon sair-icon"
+                 alt="Sair"
+                 onclick="sair()">
         </div>
-        <img src="../assets/img/sair.png" class="icon" onclick="sair()" />
-      </div>
     </div>
 
     <div id="campo" class="container dash">
@@ -306,6 +311,38 @@
     </div>
 
     <script>
+           function gerarFotoPerfil(nome) {
+    let partes = nome.trim().split(/\s+/);
+    let inicialNome = partes[0][0];
+    let inicialSobrenome = "";
+
+    if (partes.length > 1) {
+        inicialSobrenome = partes[partes.length - 1][0];
+    }
+
+    let iniciais = (inicialNome + inicialSobrenome).toUpperCase();
+    let cores = ["#2563eb","#7c3aed","#15803d","#b45309","#be185d","#0e7490"];
+
+    let numeroAleatorio = Math.floor(Math.random() * cores.length);
+    let cor = cores[numeroAleatorio];
+
+    document.getElementById("fotoPerfil").innerText = iniciais;
+    document.getElementById("fotoPerfil").style.backgroundColor = cor;
+
+    
+
+}
+
+let nomeUsuario = sessionStorage.NOME_USUARIO;
+let cargoUsuario = sessionStorage.CARGO;
+
+if (nomeUsuario) {
+    gerarFotoPerfil(nomeUsuario);
+
+    document.getElementById("nome").innerText = nomeUsuario;
+    document.getElementById("cargo").innerText = cargoUsuario;
+}
+
       Chart.defaults.color = "#7C7C8A";
       Chart.defaults.font.size = 10;
 

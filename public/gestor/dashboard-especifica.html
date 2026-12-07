@@ -22,9 +22,9 @@
     <img src="../assets/img/logo-horizontal.png" class="logo-md" />
     <nav class="nav-menu">
       <ul>
-        <li><a href="../dashboard/dashboard-especifica.html">HISTÓRICO</a></li>
-        <li><a href="../dashboard/cadastro.html">GERENCIAR USUÁRIOS</a></li>
-        <li><a href="../dashboard/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
+        <li><a href="../gestor/dashboard-especifica.html">HISTÓRICO</a></li>
+        <li><a href="../crud/cadastro.html">GERENCIAR USUÁRIOS</a></li>
+        <li><a href="../crud/cadastro-hospital.html">GERENCIAR HOSPITAIS</a></li>
         <li><a href="../login.html" onclick="sair(); return false;">SAIR</a></li>
       </ul>
     </nav>
@@ -38,33 +38,37 @@
         <div class="linha"></div>
       </div>
       <ul class="menu">
-        <a href="../dashboard/dashboard.html">
+        <a href="../gestor/dashboard.html">
           <li class="ativo">Histórico e Análises</li>
         </a>
-        <a href="../dashboard/cadastro.html">
+        <a href="../crud/cadastro.html">
           <li>Gerenciar Usuários</li>
         </a>
-        <a href="../dashboard/cadastro-hospital.html">
+        <a href="../crud/cadastro-hospital.html">
           <li>Gerenciar Hospitais</li>
         </a>
       </ul>
     </div>
-    <div class="perfil">
-      <img src="../assets/img/helena.png" class="icon" />
-      <div class="nome-cargo">
-        <h6>Helena Costa</h6>
-        <p>Gestora</p>
-      </div>
-      <img src="../assets/img/sair.png" class="icon" onclick="sair()" />
-    </div>
+           <div class="perfil">
+            <div id="fotoPerfil" class="foto-perfil"></div> <!--**-->
+
+            <div class="nome-cargo">
+                <h6 id="nome"></h6>
+                <p id="cargo"></p>
+            </div>
+
+            <img src="../assets/img/sair.png"
+                 class="icon sair-icon"
+                 alt="Sair"
+                 onclick="sair()">
+        </div>
   </aside>
 
   <main id="campo" class="container hist-page">
     <section class="hist-hero">
       <!-- Aqui, mudar para sessionStorage -->
       <div>
-        <h2>Olá, Helena Costa!</h2>
-        <h1>Hospital São Donato</h1>
+        <h1 id="nomeHosp">---</h1>
         <p>Análise aprofundada do histórico operacional</p>
       </div>
 
@@ -169,6 +173,68 @@
   </main>
 
   <script>
+
+           function gerarFotoPerfil(nome) {
+    let partes = nome.trim().split(/\s+/);
+    let inicialNome = partes[0][0];
+    let inicialSobrenome = "";
+
+    if (partes.length > 1) {
+        inicialSobrenome = partes[partes.length - 1][0];
+    }
+
+    let iniciais = (inicialNome + inicialSobrenome).toUpperCase();
+    let cores = ["#2563eb","#7c3aed","#15803d","#b45309","#be185d","#0e7490"];
+
+    let numeroAleatorio = Math.floor(Math.random() * cores.length);
+    let cor = cores[numeroAleatorio];
+
+    document.getElementById("fotoPerfil").innerText = iniciais;
+    document.getElementById("fotoPerfil").style.backgroundColor = cor;
+
+    
+
+}
+
+let nomeUsuario = sessionStorage.NOME_USUARIO;
+let cargoUsuario = sessionStorage.CARGO;
+
+async function carregarNomeHospital() {
+  const idHospital = sessionStorage.ID_HOSPITAL;
+  
+  if (!idHospital) return;
+
+  try {
+    // Faz a requisição usando a rota que você já tem configurada
+    const resposta = await fetch(`/hospitais/buscarPorId/${idHospital}`);
+    
+    if (resposta.ok) {
+      const resultado = await resposta.json();
+      
+      // Como o model retorna um array (ex: [{id: 1, nome: 'Hospital X', ...}]), 
+      // pegamos o primeiro item da resposta
+      if (resultado.length > 0) {
+        const hospital = resultado[0];
+        
+        // Joga o nome no elemento HTML correspondente
+        const elemento = document.getElementById('nomeHosp');
+        if (elemento) {
+          elemento.textContent = hospital.nome;
+        }
+      }
+    }
+  } catch (erro) {
+    console.error("Erro ao buscar o nome do hospital:", erro);
+  }
+}
+
+if (nomeUsuario) {
+    gerarFotoPerfil(nomeUsuario);
+
+    document.getElementById("nome").innerText = nomeUsuario;
+    document.getElementById("cargo").innerText = cargoUsuario;
+}
+
     let idEquipamentoAtual = null;
     // Preciso de sessionStorage idHospital, nomeHospital e do mac do terminal selecionado no select
     // precisa atualizar o terminal automáticamente, mas o hospital deve ser constante
@@ -973,16 +1039,19 @@
       }
     }
 
+    let intervaloAtualizacao = null;
     async function iniciar() {
       const idHospital = sessionStorage.ID_HOSPITAL;
       if (!idHospital) {
-        window.location = "../dashboard/dashboard.html";
+        window.location = "../gestor/dashboard.html";
         return;
       }
 
+      await carregarNomeHospital();
+
       await carregarFiltros(idHospital);
 
-      atualizarTela();
+      await atualizarTela();
 
       document.getElementById('filtrar_componente').addEventListener('change', (event) => {
         componenteAtual = event.target.value;
@@ -1015,7 +1084,8 @@
         atualizarTela()
       });
 
-      setInterval(() => {
+      if (intervaloAtualizacao) clearInterval(intervaloAtualizacao);
+      intervaloAtualizacao = setInterval(() => {
         atualizarTela();
       }, 5 * 60 * 1000);
     }
@@ -1026,6 +1096,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', iniciar);
+    //iniciar()
   </script>
 </body>
 
