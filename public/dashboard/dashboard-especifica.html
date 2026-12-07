@@ -49,14 +49,19 @@
         </a>
       </ul>
     </div>
-    <div class="perfil">
-      <img src="../assets/img/helena.png" class="icon" />
-      <div class="nome-cargo">
-        <h6>Helena Costa</h6>
-        <p>Gestora</p>
-      </div>
-      <img src="../assets/img/sair.png" class="icon" onclick="sair()" />
-    </div>
+           <div class="perfil">
+            <div id="fotoPerfil" class="foto-perfil"></div> <!--**-->
+
+            <div class="nome-cargo">
+                <h6 id="nome"></h6>
+                <p id="cargo"></p>
+            </div>
+
+            <img src="../assets/img/sair.png"
+                 class="icon sair-icon"
+                 alt="Sair"
+                 onclick="sair()">
+        </div>
   </aside>
 
   <main id="campo" class="container hist-page">
@@ -169,6 +174,39 @@
   </main>
 
   <script>
+
+           function gerarFotoPerfil(nome) {
+    let partes = nome.trim().split(/\s+/);
+    let inicialNome = partes[0][0];
+    let inicialSobrenome = "";
+
+    if (partes.length > 1) {
+        inicialSobrenome = partes[partes.length - 1][0];
+    }
+
+    let iniciais = (inicialNome + inicialSobrenome).toUpperCase();
+    let cores = ["#2563eb","#7c3aed","#15803d","#b45309","#be185d","#0e7490"];
+
+    let numeroAleatorio = Math.floor(Math.random() * cores.length);
+    let cor = cores[numeroAleatorio];
+
+    document.getElementById("fotoPerfil").innerText = iniciais;
+    document.getElementById("fotoPerfil").style.backgroundColor = cor;
+
+    
+
+}
+
+let nomeUsuario = sessionStorage.NOME_USUARIO;
+let cargoUsuario = sessionStorage.CARGO;
+
+if (nomeUsuario) {
+    gerarFotoPerfil(nomeUsuario);
+
+    document.getElementById("nome").innerText = nomeUsuario;
+    document.getElementById("cargo").innerText = cargoUsuario;
+}
+
     let idEquipamentoAtual = null;
     // Preciso de sessionStorage idHospital, nomeHospital e do mac do terminal selecionado no select
     // precisa atualizar o terminal automáticamente, mas o hospital deve ser constante
@@ -976,7 +1014,7 @@
     async function iniciar() {
       const idHospital = sessionStorage.ID_HOSPITAL;
       if (!idHospital) {
-        window.location = "../dashboard/dashboard-especifica.html";
+        window.location = "../dashboard/dashboard.html";
         return;
       }
 
