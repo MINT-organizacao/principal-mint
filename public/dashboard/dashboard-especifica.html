@@ -68,7 +68,7 @@
     <section class="hist-hero">
       <!-- Aqui, mudar para sessionStorage -->
       <div>
-        <h1>Hospital São Donato</h1>
+        <h1 id="nomeHosp">---</h1>
         <p>Análise aprofundada do histórico operacional</p>
       </div>
 
@@ -198,6 +198,35 @@
 
 let nomeUsuario = sessionStorage.NOME_USUARIO;
 let cargoUsuario = sessionStorage.CARGO;
+
+async function carregarNomeHospital() {
+  const idHospital = sessionStorage.ID_HOSPITAL;
+  
+  if (!idHospital) return;
+
+  try {
+    // Faz a requisição usando a rota que você já tem configurada
+    const resposta = await fetch(`/hospitais/buscarPorId/${idHospital}`);
+    
+    if (resposta.ok) {
+      const resultado = await resposta.json();
+      
+      // Como o model retorna um array (ex: [{id: 1, nome: 'Hospital X', ...}]), 
+      // pegamos o primeiro item da resposta
+      if (resultado.length > 0) {
+        const hospital = resultado[0];
+        
+        // Joga o nome no elemento HTML correspondente
+        const elemento = document.getElementById('nomeHosp');
+        if (elemento) {
+          elemento.textContent = hospital.nome;
+        }
+      }
+    }
+  } catch (erro) {
+    console.error("Erro ao buscar o nome do hospital:", erro);
+  }
+}
 
 if (nomeUsuario) {
     gerarFotoPerfil(nomeUsuario);
@@ -1017,6 +1046,8 @@ if (nomeUsuario) {
         window.location = "../dashboard/dashboard.html";
         return;
       }
+
+      await carregarNomeHospital();
 
       await carregarFiltros(idHospital);
 
