@@ -1,55 +1,32 @@
-/* =====================================================================
-   DASHBOARD FINANCEIRO (COMPONENTES) — Persona: Ricardo Fontes
-
-   Todos os números vêm prontos do JSON gerado pelo silver_to_gold_finan.py
-   (rota /financeiro/dados/:idEmpresa). Aqui a tela só desenha os números e
-   escreve os textos (insights), igual às telas da Helena e da Rafaela.
-
-   Ordem do arquivo:
-     1. formatação      4. KPIs            7. configuração ideal
-     2. sessão          5. tabela da frota 8. insights
-     3. carregamento    6. gráfico de gasto 9. exportar PDF
-   ===================================================================== */
-
 Chart.defaults.color = '#7C7C8A';
 Chart.defaults.font.size = 11;
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-// especificação da documentação do Apolo D (não vem do ETL)
-const DOCUMENTACAO = {
-    CPU: ['i5 9ª geração', 'i7 12ª/13ª geração'],
-    RAM: ['8 GB', '16 a 32 GB'],
-    Armazenamento: ['1 TB', 'SSD 512 GB + 2 TB'],
-    GPU: ['GTX 1050 Ti', 'RTX 3060']
-};
-
-let dadosDashboard = null; // JSON recebido da rota, guardado para os filtros e o PDF
+let dadosDashboard = null;
+let hospitalEscolhido = null;
+const LINHAS_TABELA = 7;
 let graficoGasto = null;
 
 
-/* --------------------------- 1. FORMATAÇÃO --------------------------- */
-
-function brl(valor) { // 918 -> "R$ 918"
+function brl(valor) {
     if (valor == null) {
         return "sem dados";
     }
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 }
 
-function rotuloMes(mes) { // "2026-12" -> "dez/26"
+function rotuloMes(mes) {
     let partes = mes.split("-");
     return MESES[Number(partes[1]) - 1] + "/" + partes[0].slice(2);
 }
 
-function dataCurta(texto) { // "2026-12-01" -> "01/12"
+function dataCurta(texto) {
     let partes = texto.split("-");
     return partes[2] + "/" + partes[1];
 }
 
 function escapar(texto) {
-    // nomes de hospital vêm do cadastro: se alguém cadastrar um nome com HTML,
-    // ele aparece como texto e não vira código na tela (proteção contra XSS)
     return String(texto)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
@@ -58,14 +35,14 @@ function escapar(texto) {
         .replaceAll("'", "&#39;");
 }
 
-function nomeCurto(nome) { // "Hospital São Donato" -> "São Donato"
+function nomeCurto(nome) {
     if (nome == null) {
         return "—";
     }
     return escapar(nome.replace("Hospital ", ""));
 }
 
-function capacidade(valor, unidade) { // 32 -> "32 GB"
+function capacidade(valor, unidade) {
     if (valor == null) {
         return "sem dados";
     }
@@ -73,9 +50,7 @@ function capacidade(valor, unidade) { // 32 -> "32 GB"
 }
 
 
-/* ----------------------------- 2. SESSÃO ----------------------------- */
-
-function gerarFotoPerfil(nome) { // igual à tela da Rafaela
+function gerarFotoPerfil(nome) {
     let partes = nome.trim().split(" ");
     let iniciais = partes[0][0];
     if (partes.length > 1) {
@@ -92,8 +67,6 @@ function sair() {
     window.location = "../login.html";
 }
 
-
-/* -------------------------- 3. CARREGAMENTO -------------------------- */
 
 function carregarDashboard() {
     let nomeUsuario = sessionStorage.NOME_USUARIO;
@@ -118,11 +91,9 @@ function carregarDashboard() {
             dadosDashboard = dados;
 
             mostrarBaseDeDados(dados);
-            criarFiltros(dados);
             renderizarKpis(dados);
             renderizarFrota(dados, null);
             renderizarGasto(dados, null);
-            renderizarConfiguracoes(dados);
             montarInsights(dados);
         })
         .catch(function (erro) {
@@ -135,39 +106,21 @@ function mostrarBaseDeDados(dados) {
     let texto = "Base: últimos " + dados.dias_base + " dias";
 
     if (dados.precos_consultados_em) {
-        texto += " · Preços de " + dataCurta(dados.precos_consultados_em);
+        texto += "\nPreços de " + dataCurta(dados.precos_consultados_em);
     } else {
-        texto += " · Preços: sem dados";
+        texto += "\nPreços: sem dados";
     }
     document.getElementById("baseDados").innerText = texto;
-    // os avisos do ETL (ex.: terminal sem RAM total) já aparecem como "sem dados" nas células
 }
 
-function criarFiltros(dados) {
-    // um botão "Todos" + um botão por hospital; o id do hospital fica no data-id
-    let html = `<button data-id="" class="aba-ativa" onclick="filtrarHospital(null)">Todos</button>`;
-    for (let hospital of dados.hospitais) {
-        html += `<button data-id="${hospital.id}" onclick="filtrarHospital(${hospital.id})">${nomeCurto(hospital.nome)}</button>`;
-    }
+function filtrarHospital(idHospital) {
+    hospitalEscolhido = idHospital;
 
-    // os dois filtros (tabela e gráfico) são iguais e andam juntos
-    document.getElementById("filtroFrota").innerHTML = html;
-    document.getElementById("filtroGasto").innerHTML = html;
-}
-
-function filtrarHospital(idHospital) { // filtra no front, sem nova requisição
-    let idTexto = "";
-    if (idHospital != null) {
-        idTexto = String(idHospital);
-    }
-
-    // pinta de vermelho só o botão do hospital escolhido
-    let botoes = document.querySelectorAll("#filtroFrota button, #filtroGasto button");
-    for (let botao of botoes) {
-        if (botao.dataset.id == idTexto) {
-            botao.className = "aba-ativa";
-        } else {
-            botao.className = "";
+    let campo = document.getElementById("campoHospital");
+    campo.value = "";
+    for (let hospital of dadosDashboard.hospitais) {
+        if (hospital.id == idHospital) {
+            campo.value = hospital.nome.replace("Hospital ", "");
         }
     }
 
@@ -176,21 +129,75 @@ function filtrarHospital(idHospital) { // filtra no front, sem nova requisição
 }
 
 
-/* ------------------------------ 4. KPIs ------------------------------ */
+function semAcento(texto) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function abrirListaHospitais() {
+    let busca = semAcento(document.getElementById("campoHospital").value.trim());
+
+    for (let hospital of dadosDashboard.hospitais) {
+        if (hospital.id == hospitalEscolhido && busca == semAcento(hospital.nome.replace("Hospital ", ""))) {
+            busca = "";
+        }
+    }
+
+    let html = `<li onmousedown="escolherHospital(null)">Todos os hospitais</li>`;
+    let achou = 0;
+    for (let hospital of dadosDashboard.hospitais) {
+        if (semAcento(hospital.nome).includes(busca)) {
+            html += `<li onmousedown="escolherHospital(${hospital.id})">${nomeCurto(hospital.nome)}<small>${hospital.terminais} terminais</small></li>`;
+            achou++;
+        }
+    }
+    if (achou == 0) {
+        html += `<li class="vazio">Nenhum hospital encontrado</li>`;
+    }
+
+    let lista = document.getElementById("listaHospitais");
+    lista.innerHTML = html;
+    lista.classList.add("aberta");
+}
+
+function fecharListaHospitais() {
+    document.getElementById("listaHospitais").classList.remove("aberta");
+}
+
+function escolherHospital(idHospital) {
+    fecharListaHospitais();
+    document.getElementById("campoHospital").blur();
+    filtrarHospital(idHospital);
+}
+
+function teclaBuscaHospital(evento) {
+    if (evento.key == "Escape") {
+        fecharListaHospitais();
+        evento.target.blur();
+        filtrarHospital(hospitalEscolhido);
+    }
+}
+
+document.addEventListener("click", function (evento) {
+    let lista = document.getElementById("listaHospitais");
+    if (lista.classList.contains("aberta") && !evento.target.closest(".busca-hospital")) {
+        fecharListaHospitais();
+        filtrarHospital(hospitalEscolhido);
+    }
+});
+
 
 function renderizarKpis(dados) {
     let kpis = dados.kpis;
 
     document.getElementById("tituloFrota").innerText = "Situação da frota · " + kpis.terminais + " terminais";
     document.getElementById("kpiFrota").innerHTML =
-        `<b class="texto-azul">${kpis.superdimensionados}</b><small class="texto-azul">superdimensionados</small>` +
-        `<b class="texto-verde">${kpis.adequados}</b><small class="texto-verde">adequados</small>` +
-        `<b class="texto-vermelho">${kpis.no_limite}</b><small class="texto-vermelho">no limite</small>`;
+        `<div class="situacao-kpi texto-azul"><b>${kpis.superdimensionados}</b><small>super&shy;dimensionados</small></div>` +
+        `<div class="situacao-kpi texto-verde"><b>${kpis.adequados}</b><small>adequados</small></div>` +
+        `<div class="situacao-kpi texto-vermelho"><b>${kpis.no_limite}</b><small>no limite</small></div>`;
 
-    // barra colorida: cada cor ocupa a porcentagem de terminais naquela situação
     let total = kpis.terminais;
     if (total == 0) {
-        total = 1; // evita divisão por zero
+        total = 1;
     }
     document.getElementById("barraFrota").innerHTML =
         `<div class="cor-azul" style="width:${kpis.superdimensionados / total * 100}%"></div>` +
@@ -199,14 +206,17 @@ function renderizarKpis(dados) {
 
     document.getElementById("kpiOciosa").innerText = brl(kpis.ociosa_total);
 
-    let superdimensionados = [];
-    for (let terminal of dados.terminais) {
-        if (terminal.situacao == "Superdimensionado") {
-            superdimensionados.push(terminal.nome.replace("Terminal ", ""));
+    let quantidadeSuper = kpis.superdimensionados;
+    if (quantidadeSuper > 0) {
+        let porcentagem = Math.round(quantidadeSuper / total * 100);
+        let texto = `${quantidadeSuper} de ${kpis.terminais} terminais (${porcentagem}% da frota)`;
+
+        let concentracao = hospitalComMaisTerminais(dados, "Superdimensionado");
+        if (concentracao != null && dados.hospitais.length > 1) {
+            texto += ` · maior concentração: ${nomeCurto(concentracao.hospital.nome)}`;
         }
-    }
-    if (superdimensionados.length > 0) {
-        document.getElementById("metaOciosa").innerText = "RAM acima do necessário nos terminais " + superdimensionados.join(", ");
+
+        document.getElementById("metaOciosa").innerHTML = texto;
     } else {
         document.getElementById("metaOciosa").innerText = "Nenhum terminal superdimensionado";
     }
@@ -215,21 +225,31 @@ function renderizarKpis(dados) {
 }
 
 
-/* ------------------------- 5. TABELA DA FROTA ------------------------- */
-
-function celulaUso(valor) { // barrinha + porcentagem; laranja a partir de 70%, vermelho a partir de 85%
+function celulaUso(valor, limite) {
     if (valor == null) {
         return "sem dados";
     }
 
     let classe = "";
-    if (valor >= 85) {
+    if (limite != null && valor >= limite) {
         classe = "limite";
     } else if (valor >= 70) {
         classe = "atencao";
     }
 
-    return `<div class="uso ${classe}"><div class="trilho"><div style="width:${Math.min(valor, 100)}%"></div></div><b>${Math.round(valor)}%</b></div>`;
+    let dica = "";
+    if (limite != null) {
+        dica = ` title="Limite cadastrado: ${limite}%"`;
+    }
+
+    return `<div class="uso ${classe}"${dica}><div class="trilho"><div style="width:${Math.min(valor, 100)}%"></div></div><b>${Math.round(valor)}%</b></div>`;
+}
+
+function limiteDe(terminal, componente) {
+    if (terminal.limite == null) {
+        return null;
+    }
+    return terminal.limite[componente];
 }
 
 function celulaSituacao(situacao) {
@@ -253,14 +273,14 @@ function celulaOciosa(ociosa) {
     return brl(ociosa);
 }
 
-function celulaDisco(discoGb) { // 2560 GB -> "2,5 TB"
+function celulaDisco(discoGb) {
     if (discoGb == null) {
         return "sem dados";
     }
     return (discoGb / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " TB";
 }
 
-function celulaCompra(acao) { // próxima compra prevista pela regressão
+function celulaCompra(acao) {
     if (acao == null) {
         return `<span class="texto-cinza">Nenhuma prevista</span>`;
     }
@@ -273,35 +293,61 @@ function celulaCompra(acao) { // próxima compra prevista pela regressão
     }
 
     let valor = "";
-    if (acao.categoria != "CPU") { // CPU não tem preço: é aviso para avaliar o Plus
+    if (acao.categoria != "CPU") {
         valor = `<small>${brl(acao.valor)}</small>`;
     }
 
     if (acao.agora) {
         return `<span class="compra-agora">${texto} · ${quando}</span>${valor}`;
     }
-    if (!acao.no_horizonte) { // depois dos 6 meses: aparece em cinza e não entra no gasto
+    if (!acao.no_horizonte) {
         return `<span class="texto-cinza">${texto} · ${quando}</span>`;
     }
     return `${texto} · ${quando}${valor}`;
 }
 
+function maiorPico(t) {
+    return Math.max(t.pico.cpu || 0, t.pico.ram || 0);
+}
+
+function ordenarPorPrioridade(terminais) {
+    const ORDEM = { "No limite": 0, "Superdimensionado": 1, "Adequado": 2 };
+
+    return terminais.slice().sort(function (a, b) {
+        let grupoA = ORDEM[a.situacao] ?? 3;
+        let grupoB = ORDEM[b.situacao] ?? 3;
+        if (grupoA != grupoB) {
+            return grupoA - grupoB;
+        }
+        if (a.situacao == "No limite") {
+            let agoraA = a.proxima_acao != null && a.proxima_acao.agora ? 0 : 1;
+            let agoraB = b.proxima_acao != null && b.proxima_acao.agora ? 0 : 1;
+            return agoraA - agoraB || maiorPico(b) - maiorPico(a);
+        }
+        if (a.situacao == "Superdimensionado") {
+            return (b.ociosa || 0) - (a.ociosa || 0) || maiorPico(a) - maiorPico(b);
+        }
+        return maiorPico(b) - maiorPico(a);
+    });
+}
+
 function renderizarFrota(dados, idHospital) {
     let html = "";
 
+    let terminais = [];
     for (let t of dados.terminais) {
-        if (idHospital != null && t.id_hospital != idHospital) {
-            continue; // terminal de outro hospital
+        if (idHospital == null || t.id_hospital == idHospital) {
+            terminais.push(t);
         }
+    }
+    let visiveis = ordenarPorPrioridade(terminais).slice(0, LINHAS_TABELA);
 
+    for (let t of visiveis) {
         html += `<tr>
             <td>${escapar(t.nome)}<small>${nomeCurto(t.hospital)}</small></td>
-            <td>${capacidade(t.cpu_threads, "threads")}</td>
-            <td>${capacidade(t.ram_total_gb, "GB")}</td>
-            <td>${celulaDisco(t.disco_total_gb)}</td>
-            <td>${celulaUso(t.pico.cpu)}</td>
-            <td>${celulaUso(t.pico.ram)}</td>
-            <td>${celulaUso(t.pico.disco)}</td>
+            <td>${celulaUso(t.pico.cpu, limiteDe(t, "cpu"))}</td>
+            <td>${celulaUso(t.pico.ram, limiteDe(t, "ram"))}</td>
+            <td>${celulaUso(t.pico.disco, limiteDe(t, "disco"))}</td>
             <td>${celulaSituacao(t.situacao)}</td>
             <td>${celulaOciosa(t.ociosa)}</td>
             <td>${celulaCompra(t.proxima_acao)}</td>
@@ -309,17 +355,14 @@ function renderizarFrota(dados, idHospital) {
     }
 
     if (html == "") {
-        html = `<tr><td colspan="10">Nenhum terminal com dados nos últimos ${dados.dias_base} dias.</td></tr>`;
+        html = `<tr><td colspan="7">Nenhum terminal com dados nos últimos ${dados.dias_base} dias.</td></tr>`;
     }
 
     document.querySelector("#tabelaFrota tbody").innerHTML = html;
 }
 
 
-/* ------------------------ 6. GRÁFICO DE GASTO ------------------------ */
-
 function gastoMensal(dados, idHospital) {
-    // "Todos" usa o gasto geral; um hospital usa o gasto dele. Os dois vêm prontos do ETL.
     if (idHospital == null) {
         return dados.gasto_mensal;
     }
@@ -330,7 +373,6 @@ function gastoMensal(dados, idHospital) {
         }
     }
 
-    // hospital sem nenhuma compra prevista: 6 meses zerados
     let zerado = [];
     for (let mes of dados.gasto_mensal) {
         zerado.push({ mes: mes.mes, valor: 0, acumulado: 0 });
@@ -345,7 +387,13 @@ function renderizarGasto(dados, idHospital) {
     if (meses.length > 0) {
         total = meses[meses.length - 1].acumulado;
     }
-    document.getElementById("totalGasto").innerText = "Pela tendência de uso de cada terminal · total " + brl(total);
+    let hospital = "Todos os hospitais";
+    for (let h of dados.hospitais) {
+        if (h.id == idHospital) {
+            hospital = h.nome.replace("Hospital ", "");
+        }
+    }
+    document.getElementById("totalGasto").innerText = hospital + " · total " + brl(total);
 
     let rotulos = [];
     let valores = [];
@@ -357,7 +405,7 @@ function renderizarGasto(dados, idHospital) {
     }
 
     if (graficoGasto != null) {
-        graficoGasto.destroy(); // apaga o gráfico anterior antes de desenhar de novo
+        graficoGasto.destroy();
     }
 
     graficoGasto = new Chart(document.getElementById("graficoGasto"), {
@@ -379,7 +427,7 @@ function renderizarGasto(dados, idHospital) {
                     borderColor: "#ffffff",
                     borderDash: [5, 5],
                     pointBackgroundColor: "#ffffff",
-                    yAxisID: "y1" // eixo da direita
+                    yAxisID: "y1"
                 }
             ]
         },
@@ -404,58 +452,7 @@ function renderizarGasto(dados, idHospital) {
 }
 
 
-/* ----------------------- 7. CONFIGURAÇÃO IDEAL ----------------------- */
-
-function itensDaCategoria(configuracao, categoria) { // ex.: "SSD 512 GB NVMe + HDD 2 TB"
-    let nomes = [];
-    for (let item of configuracao.itens) {
-        if (item.categoria == categoria) {
-            nomes.push(escapar(item.nome));
-        }
-    }
-
-    if (nomes.length == 0) {
-        return "sem dados";
-    }
-    return nomes.join(" + ");
-}
-
-function renderizarConfiguracoes(dados) {
-    let essencial = dados.configuracoes.essencial;
-    let plus = dados.configuracoes.plus;
-    let html = "";
-
-    for (let categoria of ["CPU", "RAM", "Armazenamento", "GPU"]) {
-        let rotulo = categoria;
-        if (categoria == "Armazenamento") {
-            rotulo = "ARMAZEN.";
-        }
-
-        html += `<tr>
-            <td class="texto-cinza">${rotulo}</td>
-            <td>${DOCUMENTACAO[categoria][0]}</td>
-            <td>${DOCUMENTACAO[categoria][1]}</td>
-            <td class="destaque"><b>${itensDaCategoria(essencial, categoria)}</b></td>
-            <td class="destaque"><b>${itensDaCategoria(plus, categoria)}</b></td>
-        </tr>`;
-    }
-
-    html += `<tr>
-        <td class="texto-cinza">CUSTO</td>
-        <td>—</td>
-        <td>—</td>
-        <td class="destaque texto-verde"><b>${brl(essencial.total)}</b></td>
-        <td class="destaque"><b>${brl(plus.total)}</b></td>
-    </tr>`;
-
-    document.querySelector("#tabelaConfiguracao tbody").innerHTML = html;
-}
-
-
-/* ---------------------------- 8. INSIGHTS ---------------------------- */
-
 function hospitalComMaisTerminais(dados, situacao) {
-    // conta, por hospital, quantos terminais estão na situação pedida e devolve o maior
     let maior = null;
 
     for (let hospital of dados.hospitais) {
@@ -474,7 +471,7 @@ function hospitalComMaisTerminais(dados, situacao) {
     return maior;
 }
 
-function insightFrota(dados) { // onde sobra hardware e onde falta
+function insightFrota(dados) {
     let sobra = hospitalComMaisTerminais(dados, "Superdimensionado");
     let falta = hospitalComMaisTerminais(dados, "No limite");
     let texto = "";
@@ -496,7 +493,7 @@ function insightFrota(dados) { // onde sobra hardware e onde falta
     return texto;
 }
 
-function insightGasto(dados) { // onde o gasto se concentra
+function insightGasto(dados) {
     let total = dados.kpis.gasto_6_meses;
 
     if (total == 0) {
@@ -506,7 +503,6 @@ function insightGasto(dados) { // onde o gasto se concentra
         return "";
     }
 
-    // hospital com o maior gasto
     let maior = dados.gasto_por_hospital[0];
     for (let hospital of dados.gasto_por_hospital) {
         if (hospital.valor > maior.valor) {
@@ -514,7 +510,6 @@ function insightGasto(dados) { // onde o gasto se concentra
         }
     }
 
-    // categoria (RAM, Armazenamento...) com o maior gasto nesse hospital
     let categoria = "";
     let valorCategoria = 0;
     for (let nome in maior.por_categoria) {
@@ -528,40 +523,9 @@ function insightGasto(dados) { // onde o gasto se concentra
     return `<b>${porcentagem}% do gasto previsto</b> é no ${nomeCurto(maior.hospital)}, principalmente em ${categoria}: ${brl(maior.valor)} nos próximos 6 meses.`;
 }
 
-function insightConfiguracao(dados) { // qual configuração vender para cada perfil de hospital
-    let economia = dados.configuracoes.economia_por_terminal;
-    if (economia == null) {
-        return "";
-    }
-
-    let leves = [];
-    let altos = [];
-    for (let hospital of dados.hospitais) {
-        if (hospital.demanda == "leve") {
-            leves.push(nomeCurto(hospital.nome));
-        } else if (hospital.demanda == "alta") {
-            altos.push(nomeCurto(hospital.nome));
-        }
-    }
-
-    if (leves.length > 0) {
-        let texto = `Vender o <b>Apolo D Essencial</b> para hospitais de demanda leve (${leves.join(", ")}) economiza <b>${brl(economia)} por terminal</b>.`;
-        if (altos.length > 0) {
-            texto += ` ${altos.join(", ")} fica com o Plus.`;
-        }
-        return texto;
-    }
-
-    if (altos.length > 0) {
-        return `Nenhum hospital tem demanda leve hoje: o <b>Apolo D Plus</b> é o indicado para ${altos.join(", ")}. O Essencial custaria ${brl(economia)} a menos por terminal, mas não daria conta do pico.`;
-    }
-
-    return "";
-}
-
 function mostrarInsight(id, rotulo, texto) {
     if (texto == "") {
-        document.getElementById(id).innerHTML = ""; // caixa vazia fica escondida pelo CSS
+        document.getElementById(id).innerHTML = "";
     } else {
         document.getElementById(id).innerHTML = `<span>${rotulo}</span>` + texto;
     }
@@ -570,17 +534,14 @@ function mostrarInsight(id, rotulo, texto) {
 function montarInsights(dados) {
     mostrarInsight("insightFrota", "INSIGHT", insightFrota(dados));
     mostrarInsight("insightGasto", "INSIGHT", insightGasto(dados));
-    mostrarInsight("insightConfiguracao", "DECISÃO", insightConfiguracao(dados));
 }
 
 
-/* -------------------------- 9. EXPORTAR PDF -------------------------- */
-
-function pegar(id) { // texto que está na tela, escapado porque vai para document.write
+function pegar(id) {
     return escapar(document.getElementById(id).textContent.trim().replaceAll("\n", " "));
 }
 
-function exportarPDF() { // mesmo jeito da tela da Helena: janela limpa + imprimir
+function exportarPDF() {
     if (dadosDashboard == null) {
         return;
     }
@@ -642,7 +603,6 @@ function exportarPDF() { // mesmo jeito da tela da Helena: janela limpa + imprim
             <ul>
               <li>${pegar("insightFrota")}</li>
               <li>${pegar("insightGasto")}</li>
-              <li>${pegar("insightConfiguracao")}</li>
             </ul>
           </div>
 

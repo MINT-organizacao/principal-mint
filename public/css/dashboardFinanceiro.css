@@ -1,9 +1,3 @@
-/* =====================================================================
-   VISÃO FINANCEIRA - COMPONENTES (Ricardo Fontes)
-   Base copiada da dashSLA.css (mesmas classes e cores); no fim, só o que
-   esta tela tem a mais: tabela da frota, tags de situação e insights.
-   ===================================================================== */
-
 * {
     box-sizing: border-box;
 }
@@ -15,7 +9,6 @@ body {
     color: #f5f5f5;
 }
 
-/* SIDEBAR */
 #sidebar {
     width: 260px;
     height: 100vh;
@@ -134,7 +127,6 @@ body {
     flex-shrink: 0;
 }
 
-/* ESTRUTURA */
 .pagina {
     margin-left: 260px;
     min-height: 100vh;
@@ -143,16 +135,15 @@ body {
 .conteudo {
     width: 100%;
     min-width: 0;
-    padding: 25px;
+    padding: 20px 25px;
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-/* CABEÇALHO */
 .cabecalho {
     display: flex;
-    justify-content: flex-end; /* sem a recepção, só a base e o PDF, à direita */
+    justify-content: flex-end;
     align-items: center;
     gap: 15px;
     min-height: 65px;
@@ -191,14 +182,12 @@ p {
     border-color: #d10404;
 }
 
-/* CARDS */
 .cartao {
     background: #151517;
     border: 1px solid #2b2b30;
     border-radius: 9px;
 }
 
-/* KPIs */
 .indicadores {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -255,10 +244,9 @@ p {
     transition: width 0.5s;
 }
 
-/* GRÁFICOS */
 .graficos {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
 }
 
@@ -299,7 +287,6 @@ h2 {
     height: 100% !important;
 }
 
-/* ABAS */
 .abas {
     display: flex;
     gap: 7px;
@@ -320,7 +307,97 @@ h2 {
     color: white;
 }
 
-/* ===================== A MAIS NESTA TELA ===================== */
+.linha-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.6fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+.linha-principal .graficos,
+.linha-principal .graficos .painel {
+    height: 100%;
+}
+
+.linha-principal .area-grafico {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 220px;
+}
+
+.linha-principal .area-grafico canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.busca-hospital {
+    position: relative;
+    width: 220px;
+}
+
+.busca-hospital input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #242428;
+    color: #f5f5f5;
+    border: 1px solid #303036;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 12px;
+    outline: none;
+}
+
+.busca-hospital input::placeholder {
+    color: #a6a6af;
+}
+
+.busca-hospital input:focus {
+    border-color: #d10404;
+}
+
+.lista-hospitais {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: #1c1c20;
+    border: 1px solid #303036;
+    border-radius: 5px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.lista-hospitais.aberta {
+    display: block;
+}
+
+.lista-hospitais li {
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #e5e7eb;
+    cursor: pointer;
+}
+
+.lista-hospitais li:hover {
+    background: #303035;
+}
+
+.lista-hospitais li small {
+    float: right;
+    color: #7c7c8a;
+}
+
+.lista-hospitais li.vazio {
+    color: #7c7c8a;
+    cursor: default;
+}
+
 
 .base-dados {
     font-size: 12px;
@@ -328,9 +405,22 @@ h2 {
     padding: 10px 12px;
     border: 1px solid #303036;
     border-radius: 7px;
+    white-space: pre-line;
+    line-height: 1.5;
 }
 
-/* cores usadas nas barras e números */
+.acoes-sidebar {
+    margin-top: auto;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.acoes-sidebar .btn-exportar {
+    width: 100%;
+}
+
 .cor-azul { background: #6366f1; }
 .cor-verde { background: #13aa63; }
 .cor-vermelho { background: #d10404; }
@@ -345,17 +435,29 @@ h2 {
     display: flex;
 }
 
+#kpiFrota {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#kpiFrota .situacao-kpi {
+    min-width: 0;
+}
+
 #kpiFrota b {
+    display: block;
     font-size: 28px;
-    margin-right: 4px;
+    line-height: 1.1;
 }
 
 #kpiFrota small {
+    display: block;
     font-size: 11px;
-    margin-right: 14px;
+    font-weight: normal;
+    line-height: 1.3;
 }
 
-/* legenda da tabela */
 .legenda {
     margin-left: 12px;
 }
@@ -372,7 +474,6 @@ h2 {
 .ponto.laranja { background: #F59E0B; }
 .ponto.vermelho { background: #ff1a1a; }
 
-/* TABELAS */
 .tabela-rolagem {
     overflow-x: auto;
 }
@@ -400,7 +501,7 @@ h2 {
 }
 
 .tabela td {
-    padding: 9px 8px;
+    padding: 7px 8px;
     border-bottom: 1px solid #222226;
     color: #e5e7eb;
 }
@@ -458,7 +559,6 @@ h2 {
     font-weight: bold;
 }
 
-/* INSIGHTS */
 .insight {
     margin-top: 14px;
     padding: 12px 14px;
@@ -481,10 +581,59 @@ h2 {
     margin-right: 6px;
 }
 
-/* RESPONSIVIDADE (mesmos pontos da dashSLA.css) */
+@media (max-width: 1440px) {
+    #sidebar {
+        width: 210px;
+        padding: 30px 15px;
+    }
+
+    .pagina {
+        margin-left: 210px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .linha-principal {
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.5fr);
+    }
+
+    .tabela th,
+    .tabela td {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .tabela td {
+        font-size: 11px;
+    }
+
+    .uso {
+        gap: 5px;
+    }
+
+    .uso .trilho {
+        width: 30px;
+    }
+
+    #tabelaFrota td:first-child {
+        white-space: nowrap;
+    }
+}
+
 @media (max-width: 1200px) {
     .indicadores.tres {
         grid-template-columns: 1fr;
+    }
+
+    .linha-principal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .linha-principal .area-grafico {
+        height: 300px;
+        flex: none;
     }
 }
 
