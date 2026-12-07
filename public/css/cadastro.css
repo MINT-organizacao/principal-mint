@@ -1174,3 +1174,17 @@ body > div:not(#sidebar) {
         margin: 0;
     }
 }
+
+
+.foto-perfil {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
