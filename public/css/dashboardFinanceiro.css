@@ -1,8 +1,4 @@
-/* =====================================================================
-   VISÃO FINANCEIRA - COMPONENTES (Ricardo Fontes)
-   Base copiada da dashSLA.css (mesmas classes e cores); no fim, só o que
-   esta tela tem a mais: tabela da frota, tags de situação e insights.
-   ===================================================================== */
+
 
 * {
     box-sizing: border-box;
@@ -11,7 +7,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #080809;
+    background: #080809;;
     color: #f5f5f5;
 }
 
