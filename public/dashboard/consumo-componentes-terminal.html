@@ -55,7 +55,7 @@
       <div class="consumo-header__text">
         <h1>Consumo dos componentes do <span id="terminal_titulo"></span></h1>
         <p id="hospital_header"></p>
-        <p>Última captura: <span id="horario_ultima_captura">14:50</span></p>
+        <p>Última captura: <span id="horario_ultima_captura"></span></p>
       </div>
       <a href="../dashboard/telaTerminais.html" class="consumo-back">← Consoles com alerta</a>
     </header>
@@ -67,7 +67,7 @@
 
         <section class="consumo-healthy">
           <button class="consumo-healthy-toggle" id="toggle-saudaveis" type="button" aria-expanded="false" aria-controls="componentes-saudaveis">
-            Componentes saudáveis (<span id="quantidade-saudaveis">2</span>)
+            Componentes saudáveis (<span id="quantidade-saudaveis"></span>)
           </button>
           <div class="consumo-card-list consumo-healthy-list" id="componentes-saudaveis" hidden></div>
         </section>
@@ -84,8 +84,7 @@
             <span>Captura atual</span>
             <strong id="grafico-captura"></strong>
           </div>
-          <div class="consumo-stat">
-            <span>Primeiro alerta (10h)</span>
+          <div class="consumo-stat</span>
             <strong id="grafico-primeiro-alerta"></strong>
           </div>
           <div class="consumo-stat">
@@ -94,7 +93,7 @@
           </div>
         </div>
 
-        <p class="consumo-chart-caption">Últimas 12 capturas · tracejado = limite</p>
+        <p class="consumo-chart-caption">Últimas capturas · tracejado = limite</p>
         <div class="consumo-plot">
           <canvas id="grafico-consumo" role="img" aria-label="Histórico de consumo do componente selecionado"></canvas>
           <span class="consumo-limit-label" id="grafico-limite-label"></span>
