@@ -125,11 +125,11 @@
 
     const parametros = new URLSearchParams(window.location.search);
 
-    //const idEmpresa = sessionStorage.ID_EMPRESA;
-    //const idTerminal = parametros.get("idTerminal") || 1;
+    const idEmpresa = sessionStorage.ID_EMPRESA;
+    const idTerminal = parametros.get("idTerminal") || 1;
 
-    const idEmpresa = 1;
-    const idTerminal = 1;
+    // const idEmpresa = 1;
+    // const idTerminal = 1;
 
     // Intervalo de atualização: 30 segundos
     const INTERVALO_ATUALIZACAO = 30000;

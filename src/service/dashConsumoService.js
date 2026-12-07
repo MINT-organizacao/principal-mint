@@ -11,7 +11,7 @@ const s3 = new S3Client({
 
 async function getJson(nomeDoArquivo) {
   const comando = new GetObjectCommand({
-    Bucket: process.env.NOME_DO_BUCKET, 
+    Bucket: process.env.S3_BUCKET, 
     Key: nomeDoArquivo, // Ex: "relatorios/janeiro.pdf"
   });
 
