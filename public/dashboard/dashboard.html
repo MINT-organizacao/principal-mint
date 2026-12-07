@@ -206,8 +206,9 @@
           <div class="dash-lista">
             <div
               class="dash-item dash-item-clicavel"
-              data-nome="Hospital São Donato" 
-              onclick="abrirHospital(this)" 
+              data-nome="Hospital São Donato"
+              data-id="1"
+              onclick="abrirHospital(this)"
             >
               <div class="ponto vermelho"></div>
               <div class="dash-item-info">
@@ -226,6 +227,7 @@
             <div
               class="dash-item dash-item-clicavel"
               data-nome="Hospital Regional Norte"
+              data-id="3"
               onclick="abrirHospital(this)"
             >
               <div class="ponto laranja"></div>
@@ -890,8 +892,9 @@
 
       // Ao clicar no hospital, abre a página específica com o nome dele.
       function abrirHospital(item) {
-        window.location.href =
-          "dashboard-especifica.html?nome=" + encodeURIComponent(item.dataset.nome); // lê o data-nome do item clicado e converte o nome em uma URL
+        sessionStorage.ID_HOSPITAL = item.dataset.id;
+        sessionStorage.NOME_HOSPITAL = item.dataset.nome;
+        window.location.href = "dashboard-especifica.html";
       }
 
       function rotuloHoras(minutos) {
@@ -1319,6 +1322,7 @@
                 const item = document.createElement("div");
                 item.className = "dash-item dash-item-clicavel";
                 item.dataset.nome = h.nome;
+                item.dataset.id = h.id;
                 item.setAttribute("onclick", "abrirHospital(this)");
                 item.style.setProperty("--cor-borda", corBordaHospital[cor]);
                 item.innerHTML = `
