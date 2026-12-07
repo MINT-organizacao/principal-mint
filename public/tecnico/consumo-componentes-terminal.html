@@ -89,7 +89,8 @@
             <span>Captura atual</span>
             <strong id="grafico-captura"></strong>
           </div>
-          <div class="consumo-stat</span>
+          <div class="consumo-stat">
+            <span>Primeiro alerta</span>
             <strong id="grafico-primeiro-alerta"></strong>
           </div>
           <div class="consumo-stat">
@@ -579,20 +580,24 @@ if (nomeUsuario) {
         // Atualiza seleção visual dos cards
         document.querySelectorAll(".consumo-card").forEach(card => {
 
-            const selecionado =
-                card.dataset.componente === componente.id;
+    const selecionado =
+        card.dataset.componente === componente.id;
 
-            card.setAttribute(
-                "aria-pressed",
-                String(selecionado)
-            );
+    card.setAttribute(
+        "aria-pressed",
+        String(selecionado)
+    );
 
-            card.querySelector(
-                ".consumo-card__details"
-            ).textContent = selecionado
-                ? "Exibindo detalhes"
-                : "Ver detalhes →";
-        });
+    const detalhes = card.querySelector(
+        ".consumo-card__details"
+    );
+
+    if (detalhes) {
+        detalhes.textContent = selecionado
+            ? "Exibindo detalhes"
+            : "Ver detalhes →";
+    }
+});
 
 
         // Atualiza informações principais
