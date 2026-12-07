@@ -68,7 +68,6 @@
     <section class="hist-hero">
       <!-- Aqui, mudar para sessionStorage -->
       <div>
-        <h2>Olá, Helena Costa!</h2>
         <h1>Hospital São Donato</h1>
         <p>Análise aprofundada do histórico operacional</p>
       </div>
@@ -1011,6 +1010,7 @@ if (nomeUsuario) {
       }
     }
 
+    let intervaloAtualizacao = null;
     async function iniciar() {
       const idHospital = sessionStorage.ID_HOSPITAL;
       if (!idHospital) {
@@ -1020,7 +1020,7 @@ if (nomeUsuario) {
 
       await carregarFiltros(idHospital);
 
-      atualizarTela();
+      await atualizarTela();
 
       document.getElementById('filtrar_componente').addEventListener('change', (event) => {
         componenteAtual = event.target.value;
@@ -1053,7 +1053,8 @@ if (nomeUsuario) {
         atualizarTela()
       });
 
-      setInterval(() => {
+      if (intervaloAtualizacao) clearInterval(intervaloAtualizacao);
+      intervaloAtualizacao = setInterval(() => {
         atualizarTela();
       }, 5 * 60 * 1000);
     }
@@ -1063,8 +1064,8 @@ if (nomeUsuario) {
       window.location = '../login.html';
     }
 
-    //document.addEventListener('DOMContentLoaded', iniciar);
-    iniciar()
+    document.addEventListener('DOMContentLoaded', iniciar);
+    //iniciar()
   </script>
 </body>
 
