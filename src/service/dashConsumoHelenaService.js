@@ -152,7 +152,7 @@ async function getTodosAlertas(idEmpresa, idHospital) {
     // prefixo.Prefix vem como "bucket-gold/empresa_1/hospital_1/68-17-29-82-AE-5B/"
     const macFormatado = prefixo.Prefix.split('/')[4]; // Pega apenas "68-17-29-82-AE-5B"
     
-    const hoje = new Date();
+    const hoje = new Date(2026,11,4);
     const ano = hoje.getFullYear();
     const mes = String(hoje.getMonth() + 1).padStart(2, '0');
     const dia = String(hoje.getDate()).padStart(2, '0'); // Pega o dia local
